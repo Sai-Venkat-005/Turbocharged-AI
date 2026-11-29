@@ -27,6 +27,17 @@ Full architecture, directory layout, and the list of deliberate behavior
 changes vs. the PHP version are documented in `server/README.md` — read that
 first before making changes here.
 
+## Static landing page (website/)
+
+`website/` is a standalone static marketing page (`index.html`, `script.js`,
+`styles.css`) using Tailwind via CDN and vanilla JS — no build step, no
+dependencies. Open `website/index.html` directly or serve the folder with any
+static file server. Its service/package catalog is hard-coded in the `DATA`
+section of `script.js`, and its booking form only validates input and shows a
+confirmation banner — it is **not** connected to `server/` (a commented-out
+`fetch('/api/bookings', ...)` marks where an integration would go; no such
+API route exists in `server/` today).
+
 ## Architecture (server/)
 
 ```
@@ -36,6 +47,7 @@ server/
 ├── db/
 │   ├── schema.sql          # SQLite schema (admins, customers, cars, spares, bookings, messages)
 │   ├── db.js                # connection; applies schema.sql on every boot
+│   ├── migrate.js             # npm run db:migrate — explicit schema-apply step
 │   ├── seed.js                # npm run db:seed — admin account + demo inventory
 │   └── models.js                # all prepared-statement queries, grouped by entity
 ├── middleware/
