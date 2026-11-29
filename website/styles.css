@@ -1,0 +1,126 @@
+/*
+ * styles.css
+ * Tailwind is loaded via the official CDN script in index.html, which scans
+ * the live DOM (including elements injected by script.js) for utility
+ * classes — it does NOT process this file, so no @apply / @tailwind
+ * directives are used here. This file only holds the handful of things
+ * Tailwind's CDN build can't express as utility classes on their own:
+ * reusable form-field styling, the skip link, focus-visible polish,
+ * reduced-motion handling and a couple of small animations.
+ */
+
+:root {
+    --tc-slate-800: #1e293b;
+    --tc-slate-700: #334155;
+    --tc-slate-500: #64748b;
+    --tc-orange-500: #f97316;
+    --tc-red-500: #ef4444;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Never allow any element to force horizontal scrolling on small screens */
+* {
+    min-width: 0;
+}
+
+img, svg {
+    max-width: 100%;
+}
+
+/* ---------- Skip link (accessibility) ---------- */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    background: var(--tc-orange-500);
+    color: #0f172a;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    z-index: 100;
+    transition: top 0.15s ease-in-out;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ---------- Form fields ---------- */
+.field-input {
+    width: 100%;
+    background-color: var(--tc-slate-800);
+    border: 1px solid var(--tc-slate-700);
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    color: #fff;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.field-input::placeholder {
+    color: var(--tc-slate-500);
+}
+
+.field-input:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 2px var(--tc-orange-500);
+}
+
+.field-input.invalid {
+    border-color: var(--tc-red-500);
+}
+
+.field-input.invalid:focus {
+    box-shadow: 0 0 0 2px var(--tc-red-500);
+}
+
+.field-error {
+    color: var(--tc-red-500);
+    font-size: 0.8125rem;
+    margin-top: 0.375rem;
+}
+
+/* Visible keyboard-focus ring everywhere, including browsers without
+   good default :focus-visible support for custom elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--tc-orange-500);
+    outline-offset: 2px;
+}
+
+/* Active nav link (toggled by script.js scroll-spy) */
+.nav-link.is-active {
+    color: var(--tc-orange-500);
+}
+
+/* Small entrance animation for freshly rendered/filtered cards */
+@keyframes tc-fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.tc-animate-in {
+    animation: tc-fade-in 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .tc-animate-in {
+        animation: none;
+    }
+    * {
+        transition-duration: 0.001ms !important;
+    }
+}

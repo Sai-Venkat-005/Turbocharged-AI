@@ -1,0 +1,26 @@
+/*
+ * Tailwind is loaded via the CDN script in each view's <head> and scans the
+ * rendered page for utility classes, so this file only covers the handful
+ * of things that aren't plain utility classes: body font, focus rings, and
+ * a couple of small animations.
+ */
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+    }
+}

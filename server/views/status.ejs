@@ -1,0 +1,87 @@
+<%
+const STATUS_STYLES = {
+    Approved: { text: 'text-green-400', badge: 'text-green-400 bg-green-900/30 border-green-500/50', icon: '✅' },
+    Pending:  { text: 'text-yellow-400', badge: 'text-yellow-400 bg-yellow-900/30 border-yellow-500/50', icon: '⏳' },
+    Rejected: { text: 'text-red-400', badge: 'text-red-400 bg-red-900/30 border-red-500/50', icon: '❌' },
+};
+const status = booking ? booking.status : 'Pending';
+const style = STATUS_STYLES[status] || { text: 'text-slate-300', badge: 'text-slate-300 bg-slate-800 border-slate-700', icon: '🔄' };
+const isCarBooking = booking && booking.car_id;
+const itemLabel = booking ? (isCarBooking ? booking.car_name : `${booking.spare_vehicle} — ${booking.spare_type}`) : '';
+const amount = booking ? (isCarBooking ? booking.car_cost : booking.spare_cost) : 0;
+%>
+<%- include('partials/header', { pageTitle }) %>
+
+<main class="flex-1 max-w-2xl mx-auto px-4 sm:px-6 py-12 w-full">
+    <h1 class="text-2xl font-bold text-white mb-8">My Service Booking</h1>
+
+    <% if (!booking) { %>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center">
+            <div class="text-4xl mb-4">📋</div>
+            <p class="text-slate-400">No booking found for your account.</p>
+            <a href="/" class="inline-block mt-4 text-orange-400 hover:text-orange-300 text-sm transition-colors">Browse service packages →</a>
+        </div>
+    <% } else { %>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="border-b border-slate-800 p-6 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-400 mb-1">Booking Status</p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl"><%= style.icon %></span>
+                        <span class="text-2xl font-bold <%= style.text %>"><%= status %></span>
+                    </div>
+                </div>
+                <div class="border <%= style.badge %> rounded-full px-4 py-1.5 text-sm font-medium">
+                    <%= status %>
+                </div>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-slate-800/50 rounded-lg p-4">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Name</p>
+                    <p class="text-white font-medium"><%= customerRecord.full_name %></p>
+                </div>
+                <div class="bg-slate-800/50 rounded-lg p-4">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Email</p>
+                    <p class="text-white font-medium"><%= customerRecord.email %></p>
+                </div>
+                <div class="bg-slate-800/50 rounded-lg p-4">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider mb-1"><%= isCarBooking ? 'Vehicle' : 'Spare Part' %></p>
+                    <p class="text-white font-medium"><%= itemLabel %></p>
+                </div>
+                <div class="bg-slate-800/50 rounded-lg p-4">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Amount</p>
+                    <p class="text-orange-400 font-bold text-lg">₹<%= amount.toLocaleString('en-IN') %></p>
+                </div>
+                <div class="bg-slate-800/50 rounded-lg p-4">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Vehicle Reg. No.</p>
+                    <p class="text-white font-medium"><%= customerRecord.reg_no %></p>
+                </div>
+                <div class="bg-slate-800/50 rounded-lg p-4">
+                    <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Transaction ID</p>
+                    <p class="text-white font-medium"><%= booking.transaction_id || '—' %></p>
+                </div>
+            </div>
+
+            <% if (status === 'Pending') { %>
+            <div class="border-t border-slate-800 p-6 bg-yellow-900/10">
+                <p class="text-yellow-400 text-sm">⏳ Your request is under review. You'll be notified once it's approved.</p>
+            </div>
+            <% } else if (status === 'Approved') { %>
+            <div class="border-t border-slate-800 p-6 bg-green-900/10">
+                <p class="text-green-400 text-sm">✅ Your request has been approved! Please visit the service center.</p>
+            </div>
+            <% } else if (status === 'Rejected') { %>
+            <div class="border-t border-slate-800 p-6 bg-red-900/10">
+                <p class="text-red-400 text-sm">❌ This request was rejected. Contact us if you think this is a mistake.</p>
+            </div>
+            <% } %>
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="/message" class="text-sm text-orange-400 hover:text-orange-300 transition-colors">Have a question? Contact us →</a>
+        </div>
+    <% } %>
+</main>
+
+<%- include('partials/footer') %>

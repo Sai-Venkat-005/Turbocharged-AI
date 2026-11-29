@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> — Turbocharged Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+<nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16 gap-4">
+        <div class="flex items-center gap-8">
+            <a href="/admin" class="text-orange-400 font-bold text-lg tracking-wider">⚡ TURBOCHARGED</a>
+            <span class="text-slate-600 text-sm hidden md:block">Admin Panel</span>
+        </div>
+
+        <div class="flex items-center gap-1 text-sm overflow-x-auto">
+            <a href="/admin" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all whitespace-nowrap">📊 Dashboard</a>
+            <a href="/admin/requests" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all whitespace-nowrap">📝 Requests</a>
+            <a href="/admin/vehicles" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all whitespace-nowrap">🚗 Vehicles</a>
+            <a href="/admin/spares" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all whitespace-nowrap">🔩 Spares</a>
+            <a href="/admin/messages" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-all whitespace-nowrap">📋 Messages</a>
+        </div>
+
+        <div class="flex items-center gap-4 text-sm shrink-0">
+            <span class="text-slate-400 hidden sm:block">
+                👤 <span class="text-white font-medium"><%= admin.username %></span>
+            </span>
+            <a href="/admin/logout" class="border border-red-500/60 text-red-400 px-3 py-1.5 rounded-lg hover:bg-red-500 hover:text-white transition-all text-xs font-medium">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>

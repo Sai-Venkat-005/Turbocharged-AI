@@ -1,0 +1,106 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <nav class="text-sm text-slate-400 mb-8">
+        <a href="/" class="hover:text-orange-400 transition-colors">Home</a>
+        <span class="mx-2">/</span>
+        <span class="text-slate-300">Book Service</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="h-56 bg-slate-800 overflow-hidden">
+                <img src="/uploads/cars/<%= car.image %>" alt="<%= car.car_name %>" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+                <h2 class="text-2xl font-bold text-white"><%= car.car_name %></h2>
+                <p class="text-slate-400 mt-1"><%= car.car_type %></p>
+                <div class="mt-4 pt-4 border-t border-slate-800">
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-400 text-sm">Service Package Price</span>
+                        <span class="text-orange-400 font-bold text-2xl">₹<%= car.hire_cost.toLocaleString('en-IN') %></span>
+                    </div>
+                </div>
+                <div class="mt-4 bg-slate-800/60 rounded-lg p-4 text-sm text-slate-400 space-y-1">
+                    <div class="flex items-center gap-2"><span class="text-orange-400">✓</span> Admin review within 24 hours</div>
+                    <div class="flex items-center gap-2"><span class="text-orange-400">✓</span> UPI / bank transfer payment</div>
+                    <div class="flex items-center gap-2"><span class="text-orange-400">✓</span> Status tracked online</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+            <% if (customer) { %>
+                <h3 class="text-xl font-semibold text-white mb-2">Ready to Book</h3>
+                <p class="text-slate-400 text-sm mb-6">You're logged in as <span class="text-orange-400"><%= customer.email %></span>.</p>
+                <form method="post" action="/services/<%= car.id %>/book">
+                    <button type="submit"
+                            class="block w-full text-center bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                        Confirm &amp; Proceed to Payment →
+                    </button>
+                </form>
+            <% } else { %>
+                <h3 class="text-xl font-semibold text-white mb-1">Your Details</h3>
+                <p class="text-slate-400 text-sm mb-6">Fill in your details to book this service.</p>
+
+                <% if (error) { %>
+                <div class="bg-red-900/30 border border-red-500/50 rounded-lg p-3 text-red-400 text-sm mb-5">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                <form method="post" action="/services/<%= car.id %>/book" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Full Name</label>
+                            <input type="text" name="fname" required placeholder="John Doe" value="<%= form.fname || '' %>"
+                                   class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Phone Number</label>
+                            <input type="tel" name="phone" required placeholder="9XXXXXXXXX" value="<%= form.phone || '' %>"
+                                   class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5">Email Address</label>
+                        <input type="email" name="email" required placeholder="you@example.com" value="<%= form.email || '' %>"
+                               class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5">Vehicle Reg. Number <span class="text-slate-500 font-normal">(becomes your password)</span></label>
+                        <input type="text" name="reg_no" required placeholder="TS09AB1234" value="<%= form.reg_no || '' %>"
+                               class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Gender</label>
+                            <select name="gender"
+                                    class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition">
+                                <option value="">Select Gender</option>
+                                <option value="Male" <%= form.gender === 'Male' ? 'selected' : '' %>>Male</option>
+                                <option value="Female" <%= form.gender === 'Female' ? 'selected' : '' %>>Female</option>
+                                <option value="Other" <%= form.gender === 'Other' ? 'selected' : '' %>>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Location</label>
+                            <input type="text" name="location" required placeholder="City / Area" value="<%= form.location || '' %>"
+                                   class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition">
+                        </div>
+                    </div>
+                    <button type="submit"
+                            class="w-full bg-orange-500 text-white py-2.5 rounded-lg font-semibold hover:bg-orange-600 transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-slate-900 mt-1">
+                        Submit &amp; Proceed to Payment →
+                    </button>
+                </form>
+
+                <p class="text-center text-slate-400 text-sm mt-6">
+                    Already registered? <a href="/account" class="text-orange-400 hover:text-orange-300 font-medium transition-colors">Log in first</a>
+                </p>
+            <% } %>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

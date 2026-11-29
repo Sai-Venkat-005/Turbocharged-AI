@@ -1,0 +1,6 @@
+node_modules/
+.env
+data/*.db
+data/*.db-journal
+public/uploads/cars/custom-*
+public/uploads/spares/custom-*

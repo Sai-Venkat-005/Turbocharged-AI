@@ -1,0 +1,49 @@
+<%- include('../partials/admin-header', { pageTitle, admin }) %>
+
+<main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full">
+    <h1 class="text-2xl font-bold text-white mb-6">Dashboard</h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        <a href="/admin/requests" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Pending Requests</p>
+            <p class="text-3xl font-bold text-yellow-400"><%= stats.pendingRequests %></p>
+        </a>
+        <a href="/admin/messages" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Unread Messages</p>
+            <p class="text-3xl font-bold text-orange-400"><%= stats.unreadMessages %></p>
+        </a>
+        <a href="/admin/vehicles" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Service Packages</p>
+            <p class="text-3xl font-bold text-white"><%= stats.totalCars %></p>
+        </a>
+        <a href="/admin/spares" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Spare Parts</p>
+            <p class="text-3xl font-bold text-white"><%= stats.totalSpares %></p>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="/admin/requests" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
+            <div class="text-2xl mb-2">📝</div>
+            <p class="text-white font-medium">Review Requests</p>
+            <p class="text-slate-400 text-sm mt-1">Approve or reject bookings</p>
+        </a>
+        <a href="/admin/vehicles" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
+            <div class="text-2xl mb-2">🚗</div>
+            <p class="text-white font-medium">Manage Vehicles</p>
+            <p class="text-slate-400 text-sm mt-1">Add or remove service packages</p>
+        </a>
+        <a href="/admin/spares" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
+            <div class="text-2xl mb-2">🔩</div>
+            <p class="text-white font-medium">Manage Spare Parts</p>
+            <p class="text-slate-400 text-sm mt-1">Add or remove inventory</p>
+        </a>
+        <a href="/admin/messages" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
+            <div class="text-2xl mb-2">📋</div>
+            <p class="text-white font-medium">Client Messages</p>
+            <p class="text-slate-400 text-sm mt-1">Read and manage inquiries</p>
+        </a>
+    </div>
+</main>
+
+<%- include('../partials/admin-footer') %>

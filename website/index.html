@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbocharged Car Care Center — Service Packages &amp; Booking</title>
+<meta name="description" content="Turbocharged Car Care Center, NH-65 Abdullapurmet, Rangareddy — car wash, periodic servicing, wheel care, diagnostics and genuine spare parts. Book a service package online.">
+<meta name="theme-color" content="#020617">
+
+<!-- Tailwind CSS via official CDN — no build step -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ============ NAVBAR ============ -->
+<header>
+    <nav class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-50" aria-label="Primary">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+            <a href="#home" class="flex items-center gap-2 text-orange-400 font-extrabold text-lg tracking-wider shrink-0">
+                <span aria-hidden="true">⚡</span> TURBOCHARGED
+            </a>
+
+            <!-- Desktop links -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium" id="nav-links">
+                <a href="#home" data-nav class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Home</a>
+                <a href="#services" data-nav class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Services</a>
+                <a href="#packages" data-nav class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Packages</a>
+                <a href="#book" data-nav class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Book Now</a>
+                <a href="#contact" data-nav class="nav-link text-slate-300 hover:text-orange-400 transition-colors">Contact</a>
+                <a href="tel:+919515925928"
+                   class="bg-orange-500 text-white px-4 py-1.5 rounded-lg hover:bg-orange-600 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                   📞 Call Now
+                </a>
+            </div>
+
+            <!-- Mobile hamburger -->
+            <button id="menu-btn" type="button"
+                    class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+                    aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 px-4 py-3 space-y-1 text-sm font-medium bg-slate-900">
+            <a href="#home" data-nav class="nav-link block text-slate-300 hover:text-orange-400 py-2 transition-colors">Home</a>
+            <a href="#services" data-nav class="nav-link block text-slate-300 hover:text-orange-400 py-2 transition-colors">Services</a>
+            <a href="#packages" data-nav class="nav-link block text-slate-300 hover:text-orange-400 py-2 transition-colors">Packages</a>
+            <a href="#book" data-nav class="nav-link block text-slate-300 hover:text-orange-400 py-2 transition-colors">Book Now</a>
+            <a href="#contact" data-nav class="nav-link block text-slate-300 hover:text-orange-400 py-2 transition-colors">Contact</a>
+            <a href="tel:+919515925928" class="block text-orange-400 py-2 font-semibold">📞 Call 95159 25928</a>
+        </div>
+    </nav>
+</header>
+
+<main id="main-content" class="flex-1 w-full">
+
+    <!-- ============ HERO / MAIN SECTION ============ -->
+    <section id="home" class="scroll-mt-16 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border-b border-slate-800 py-16 sm:py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4 leading-tight">
+                Find Your <span class="text-orange-400">Service Package</span>
+            </h1>
+            <p class="text-slate-400 text-lg max-w-xl mx-auto">
+                Professional car care for your favourite vehicle at Turbocharged Car Care Center, NH-65 Abdullapurmet. Book online in minutes.
+            </p>
+
+            <div class="mt-6 flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                <div class="flex items-center gap-2"><span class="text-orange-400" aria-hidden="true">✓</span> Expert Technicians</div>
+                <div class="flex items-center gap-2"><span class="text-orange-400" aria-hidden="true">✓</span> Genuine Parts</div>
+                <div class="flex items-center gap-2"><span class="text-orange-400" aria-hidden="true">✓</span> Transparent Pricing</div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+                <a href="#book" class="bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                    Book a Service →
+                </a>
+                <a href="#services" class="border border-slate-700 text-slate-200 px-6 py-3 rounded-lg font-semibold hover:border-orange-500 hover:text-orange-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                    Browse Services
+                </a>
+            </div>
+
+            <!-- All available services, at a glance -->
+            <ul class="mt-10 flex flex-wrap justify-center gap-2" aria-label="All available service categories">
+                <!-- Populated by script.js (category chips mirror the SERVICES data) -->
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============ FILTERABLE SERVICES GRID ============ -->
+    <section id="services" class="scroll-mt-16 max-w-6xl mx-auto px-4 sm:px-6 py-16 w-full">
+        <div class="max-w-2xl mb-8">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Our Services</h2>
+            <p class="text-slate-400 mt-2">Every service we offer, in one place. Filter by category and book instantly.</p>
+        </div>
+
+        <div id="filter-group" role="group" aria-label="Filter services by category" class="flex flex-wrap gap-2 mb-8">
+            <!-- Populated by script.js -->
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by script.js -->
+        </div>
+
+        <p id="services-empty" class="hidden text-center py-16 text-slate-400">
+            <span class="text-4xl block mb-3" aria-hidden="true">🔧</span>
+            No services match this filter right now.
+        </p>
+    </section>
+
+    <!-- ============ SERVICE PACKAGES ============ -->
+    <section id="packages" class="scroll-mt-16 bg-slate-900/40 border-y border-slate-800 py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Service Packages</h2>
+                <p class="text-slate-400 mt-2">Bundled packages that cover everything your vehicle needs — at a better price than booking each service alone.</p>
+            </div>
+
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Populated by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BOOKING FORM ============ -->
+    <section id="book" class="scroll-mt-16 max-w-3xl mx-auto px-4 sm:px-6 py-16 w-full">
+        <div class="mb-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Book &amp; Pay for a Service</h2>
+            <p class="text-slate-400 mt-2">Pick a service, confirm the cost, and our team will reach out within 24 hours to arrange payment and drop-off.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+
+            <div id="form-banner" class="hidden mb-6" role="status" aria-live="polite"></div>
+
+            <form id="booking-form" method="get" action="#book" novalidate class="space-y-5">
+
+                <div>
+                    <label for="full-name" class="block text-sm font-medium text-slate-300 mb-1.5">Full Name</label>
+                    <input type="text" id="full-name" name="name" required minlength="2" autocomplete="name"
+                           placeholder="John Doe"
+                           aria-describedby="full-name-error"
+                           class="field-input">
+                    <p id="full-name-error" class="field-error hidden" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email Address</label>
+                    <input type="email" id="email" name="email" required autocomplete="email"
+                           placeholder="you@example.com"
+                           aria-describedby="email-error"
+                           class="field-input">
+                    <p id="email-error" class="field-error hidden" role="alert"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="service-type" class="block text-sm font-medium text-slate-300 mb-1.5">Service Type</label>
+                        <select id="service-type" name="service" required aria-describedby="service-type-error" class="field-input">
+                            <option value="" disabled selected>Select a service…</option>
+                            <!-- Options populated by script.js from the SERVICES / PACKAGES data -->
+                        </select>
+                        <p id="service-type-error" class="field-error hidden" role="alert"></p>
+                    </div>
+                    <div>
+                        <label for="service-cost" class="block text-sm font-medium text-slate-300 mb-1.5">
+                            Service Cost (₹)
+                        </label>
+                        <input type="number" id="service-cost" name="cost" required min="1" step="1"
+                               placeholder="Auto-filled on selection"
+                               aria-describedby="service-cost-error service-cost-hint"
+                               class="field-input">
+                        <p id="service-cost-hint" class="text-xs text-slate-500 mt-1.5">Set automatically from your selection. Final cost is confirmed after inspection.</p>
+                        <p id="service-cost-error" class="field-error hidden" role="alert"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-medium text-slate-300 mb-1.5">Message</label>
+                    <textarea id="message" name="message" required minlength="10" rows="4"
+                              placeholder="Tell us about your vehicle (make, model, registration number) and anything else we should know…"
+                              aria-describedby="message-error"
+                              class="field-input resize-none"></textarea>
+                    <p id="message-error" class="field-error hidden" role="alert"></p>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-orange-500 text-white py-2.5 rounded-lg font-semibold hover:bg-orange-600 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400 mt-1">
+                    Submit &amp; Request Booking →
+                </button>
+
+                <p class="text-xs text-slate-500 text-center">
+                    By submitting, you agree to be contacted by our team regarding this booking.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section aria-labelledby="why-heading" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 w-full">
+        <h2 id="why-heading" class="text-2xl sm:text-3xl font-bold text-white text-center mb-10">Why Turbocharged</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+                <div class="text-3xl mb-3" aria-hidden="true">🧑‍🔧</div>
+                <h3 class="font-semibold text-white mb-1">Expert Technicians</h3>
+                <p class="text-slate-400 text-sm">Trained hands on every job, from a quick wash to full servicing.</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+                <div class="text-3xl mb-3" aria-hidden="true">🧩</div>
+                <h3 class="font-semibold text-white mb-1">Genuine Parts</h3>
+                <p class="text-slate-400 text-sm">Only genuine spares and fluids go into your vehicle — no shortcuts.</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+                <div class="text-3xl mb-3" aria-hidden="true">🏷️</div>
+                <h3 class="font-semibold text-white mb-1">Transparent Pricing</h3>
+                <p class="text-slate-400 text-sm">Know the cost upfront — no surprise charges after the job is done.</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 text-center">
+                <div class="text-3xl mb-3" aria-hidden="true">⏱️</div>
+                <h3 class="font-semibold text-white mb-1">24-Hour Response</h3>
+                <p class="text-slate-400 text-sm">Every booking request is reviewed and confirmed within 24 hours.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="scroll-mt-16 bg-slate-900/40 border-t border-slate-800 py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Visit or Contact Us</h2>
+                <p class="text-slate-400 mt-2">We'd love to see you at the workshop, or hear from you online.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4 text-sm">
+                    <div class="flex gap-3">
+                        <span class="text-orange-400 text-xl shrink-0" aria-hidden="true">📍</span>
+                        <div>
+                            <p class="text-white font-medium">Address</p>
+                            <p class="text-slate-400 mt-0.5">NH-65, Abdullapurmet<br>Rangareddy, Telangana — 501512</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-orange-400 text-xl shrink-0" aria-hidden="true">📞</span>
+                        <div>
+                            <p class="text-white font-medium">Phone</p>
+                            <a href="tel:+919515925928" class="text-slate-400 hover:text-orange-400 transition-colors mt-0.5 block">95159 25928</a>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-orange-400 text-xl shrink-0" aria-hidden="true">✉</span>
+                        <div>
+                            <p class="text-white font-medium">Email</p>
+                            <a href="mailto:teamturbocharged@gmail.com" class="text-slate-400 hover:text-orange-400 transition-colors mt-0.5 block">teamturbocharged@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/Abdullapurmet+NH-65+Rangareddy+Telangana"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group block bg-slate-900 border border-slate-800 rounded-xl overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400">
+                    <div class="h-56 bg-slate-800 flex items-center justify-center text-slate-500 group-hover:text-orange-400 transition-colors">
+                        <div class="text-center">
+                            <div class="text-5xl mb-3" aria-hidden="true">🗺️</div>
+                            <p class="font-medium text-slate-300">View on Google Maps</p>
+                            <p class="text-sm mt-1">NH-65, Abdullapurmet</p>
+                        </div>
+                    </div>
+                    <div class="p-5 border-t border-slate-800 text-sm text-slate-400">
+                        Get directions to Turbocharged Car Care Center →
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-slate-900 border-t border-slate-800 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div>
+            <div class="text-orange-400 font-bold text-lg mb-3"><span aria-hidden="true">⚡</span> TURBOCHARGED</div>
+            <p class="text-slate-400 leading-relaxed">Professional car care at NH-65, Abdullapurmet, Rangareddy, Telangana — 501512.</p>
+            <p class="text-slate-500 mt-3">📞 <a href="tel:+919515925928" class="hover:text-orange-400 transition-colors">95159 25928</a></p>
+            <p class="text-slate-500 mt-1">✉ <a href="mailto:teamturbocharged@gmail.com" class="hover:text-orange-400 transition-colors">teamturbocharged@gmail.com</a></p>
+        </div>
+        <div>
+            <h3 class="text-slate-300 font-semibold mb-3 uppercase tracking-wider text-xs">Quick Links</h3>
+            <ul class="space-y-2 text-slate-400">
+                <li><a href="#home" data-nav class="nav-link hover:text-orange-400 transition-colors">Home</a></li>
+                <li><a href="#services" data-nav class="nav-link hover:text-orange-400 transition-colors">Services</a></li>
+                <li><a href="#packages" data-nav class="nav-link hover:text-orange-400 transition-colors">Packages</a></li>
+                <li><a href="#book" data-nav class="nav-link hover:text-orange-400 transition-colors">Book Now</a></li>
+                <li><a href="#contact" data-nav class="nav-link hover:text-orange-400 transition-colors">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3 class="text-slate-300 font-semibold mb-3 uppercase tracking-wider text-xs">Our Services</h3>
+            <ul class="space-y-2 text-slate-400">
+                <li>Wash &amp; Detailing</li>
+                <li>Periodic Servicing</li>
+                <li>Wheel Alignment &amp; Balancing</li>
+                <li>Engine Diagnostics</li>
+                <li>Genuine Spare Parts</li>
+            </ul>
+        </div>
+    </div>
+    <div class="border-t border-slate-800 text-center py-4 text-slate-500 text-xs">
+        &copy; <span id="footer-year"></span> Turbocharged Car Care Center. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
