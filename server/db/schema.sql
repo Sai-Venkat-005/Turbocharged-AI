@@ -1,5 +1,5 @@
 -- Turbocharged Car Care Center — SQLite schema
--- Replaces the legacy MySQL `cars` database (see turbocharged/db/cars.sql).
+-- Replaces the original PHP app's MySQL `cars` database (removed; see git history).
 
 CREATE TABLE IF NOT EXISTS admins (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,

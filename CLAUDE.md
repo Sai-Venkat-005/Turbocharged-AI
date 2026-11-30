@@ -6,9 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Turbocharged** — A car service management platform for Turbocharged Car Care Center (NH-65, Abdullapurmet, Rangareddy, Telangana). Customers book service packages and order spare parts online; admins approve bookings and manage inventory.
 
-The app was originally built in PHP/MySQL (`turbocharged/`) and was rewritten in Node.js/Express/SQLite (`server/`), which is now the primary, actively developed app. The PHP version is kept in the repo for reference only — see "Legacy PHP app" below.
+The app is built with Node.js/Express/SQLite (`server/`). It began as a PHP/MySQL app; that legacy code has been removed from the repo (it remains in git history before the decommission commit) — do not reintroduce it.
 
-## Running the Project (server/ — primary app)
+## Running the Project (server/)
 
 **Prerequisites:** Node.js 18+.
 
@@ -24,7 +24,7 @@ npm start
 - Admin: `http://localhost:8000/admin/login` (default: `admin` / `admin`, set in `.env`)
 
 Full architecture, directory layout, and the list of deliberate behavior
-changes vs. the PHP version are documented in `server/README.md` — read that
+changes vs. the original PHP version are documented in `server/README.md` — read that
 first before making changes here.
 
 ## Static landing page (website/)
@@ -64,8 +64,7 @@ server/
 
 **Page structure pattern (customer views):** each EJS view opens with
 `<%- include('partials/header', { pageTitle }) %>`, has its Tailwind-styled
-`<main>` content, and closes with `<%- include('partials/footer') %>` —
-directly analogous to the old `header.php` / `footer.php` include pattern.
+`<main>` content, and closes with `<%- include('partials/footer') %>`.
 Admin views use `partials/admin-header` / `partials/admin-footer` instead,
 which render the admin nav and enforce nothing themselves — auth is enforced
 by the `requireAdmin` middleware in `routes/admin.js`, applied to every route
@@ -96,19 +95,3 @@ below `/admin/login` and `/admin/logout`.
 - Plain Express + EJS — no React/Next, no ORM, prepared statements only
 - Error/success feedback uses view locals (`error`, `success`) rendered as styled Tailwind alert divs — no JavaScript `alert()` calls on the customer or admin pages (destructive admin actions use a small `confirm()` via `public/js/admin.js` instead)
 - No automated tests — manual testing required
-
-## Legacy PHP app (turbocharged/)
-
-Kept for reference; not actively maintained. See git history / the file
-headers there for how it worked. Do not add new features to it — make
-changes in `server/` instead.
-
-**Prerequisites:** PHP 7.4+, MySQL 5.5+.
-
-```bash
-mysql -u root < turbocharged/db/cars.sql
-cd turbocharged
-php -S localhost:8000
-```
-
-Admin: `http://localhost:8000/login.php` (default: `admin` / `admin`).

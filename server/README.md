@@ -1,7 +1,7 @@
 # Turbocharged — Node.js / Express / SQLite
 
-This is a full rewrite of the legacy PHP + MySQL app in `../turbocharged/`,
-using Node.js, Express, EJS views, and SQLite (via `better-sqlite3`) instead.
+This is a full rewrite of the original PHP + MySQL app (since removed from
+the repo; see git history), using Node.js, Express, EJS views, and SQLite (via `better-sqlite3`) instead.
 It implements the same customer booking flow and admin panel, with a couple
 of bug fixes and gap-fills noted below.
 
@@ -54,7 +54,7 @@ server/
 ├── routes/
 │   ├── customer.js         # public site + customer account + booking flow
 │   └── admin.js             # admin login + dashboard + CRUD
-├── views/                   # EJS templates (one per PHP page it replaces)
+├── views/                   # EJS templates, one per page
 │   ├── partials/              # header/footer/admin-header/admin-footer
 │   └── admin/
 └── public/
@@ -62,7 +62,7 @@ server/
     └── uploads/cars/, uploads/spares/   # car & spare part images
 ```
 
-## Behavioral differences from the PHP app
+## Behavioral differences from the original PHP app
 
 These are intentional fixes made during the rewrite, not scope creep — each
 one is a direct correctness/completeness gap in the original:

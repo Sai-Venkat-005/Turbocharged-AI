@@ -410,8 +410,8 @@ function initBookingForm() {
         };
 
         // No backend is wired up in this static build. In production this
-        // request would POST to a booking endpoint (equivalent of the PHP
-        // app's book_car.php / pay.php flow). We still show a confirmation
+        // request would POST to a booking endpoint in server/ (the booking +
+        // payment flow). We still show a confirmation
         // so the booking intent is clear to the visitor.
         submitBooking(data)
             .catch(() => {

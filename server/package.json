@@ -1,7 +1,7 @@
 {
   "name": "turbocharged-server",
   "version": "1.0.0",
-  "description": "Turbocharged Car Care Center — Node.js/Express/SQLite rewrite of the legacy PHP app",
+  "description": "Turbocharged Car Care Center — Node.js/Express/SQLite car service management app",
   "private": true,
   "main": "server.js",
   "scripts": {

@@ -4,7 +4,7 @@ A web platform for car service management at **Turbocharged Car Care Center**, N
 
 Customers browse service packages and spare parts, book online, submit a payment transaction ID, and track approval status. Admins approve or reject bookings, read customer messages, and manage the vehicle and spare-part inventory from a separate panel.
 
-The app was first built in PHP/MySQL (`turbocharged/`) and has been rewritten in **Node.js / Express / SQLite** (`server/`), which is now the primary, actively developed app. The PHP version stays in the repo for reference only.
+The app is built with **Node.js / Express / SQLite** (`server/`). It was originally a PHP/MySQL app; that legacy code has been decommissioned and removed from the repo (it is still available in git history).
 
 ---
 
@@ -12,9 +12,8 @@ The app was first built in PHP/MySQL (`turbocharged/`) and has been rewritten in
 
 | Path | What it is |
 |------|-----------|
-| `server/` | **Primary app**: Node.js + Express + EJS + SQLite. See [`server/README.md`](server/README.md) |
+| `server/` | **The app**: Node.js + Express + EJS + SQLite. See [`server/README.md`](server/README.md) |
 | `website/` | Standalone static landing page (HTML + Tailwind CDN + vanilla JS). Its booking form only validates and shows a confirmation; it is not connected to `server/` |
-| `turbocharged/` | Legacy PHP + MySQL app, kept for reference only. No new features go here |
 | `CLAUDE.md` | Guidance for Claude Code when working in this repo |
 
 ---
@@ -156,9 +155,9 @@ Every table has a `created_at` timestamp.
 
 ---
 
-## Changes vs. the PHP App
+## Changes vs. the Original PHP App
 
-The rewrite also fixes several gaps in the original:
+The Node.js rewrite also fixed several gaps in the original:
 
 - `email UNIQUE` on customers, so repeat guest bookings no longer create duplicate rows
 - Spare-part bookings now appear on the customer status page
@@ -175,16 +174,3 @@ Full details are in [`server/README.md`](server/README.md).
 - Sessions use the in-memory store, so logins are lost when the server restarts. Swap in a persistent store before deploying
 - No automated tests. Test manually
 
----
-
-## Legacy PHP App (turbocharged/)
-
-Kept for reference only and not maintained. To run it you need PHP 7.4+ and MySQL 5.5+:
-
-```bash
-mysql -u root < turbocharged/db/cars.sql
-cd turbocharged
-php -S localhost:8000
-```
-
-Admin login: `http://localhost:8000/login.php` (`admin` / `admin`).
