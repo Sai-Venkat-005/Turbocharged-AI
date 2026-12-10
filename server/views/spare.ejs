@@ -1,0 +1,112 @@
+<%
+const [title, scope] = part.name.split(' — ');
+// Fitment table grouped by brand.
+const byBrand = [];
+fitments.forEach((f) => {
+    let g = byBrand[byBrand.length - 1];
+    if (!g || g.brand !== f.brand_name) byBrand.push((g = { brand: f.brand_name, cars: [] }));
+    g.cars.push(f);
+});
+const brandCount = byBrand.length;
+%>
+<%- include('partials/header', { pageTitle }) %>
+
+<main id="main" class="flex-1">
+    <div class="container-x pt-6">
+        <nav class="flex items-center gap-1.5 text-xs text-zinc-500" aria-label="Breadcrumb">
+            <a href="/spares" class="hover:text-white">Spare parts</a>
+            <%- include('partials/icon', { name: 'chevron', cls: 'size-3' }) %>
+            <a href="/spares?category=<%= part.category %>" class="hover:text-white"><%= CATEGORIES[part.category] %></a>
+            <%- include('partials/icon', { name: 'chevron', cls: 'size-3' }) %>
+            <span class="truncate text-zinc-300" aria-current="page"><%= title %></span>
+        </nav>
+    </div>
+
+    <div class="container-x grid gap-8 pb-16 pt-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+        <div>
+            <div class="card relative overflow-hidden p-6 sm:p-8">
+                <div class="bg-grid pointer-events-none absolute inset-0 opacity-50 mask-fade-b"></div>
+                <div class="relative flex flex-col gap-6 sm:flex-row sm:items-start">
+                    <span class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-accent/20 to-transparent text-accent-300">
+                        <% if (part.image) { %><img src="/uploads/spares/<%= part.image %>" alt="<%= title %>" class="size-full object-cover"><% } else { %><%- include('partials/icon', { name: part.category, cls: 'size-9', stroke: 1.4 }) %><% } %>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="eyebrow"><%= CATEGORIES[part.category] %></p>
+                        <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl"><%= title %></h1>
+                        <% if (scope) { %><p class="mt-1 text-sm text-zinc-400"><%= scope %></p><% } %>
+                        <% if (part.description) { %><p class="mt-4 text-sm leading-relaxed text-zinc-400"><%= part.description %></p><% } %>
+                        <dl class="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+                            <div><dt class="eyebrow !text-[10px]">Price</dt><dd class="mt-1 font-mono text-xl text-white"><%= inr(part.spare_cost) %></dd></div>
+                            <div><dt class="eyebrow !text-[10px]">Part no.</dt><dd class="mt-1 font-mono text-sm text-zinc-300"><%= part.part_number || 'Confirmed at order' %></dd></div>
+                            <div><dt class="eyebrow !text-[10px]">Fits</dt><dd class="mt-1 font-mono text-sm text-zinc-300"><%= fitments.length %> model<%= fitments.length === 1 ? '' : 's' %> · <%= brandCount %> brand<%= brandCount === 1 ? '' : 's' %></dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <section class="mt-8">
+                <h2 class="flex items-center gap-2 text-lg font-semibold tracking-tight text-white"><%- include('partials/icon', { name: 'shield', cls: 'size-4 text-emerald-400' }) %> Compatibility</h2>
+                <p class="mt-1 text-sm text-zinc-500">
+                    <% if (fitments.length > 1) { %>This part is shared across the vehicles below<%= brandCount > 1 ? ', including across brands' : '' %>.<% } else { %>This part is specific to one model.<% } %>
+                </p>
+                <div class="card mt-4 overflow-hidden">
+                    <% byBrand.forEach((g, i) => { %>
+                        <div class="<%= i ? 'border-t border-white/[0.06]' : '' %>">
+                            <p class="bg-white/[0.02] px-4 py-2 eyebrow !text-zinc-400"><%= g.brand %></p>
+                            <ul class="divide-y divide-white/[0.05]">
+                                <% g.cars.forEach((f) => { %>
+                                <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                                    <a href="/cars/<%= f.slug %>" class="flex items-center gap-2 text-sm text-white hover:text-accent-300">
+                                        <%- include('partials/icon', { name: 'check', cls: 'size-3.5 text-emerald-400', stroke: 2.5 }) %> <%= f.full_name %>
+                                    </a>
+                                    <span class="text-xs <%= f.note ? 'text-amber-200' : 'text-zinc-500' %>"><%= f.note || 'All variants' %></span>
+                                </li>
+                                <% }) %>
+                            </ul>
+                        </div>
+                    <% }) %>
+                </div>
+            </section>
+        </div>
+
+        <aside class="lg:sticky lg:top-24 lg:self-start">
+            <form method="post" action="/spares/<%= part.id %>/book" class="card p-5 sm:p-6">
+                <h2 class="font-semibold text-white">Order this part</h2>
+                <p class="mt-1 text-xs text-zinc-500">We confirm fitment and availability, then call you with a pickup or fitting slot.</p>
+
+                <% if (error) { %>
+                    <div class="alert-error mt-4" role="alert"><%- include('partials/icon', { name: 'info', cls: 'size-4 mt-0.5 shrink-0' }) %><span><%= error %></span></div>
+                <% } %>
+
+                <div class="mt-5">
+                    <label class="label" for="car_id">For which vehicle?</label>
+                    <select id="car_id" name="car_id" class="select" required>
+                        <option value="">Select your vehicle</option>
+                        <% byBrand.forEach((g) => { %>
+                            <optgroup label="<%= g.brand %>">
+                                <% g.cars.forEach((f) => { %>
+                                    <option value="<%= f.id %>" <%= Number(form.car_id || selectedCarId) === f.id ? 'selected' : '' %>><%= f.full_name %><%= f.note ? ` (${f.note})` : '' %></option>
+                                <% }) %>
+                            </optgroup>
+                        <% }) %>
+                    </select>
+                    <p class="mt-1.5 text-[11px] text-zinc-600">Only vehicles this part fits are listed.</p>
+                </div>
+
+                <% if (customer) { %>
+                    <p class="mt-5 text-xs text-zinc-500">Ordering as <span class="text-zinc-300"><%= customer.email %></span></p>
+                <% } else { %>
+                    <div class="mt-6 border-t border-white/[0.06] pt-5">
+                        <p class="label">Your details</p>
+                        <%- include('partials/customer-fields', { form }) %>
+                        <p class="mt-3 text-xs text-zinc-500">Already a customer? <a href="/account" class="link">Log in</a> to skip this.</p>
+                    </div>
+                <% } %>
+
+                <button type="submit" class="btn-primary btn-lg mt-5 w-full">Continue to payment · <span class="font-mono"><%= inr(part.spare_cost) %></span></button>
+            </form>
+        </aside>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

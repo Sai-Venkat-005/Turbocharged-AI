@@ -23,74 +23,268 @@ const customers = {
     },
 };
 
-const cars = {
-    listAvailable() {
-        return db.prepare("SELECT * FROM cars WHERE status = 'Available' ORDER BY id DESC").all();
+// ======================= Brands =======================
+
+const brands = {
+    listAll() {
+        return db.prepare('SELECT * FROM brands ORDER BY sort_order, name').all();
+    },
+    // Brands with at least one available model, with the model count.
+    listWithCounts() {
+        return db
+            .prepare(
+                `SELECT b.*, COUNT(c.id) AS model_count
+                 FROM brands b JOIN cars c ON c.brand_id = b.id AND c.status = 'Available'
+                 GROUP BY b.id ORDER BY b.sort_order, b.name`
+            )
+            .all();
     },
     findById(id) {
-        return db.prepare('SELECT * FROM cars WHERE id = ?').get(id);
+        return db.prepare('SELECT * FROM brands WHERE id = ?').get(id);
     },
-    create({ car_name, car_type, image, hire_cost, capacity }) {
+    findOrCreate(name) {
+        const existing = db.prepare('SELECT * FROM brands WHERE lower(name) = lower(?)').get(name);
+        if (existing) return existing;
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const id = db.prepare('INSERT INTO brands (name, slug) VALUES (?, ?)').run(name, slug).lastInsertRowid;
+        return brands.findById(id);
+    },
+};
+
+// ======================= Cars (vehicle models) =======================
+
+const CAR_SELECT = `
+    SELECT c.*, b.name AS brand_name, b.slug AS brand_slug, b.sort_order AS brand_order,
+           b.name || ' ' || c.model AS full_name
+    FROM cars c JOIN brands b ON b.id = c.brand_id
+`;
+
+const cars = {
+    listAvailable() {
+        return db
+            .prepare(
+                `${CAR_SELECT} WHERE c.status = 'Available'
+                 ORDER BY b.sort_order, b.name, c.sales_rank IS NULL, c.sales_rank, c.model`
+            )
+            .all();
+    },
+    // Admin list: every vehicle, including ones hidden from the site.
+    listAll() {
+        return db
+            .prepare(`${CAR_SELECT} ORDER BY b.sort_order, b.name, c.sales_rank IS NULL, c.sales_rank, c.model`)
+            .all();
+    },
+    listPopular(limit = 8) {
+        return db
+            .prepare(`${CAR_SELECT} WHERE c.status = 'Available' AND c.sales_rank IS NOT NULL ORDER BY c.sales_rank LIMIT ?`)
+            .all(limit);
+    },
+    listTrending() {
+        return db
+            .prepare(`${CAR_SELECT} WHERE c.status = 'Available' AND c.is_trending = 1 ORDER BY c.sales_rank IS NULL, c.sales_rank`)
+            .all();
+    },
+    findById(id) {
+        return db.prepare(`${CAR_SELECT} WHERE c.id = ?`).get(id);
+    },
+    findBySlug(slug) {
+        return db.prepare(`${CAR_SELECT} WHERE c.slug = ?`).get(slug);
+    },
+    bodyTypes() {
+        return db
+            .prepare("SELECT body_type, COUNT(*) AS count FROM cars WHERE status = 'Available' GROUP BY body_type ORDER BY count DESC")
+            .all();
+    },
+    create({ brand_id, model, body_type, fuel_types, seats, service_price, is_trending, image }) {
+        const brand = brands.findById(brand_id);
+        const slug = `${brand.slug}-${model}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         const result = db
             .prepare(
-                "INSERT INTO cars (car_name, car_type, image, hire_cost, capacity, status) VALUES (?, ?, ?, ?, ?, 'Available')"
+                `INSERT INTO cars (brand_id, model, slug, body_type, fuel_types, seats, service_price, is_trending, image)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
             )
-            .run(car_name, car_type, image, hire_cost, capacity);
+            .run(brand_id, model, slug, body_type, fuel_types, seats, service_price, is_trending ? 1 : 0, image || null);
         return cars.findById(result.lastInsertRowid);
+    },
+    update(id, { model, body_type, fuel_types, seats, service_price, is_trending, status, image }) {
+        db.prepare(
+            `UPDATE cars SET model = ?, body_type = ?, fuel_types = ?, seats = ?, service_price = ?, is_trending = ?, status = ?,
+                             image = COALESCE(?, image),
+                             image_credit = CASE WHEN ? IS NOT NULL THEN NULL ELSE image_credit END
+             WHERE id = ?`
+        ).run(model, body_type, fuel_types, seats, service_price, is_trending ? 1 : 0, status, image || null, image || null, id);
+        return cars.findById(id);
+    },
+    setTrending(id, trending) {
+        return db.prepare('UPDATE cars SET is_trending = ? WHERE id = ?').run(trending ? 1 : 0, id);
     },
     delete(id) {
         return db.prepare('DELETE FROM cars WHERE id = ?').run(id);
     },
+    countAvailable() {
+        return db.prepare("SELECT COUNT(*) AS count FROM cars WHERE status = 'Available'").get().count;
+    },
 };
 
+// ======================= Spares & fitment =======================
+
+// fit_count: how many vehicles the part fits (shared parts fit several).
+const SPARE_SELECT = `
+    SELECT s.*, (SELECT COUNT(*) FROM spare_fitments f WHERE f.spare_id = s.id) AS fit_count
+    FROM spares s
+`;
+
 const spares = {
-    listAvailable() {
-        return db.prepare("SELECT * FROM spares WHERE status = 'Available' ORDER BY id DESC").all();
-    },
     findById(id) {
-        return db.prepare('SELECT * FROM spares WHERE id = ?').get(id);
+        return db.prepare(`${SPARE_SELECT} WHERE s.id = ?`).get(id);
     },
-    create({ car_name, spare_type, image, spare_cost }) {
-        const result = db
+    // Vehicles a part fits, with the fitment note, ordered by brand.
+    // includeHidden: admin edit form also needs vehicles hidden from the site.
+    fitments(spareId, { includeHidden = false } = {}) {
+        return db
             .prepare(
-                "INSERT INTO spares (car_name, spare_type, image, spare_cost, status) VALUES (?, ?, ?, ?, 'Available')"
+                `SELECT c.id, c.slug, c.model, b.name AS brand_name, b.name || ' ' || c.model AS full_name, f.note
+                 FROM spare_fitments f
+                 JOIN cars c ON c.id = f.car_id
+                 JOIN brands b ON b.id = c.brand_id
+                 WHERE f.spare_id = ? AND (@all OR c.status = 'Available')
+                 ORDER BY b.sort_order, c.model`
             )
-            .run(car_name, spare_type, image, spare_cost);
-        return spares.findById(result.lastInsertRowid);
+            .all({ all: includeHidden ? 1 : 0 }, spareId);
+    },
+    fitsCar(spareId, carId) {
+        return !!db.prepare('SELECT 1 FROM spare_fitments WHERE spare_id = ? AND car_id = ?').get(spareId, carId);
+    },
+    // Every part that fits one vehicle, plus which OTHER vehicles share it.
+    listForCar(carId) {
+        return db
+            .prepare(
+                `SELECT s.*, f.note AS fit_note,
+                        (SELECT group_concat(b2.name || ' ' || c2.model, ', ')
+                           FROM spare_fitments f2
+                           JOIN cars c2 ON c2.id = f2.car_id
+                           JOIN brands b2 ON b2.id = c2.brand_id
+                          WHERE f2.spare_id = s.id AND f2.car_id != f.car_id) AS also_fits
+                 FROM spare_fitments f
+                 JOIN spares s ON s.id = f.spare_id
+                 WHERE f.car_id = ? AND s.status = 'Available'
+                 ORDER BY s.category, s.name`
+            )
+            .all(carId);
+    },
+    // Catalog search for the parts finder / admin list.
+    // includeHidden: admin view, also lists parts marked Unavailable.
+    search({ q = '', category = '', carId = null, limit = 24, offset = 0, includeHidden = false } = {}) {
+        const where = includeHidden ? ['1 = 1'] : ["s.status = 'Available'"];
+        const params = {};
+        if (q) {
+            where.push('s.name LIKE @q');
+            params.q = `%${q}%`;
+        }
+        if (category) {
+            where.push('s.category = @category');
+            params.category = category;
+        }
+        if (carId) {
+            where.push('EXISTS (SELECT 1 FROM spare_fitments f WHERE f.spare_id = s.id AND f.car_id = @carId)');
+            params.carId = carId;
+        }
+        const clause = `WHERE ${where.join(' AND ')}`;
+        const total = db.prepare(`SELECT COUNT(*) AS count FROM spares s ${clause}`).get(params).count;
+        const rows = db
+            .prepare(`${SPARE_SELECT} ${clause} ORDER BY s.category, s.name LIMIT @limit OFFSET @offset`)
+            .all({ ...params, limit, offset });
+        return { total, rows };
+    },
+    categoryCounts(carId = null) {
+        if (carId) {
+            return db
+                .prepare(
+                    `SELECT s.category, COUNT(*) AS count FROM spares s
+                     JOIN spare_fitments f ON f.spare_id = s.id AND f.car_id = ?
+                     WHERE s.status = 'Available' GROUP BY s.category`
+                )
+                .all(carId);
+        }
+        return db
+            .prepare("SELECT category, COUNT(*) AS count FROM spares WHERE status = 'Available' GROUP BY category")
+            .all();
+    },
+    create({ name, category, description, part_number, image, spare_cost, fitments }) {
+        const insert = db.transaction(() => {
+            const id = db
+                .prepare(
+                    'INSERT INTO spares (name, category, description, part_number, image, spare_cost) VALUES (?, ?, ?, ?, ?, ?)'
+                )
+                .run(name, category, description || null, part_number || null, image || null, spare_cost).lastInsertRowid;
+            const fit = db.prepare('INSERT INTO spare_fitments (spare_id, car_id, note) VALUES (?, ?, ?)');
+            fitments.forEach((f) => fit.run(id, f.car_id, f.note || null));
+            return id;
+        });
+        return spares.findById(insert());
+    },
+    // Replaces the part's fields and fitment list. Vehicles that stay selected
+    // keep their existing note; newly added ones get `newNote`.
+    update(id, { name, category, description, part_number, image, spare_cost, status, carIds, newNote }) {
+        db.transaction(() => {
+            db.prepare(
+                `UPDATE spares SET name = ?, category = ?, description = ?, part_number = ?, spare_cost = ?, status = ?,
+                                   image = COALESCE(?, image)
+                 WHERE id = ?`
+            ).run(name, category, description || null, part_number || null, spare_cost, status, image || null, id);
+
+            const keep = new Set(carIds);
+            const current = db.prepare('SELECT car_id FROM spare_fitments WHERE spare_id = ?').all(id).map((r) => r.car_id);
+            const del = db.prepare('DELETE FROM spare_fitments WHERE spare_id = ? AND car_id = ?');
+            current.filter((c) => !keep.has(c)).forEach((c) => del.run(id, c));
+            const add = db.prepare('INSERT OR IGNORE INTO spare_fitments (spare_id, car_id, note) VALUES (?, ?, ?)');
+            carIds.forEach((c) => add.run(id, c, newNote || null));
+        })();
+        return spares.findById(id);
     },
     delete(id) {
         return db.prepare('DELETE FROM spares WHERE id = ?').run(id);
     },
+    countAvailable() {
+        return db.prepare("SELECT COUNT(*) AS count FROM spares WHERE status = 'Available'").get().count;
+    },
+    countFitments() {
+        return db.prepare('SELECT COUNT(*) AS count FROM spare_fitments').get().count;
+    },
 };
 
-const BOOKING_JOIN = `
+// ======================= Bookings =======================
+
+const BOOKING_SELECT = `
     SELECT
-        b.id, b.customer_id, b.car_id, b.spare_id, b.status, b.transaction_id, b.created_at,
-        c.car_name   AS car_name,
-        c.hire_cost  AS car_cost,
-        s.car_name   AS spare_vehicle,
-        s.spare_type AS spare_type,
-        s.spare_cost AS spare_cost
+        b.id, b.customer_id, b.kind, b.car_id, b.spare_id, b.package, b.amount,
+        b.status, b.transaction_id, b.created_at,
+        br.name || ' ' || c.model AS car_name,
+        c.slug     AS car_slug,
+        s.name     AS spare_name,
+        s.category AS spare_category
     FROM bookings b
-    LEFT JOIN cars   c ON b.car_id = c.id
-    LEFT JOIN spares s ON b.spare_id = s.id
+    LEFT JOIN cars   c  ON b.car_id = c.id
+    LEFT JOIN brands br ON br.id = c.brand_id
+    LEFT JOIN spares s  ON b.spare_id = s.id
 `;
 
 const bookings = {
-    createForCar({ customer_id, car_id }) {
-        const result = db
-            .prepare("INSERT INTO bookings (customer_id, car_id, status) VALUES (?, ?, 'Pending')")
-            .run(customer_id, car_id);
-        return result.lastInsertRowid;
+    createService({ customer_id, car_id, package: pkg, amount }) {
+        return db
+            .prepare("INSERT INTO bookings (customer_id, kind, car_id, package, amount, status) VALUES (?, 'service', ?, ?, ?, 'Pending')")
+            .run(customer_id, car_id, pkg, amount).lastInsertRowid;
     },
-    createForSpare({ customer_id, spare_id }) {
-        const result = db
-            .prepare("INSERT INTO bookings (customer_id, spare_id, status) VALUES (?, ?, 'Pending')")
-            .run(customer_id, spare_id);
-        return result.lastInsertRowid;
+    createSpare({ customer_id, spare_id, car_id, amount }) {
+        return db
+            .prepare("INSERT INTO bookings (customer_id, kind, spare_id, car_id, amount, status) VALUES (?, 'spare', ?, ?, ?, 'Pending')")
+            .run(customer_id, spare_id, car_id, amount).lastInsertRowid;
     },
     findLatestByCustomer(customer_id) {
-        return db.prepare(`${BOOKING_JOIN} WHERE b.customer_id = ? ORDER BY b.id DESC LIMIT 1`).get(customer_id);
+        return db.prepare(`${BOOKING_SELECT} WHERE b.customer_id = ? ORDER BY b.id DESC LIMIT 1`).get(customer_id);
+    },
+    listByCustomer(customer_id) {
+        return db.prepare(`${BOOKING_SELECT} WHERE b.customer_id = ? ORDER BY b.id DESC`).all(customer_id);
     },
     setTransactionIdForLatestPending({ customer_id, transaction_id }) {
         const result = db
@@ -106,19 +300,10 @@ const bookings = {
     listAll() {
         return db
             .prepare(
-                `SELECT
-                    b.id, b.status, b.transaction_id, b.created_at,
-                    cu.full_name, cu.phone,
-                    c.car_name   AS car_name,
-                    c.hire_cost  AS car_cost,
-                    s.car_name   AS spare_vehicle,
-                    s.spare_type AS spare_type,
-                    s.spare_cost AS spare_cost
-                 FROM bookings b
-                 JOIN customers cu ON b.customer_id = cu.id
-                 LEFT JOIN cars   c ON b.car_id = c.id
-                 LEFT JOIN spares s ON b.spare_id = s.id
-                 ORDER BY b.id DESC`
+                `SELECT x.*, cu.full_name, cu.phone, cu.email
+                 FROM (${BOOKING_SELECT}) x
+                 JOIN customers cu ON x.customer_id = cu.id
+                 ORDER BY x.id DESC`
             )
             .all();
     },
@@ -158,4 +343,4 @@ const messages = {
     },
 };
 
-module.exports = { admins, customers, cars, spares, bookings, messages };
+module.exports = { admins, customers, brands, cars, spares, bookings, messages };

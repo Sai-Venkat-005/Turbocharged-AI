@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**Turbocharged** — A car service management platform for Turbocharged Car Care Center (NH-65, Abdullapurmet, Rangareddy, Telangana). Customers book service packages and order spare parts online; admins approve bookings and manage inventory.
+**Turbocharged** — A multi-brand car service platform for Turbocharged Car Care Center (NH-65, Abdullapurmet, Rangareddy, Telangana). Customers pick their car (brand → model), book a service package, and order spare parts that are mapped to the exact vehicles they fit; admins approve bookings and manage the vehicle and parts catalog. It must work well in both mobile and desktop browsers.
 
 The app is built with Node.js/Express/SQLite (`server/`). It began as a PHP/MySQL app; that legacy code has been removed from the repo (it remains in git history before the decommission commit) — do not reintroduce it.
 
 ## Running the Project (server/)
 
-**Prerequisites:** Node.js 18+.
+**Prerequisites:** Node.js 18–24 (use 22, see `server/.nvmrc`). Node 25+ has no prebuilt `better-sqlite3` binary and the source build fails.
 
 ```bash
 cd server
@@ -18,6 +18,8 @@ npm install
 cp .env.example .env
 npm run setup      # creates & seeds the SQLite database
 npm start
+
+npm run db:reset   # delete the local DB and re-seed (needed after schema changes)
 ```
 
 - Customer portal: `http://localhost:8000/`
@@ -45,11 +47,17 @@ server/
 ├── server.js             # Express app entry point, middleware wiring
 ├── config.js             # env var loading (.env)
 ├── db/
-│   ├── schema.sql          # SQLite schema (admins, customers, cars, spares, bookings, messages)
-│   ├── db.js                # connection; applies schema.sql on every boot
-│   ├── migrate.js             # npm run db:migrate — explicit schema-apply step
-│   ├── seed.js                # npm run db:seed — admin account + demo inventory
-│   └── models.js                # all prepared-statement queries, grouped by entity
+│   ├── schema.sql          # SQLite schema (admins, customers, brands, cars, spares, spare_fitments, bookings, messages)
+│   ├── db.js                # connection; applies schema.sql on every boot, refuses a pre-v2 DB file
+│   ├── migrate.js / reset.js  # npm run db:migrate / db:reset
+│   ├── seed.js                # npm run db:seed — admin account + catalog
+│   ├── models.js              # all prepared-statement queries, grouped by entity
+│   └── catalog/
+│       ├── vehicles.js        # brands, models, engine families, platforms, body shells, sales ranks
+│       ├── parts.js           # generates parts + fitments from vehicles.js
+│       ├── fetch-images.js    # npm run catalog:images — Wikimedia Commons photos + credits
+│       └── image-credits.json # photo attribution, shown on car pages
+├── lib/catalog.js          # service packages, part categories, formatting helpers
 ├── middleware/
 │   ├── auth.js             # requireCustomer / requireAdmin / exposeSessionToViews
 │   └── upload.js            # multer config for car/spare image uploads
@@ -57,7 +65,7 @@ server/
 │   ├── customer.js           # public site + customer account + booking flow
 │   └── admin.js                # admin login + dashboard + CRUD
 ├── views/                      # EJS templates, one per page
-│   ├── partials/                  # header/footer/admin-header/admin-footer
+│   ├── partials/                  # head (design system), header/footer, admin-header/footer, icon, car-card, …
 │   └── admin/
 └── public/                        # static assets: css/, js/, uploads/cars/, uploads/spares/
 ```
@@ -72,9 +80,19 @@ below `/admin/login` and `/admin/logout`.
 
 ## UI / Styling
 
-- **CSS framework:** Tailwind CSS via CDN (`<script src="https://cdn.tailwindcss.com">`) — no build step
-- **Design system:** Dark theme — `bg-slate-950` page, `bg-slate-900` cards/nav, `orange-500` accent
-- All form inputs use class pattern: `bg-slate-800 border border-slate-700 rounded-lg px-4 py-2.5 ... focus:ring-2 focus:ring-orange-500`
+- **CSS framework:** Tailwind CSS via CDN (Play CDN) — no build step
+- **Design system lives in `views/partials/head.ejs`**: Tailwind config (Geist / Geist Mono fonts, `ink-*` near-black surfaces, `accent` orange `#ff6a2b`) and component classes defined once with `@apply` in a `<style type="text/tailwindcss">` block. Use them instead of long utility strings:
+  `.btn-primary` `.btn-secondary` `.btn-ghost` `.btn-danger` (+ `.btn-sm` / `.btn-lg`), `.input` `.select` `.label`, `.card` `.card-hover`, `.chip` `.chip-active`, `.tag`, `.spec`, `.eyebrow`, `.alert-error` `.alert-success`, `.status-Pending|Approved|Rejected`, `.container-x`
+- Icons: `include('partials/icon', { name, cls })` (inline SVG line icons) — no emoji in the UI
+- Mobile-first: bottom tab bar on small screens (in `partials/footer.ejs`), horizontal scroll rows, 2-column car grid on phones
+- Every page works without JS; `public/js/main.js` only enhances (brand → model finder, instant filters on `/cars`, package price sync)
+
+## Catalog & fitment
+
+- Vehicle data is in `db/catalog/vehicles.js`. Popular ranks come from public H1 2026 India sales data; `trending: true` marks new launches / fastest growers.
+- Car photos come **only** from Wikimedia Commons (`npm run catalog:images`), with credits stored in `image-credits.json` and shown on car pages. Do not copy photos or listings from car or parts portals (CarDekho, Boodmo, …): they are not licensed for reuse.
+- Parts are generated in `db/catalog/parts.js`: engine consumables are shared by engine family, brakes/filters by platform, glass/mirrors by body shell (badge-twins only), lamps/bumpers are model-specific. A part may only be ordered for a vehicle in its `spare_fitments`.
+- Seed prices are indicative and OEM part numbers are blank on purpose; admins edit them.
 
 ## SQL / Security
 
@@ -85,9 +103,9 @@ below `/admin/login` and `/admin/logout`.
 
 ## Key Flows
 
-**Customer auth:** `email` + `reg_no` (vehicle registration number used as password) → checked against `customers` table
+**Customer auth:** `email` + `reg_no` (vehicle registration number used as password, compared case-insensitively; stored upper-case) → checked against `customers` table
 **Admin auth:** `uname` + `pass` → checked against `admins` table (bcrypt), session stores `req.session.admin = { id, username }`
-**Booking:** a `bookings` row is inserted with `status = 'Pending'` for either a `car_id` or a `spare_id`; admin uses `/admin/requests` to Approve, Reject, or Delete
+**Booking:** a `bookings` row is inserted with `status = 'Pending'` and `kind` = `service` (car + package + amount, from `/cars/:slug`) or `spare` (part + the customer's vehicle, which must be in the part's fitment, from `/spares/:id`); admin uses `/admin/requests` to Approve, Reject, or Delete
 **Payment:** Transaction ID stored on the customer's latest pending booking via `POST /pay`
 
 ## Code Patterns

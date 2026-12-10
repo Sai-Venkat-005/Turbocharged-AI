@@ -1,0 +1,86 @@
+<%#
+  Shared <head> for customer and admin pages: Tailwind (Play CDN, no build
+  step), the design tokens, and the component classes every view uses
+  (.btn, .input, .card, .chip, …). Change the look here, not per page.
+%>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6a2b'/%3E%3Cpath d='M18 5 9 18h6l-1 9 9-13h-6z' fill='white'/%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                },
+                colors: {
+                    ink: { 950: '#08090b', 900: '#0e1013', 850: '#13161a', 800: '#1a1d22', 700: '#262a31' },
+                    accent: { DEFAULT: '#ff6a2b', 300: '#ffa47a', 400: '#ff8650', 500: '#ff6a2b', 600: '#ec5419' },
+                },
+            },
+        },
+    };
+</script>
+<style type="text/tailwindcss">
+    @layer base {
+        html { -webkit-tap-highlight-color: transparent; }
+        body { @apply bg-ink-950 text-zinc-200 antialiased font-sans; font-feature-settings: 'ss01', 'cv11'; }
+        ::selection { @apply bg-accent/30 text-white; }
+        :focus-visible { @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-ink-950; }
+    }
+    @layer components {
+        .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+        .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500; }
+        .h-display { @apply text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl; }
+        .h-section { @apply text-xl font-semibold tracking-tight text-white sm:text-2xl; }
+
+        .card { @apply rounded-2xl border border-white/[0.07] bg-ink-900; }
+        .card-hover { @apply transition duration-200 hover:border-white/[0.16] hover:bg-ink-850; }
+
+        .btn { @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-medium transition duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50; }
+        .btn-primary { @apply btn bg-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_30px_-12px_rgba(255,106,43,0.8)] hover:bg-accent-600; }
+        .btn-secondary { @apply btn border border-white/10 bg-white/[0.05] text-zinc-100 hover:border-white/20 hover:bg-white/[0.09]; }
+        .btn-ghost { @apply btn text-zinc-400 hover:bg-white/[0.06] hover:text-white; }
+        .btn-danger { @apply btn border border-red-500/25 text-red-300 hover:border-red-400/50 hover:bg-red-500/10; }
+        .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+        .btn-lg { @apply px-5 py-3 text-[15px]; }
+
+        .label { @apply mb-1.5 block text-xs font-medium text-zinc-400; }
+        .input { @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 transition focus:border-accent/60 focus:bg-white/[0.05] focus:outline-none focus:ring-4 focus:ring-accent/15 focus:ring-offset-0; }
+        .select { @apply input appearance-none bg-no-repeat pr-10; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 0.85rem center; }
+        .select option { @apply bg-ink-850 text-zinc-100; }
+
+        .chip { @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-zinc-400 transition hover:border-white/25 hover:text-white; }
+        .chip-active { @apply border-accent/50 bg-accent/10 text-white hover:border-accent/70; }
+        .tag { @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider; }
+        .spec { @apply rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5; }
+
+        .alert-error { @apply flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/[0.07] px-4 py-3 text-sm text-red-200; }
+        .alert-success { @apply flex items-start gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] px-4 py-3 text-sm text-emerald-200; }
+
+        .status-Pending { @apply border-amber-400/30 bg-amber-400/10 text-amber-300; }
+        .status-Approved { @apply border-emerald-400/30 bg-emerald-400/10 text-emerald-300; }
+        .status-Rejected { @apply border-red-400/30 bg-red-400/10 text-red-300; }
+
+        .link { @apply text-accent-400 underline-offset-4 transition hover:text-accent-300 hover:underline; }
+    }
+    @layer utilities {
+        .scrollbar-none { scrollbar-width: none; }
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .bg-grid {
+            background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .mask-fade-b { mask-image: linear-gradient(to bottom, black 40%, transparent); }
+        .mask-fade-x { mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent); }
+        .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+    }
+</style>
+<link rel="stylesheet" href="/css/styles.css">

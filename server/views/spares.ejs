@@ -1,44 +1,107 @@
+<%
+// Build a /spares URL keeping the current filters, with overrides.
+const url = (over = {}) => {
+    const p = { car: car ? car.slug : '', category: filters.category, q: filters.q, page: '', ...over };
+    const qs = Object.entries(p).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+    return '/spares' + (qs ? '?' + qs : '');
+};
+const allCount = Object.values(counts).reduce((a, b) => a + b, 0);
+%>
 <%- include('partials/header', { pageTitle }) %>
 
-<div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border-b border-slate-800 py-16 text-center">
-    <div class="max-w-2xl mx-auto px-4">
-        <h1 class="text-4xl font-bold text-white mb-3">Spare <span class="text-orange-400">Parts</span></h1>
-        <p class="text-slate-400 text-lg">Genuine spare parts and accessories for your vehicle</p>
-    </div>
-</div>
-
-<main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-12 w-full">
-    <% if (parts.length === 0) { %>
-        <div class="text-center py-20 text-slate-400">
-            <div class="text-5xl mb-4">🔩</div>
-            <p class="text-lg">No spare parts available at the moment.</p>
-            <p class="text-sm mt-2">Check back soon — more parts will be added.</p>
-        </div>
-    <% } else { %>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <% parts.forEach((part) => { %>
-            <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/40 transition-all group">
-                <a href="/spares/<%= part.id %>">
-                    <div class="overflow-hidden h-48 bg-slate-800">
-                        <img src="/uploads/spares/<%= part.image %>" alt="<%= part.car_name %>"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    </div>
-                </a>
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-white"><%= part.car_name %></h3>
-                    <p class="text-slate-400 text-sm mt-1"><%= part.spare_type %></p>
-                    <div class="flex items-center justify-between mt-5">
-                        <span class="text-orange-400 font-bold text-xl">₹<%= part.spare_cost.toLocaleString('en-IN') %></span>
-                        <a href="/spares/<%= part.id %>"
-                           class="bg-orange-500 text-white text-sm px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors font-medium">
-                            Order Now →
-                        </a>
-                    </div>
-                </div>
+<main id="main" class="flex-1">
+    <section class="relative overflow-hidden border-b border-white/[0.06]">
+        <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-70"></div>
+        <div class="container-x relative grid gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_420px] lg:items-end">
+            <div>
+                <p class="eyebrow">Parts finder</p>
+                <h1 class="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                    <% if (car) { %>Parts for the <span class="text-accent-400"><%= car.full_name %></span><% } else { %>Find parts that fit your car<% } %>
+                </h1>
+                <p class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">
+                    Every part is mapped to the exact vehicles it fits: by engine family for filters and plugs, by platform for brakes, by body for glass and mirrors.
+                    <% if (car) { %><a href="/cars/<%= car.slug %>" class="link">Book a service for this car →</a><% } %>
+                </p>
             </div>
-            <% }) %>
+
+            <form class="card p-4" data-finder data-finder-selected="<%= car ? car.slug : '' %>" action="/spares" method="get">
+                <p class="label">Your vehicle</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <select class="select" data-finder-brand aria-label="Brand"><option value="">Brand</option></select>
+                    <select class="select" data-finder-model aria-label="Model" disabled><option value="">Model</option></select>
+                </div>
+                <div class="mt-2.5 flex gap-2">
+                    <button type="submit" class="btn-primary flex-1" data-finder-go="/spares?car={slug}" disabled>Show parts that fit</button>
+                    <% if (car) { %><a href="<%= url({ car: '', page: '' }) %>" class="btn-secondary" aria-label="Clear vehicle"><%- include('partials/icon', { name: 'x' }) %></a><% } %>
+                </div>
+                <script type="application/json" data-finder-data><%- JSON.stringify(finder).replace(/</g, '\\u003c') %></script>
+            </form>
         </div>
-    <% } %>
+    </section>
+
+    <div class="container-x py-8 sm:py-10">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div class="scrollbar-none mask-fade-x -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Category">
+                <a href="<%= url({ category: '' }) %>" class="chip <%= !filters.category ? 'chip-active' : '' %>">All <span class="font-mono text-zinc-500"><%= allCount %></span></a>
+                <% Object.entries(CATEGORIES).forEach(([key, label]) => { if (!counts[key]) return; %>
+                    <a href="<%= url({ category: key }) %>" class="chip <%= filters.category === key ? 'chip-active' : '' %>">
+                        <%- include('partials/icon', { name: key, cls: 'size-3.5' }) %> <%= label %> <span class="font-mono text-zinc-500"><%= counts[key] %></span>
+                    </a>
+                <% }) %>
+            </div>
+            <form action="/spares" method="get" class="relative lg:w-72">
+                <% if (car) { %><input type="hidden" name="car" value="<%= car.slug %>"><% } %>
+                <% if (filters.category) { %><input type="hidden" name="category" value="<%= filters.category %>"><% } %>
+                <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"><%- include('partials/icon', { name: 'search' }) %></span>
+                <input type="search" name="q" value="<%= filters.q %>" placeholder="Search parts, e.g. brake pad" class="input !py-2 pl-10" aria-label="Search parts">
+            </form>
+        </div>
+
+        <% if (!car) { %>
+            <div class="mt-6 flex items-start gap-3 rounded-2xl border border-sky-400/15 bg-sky-400/[0.05] px-4 py-3 text-sm text-sky-100/90">
+                <%- include('partials/icon', { name: 'info', cls: 'size-4 mt-0.5 shrink-0 text-sky-300' }) %>
+                <p>Showing the full catalog. <strong class="font-medium text-white">Select your vehicle above</strong> to see only the parts that fit it.</p>
+            </div>
+        <% } %>
+
+        <p class="mt-6 font-mono text-xs text-zinc-500"><%= total %> part<%= total === 1 ? '' : 's' %><%= filters.q ? ` matching “${filters.q}”` : '' %></p>
+
+        <% if (!parts.length) { %>
+            <div class="card mt-4 grid place-items-center px-6 py-16 text-center">
+                <p class="font-medium text-white">No parts found</p>
+                <p class="mt-1 text-sm text-zinc-500">Try a different search or category. We can also source parts on request.</p>
+                <a href="/message" class="btn-secondary btn-sm mt-5">Ask us for a part</a>
+            </div>
+        <% } else { %>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <% parts.forEach((p) => { const [title, scope] = p.name.split(' — '); %>
+                <li>
+                    <a href="/spares/<%= p.id %><%= car ? '?car=' + car.slug : '' %>" class="group card card-hover flex h-full gap-4 p-4">
+                        <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.03] text-zinc-400 transition group-hover:text-accent-400">
+                            <% if (p.image) { %><img src="/uploads/spares/<%= p.image %>" alt="" class="size-full object-cover" loading="lazy"><% } else { %><%- include('partials/icon', { name: p.category, cls: 'size-5' }) %><% } %>
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm font-medium leading-snug text-white"><%= title %></p>
+                            <p class="mt-0.5 line-clamp-1 text-xs text-zinc-500"><%= scope || CATEGORIES[p.category] %></p>
+                            <div class="mt-3 flex items-center justify-between gap-2">
+                                <span class="tag border border-white/10 text-zinc-400">Fits <%= p.fit_count %> model<%= p.fit_count === 1 ? '' : 's' %></span>
+                                <span class="font-mono text-sm text-white"><%= inr(p.spare_cost) %></span>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+                <% }) %>
+            </ul>
+
+            <% if (pages > 1) { %>
+                <nav class="mt-8 flex items-center justify-center gap-2" aria-label="Pagination">
+                    <% if (page > 1) { %><a href="<%= url({ page: page - 1 }) %>" class="btn-secondary btn-sm">← Prev</a><% } %>
+                    <span class="px-3 font-mono text-xs text-zinc-500">Page <%= page %> / <%= pages %></span>
+                    <% if (page < pages) { %><a href="<%= url({ page: page + 1 }) %>" class="btn-secondary btn-sm">Next →</a><% } %>
+                </nav>
+            <% } %>
+        <% } %>
+    </div>
 </main>
 
 <%- include('partials/footer') %>

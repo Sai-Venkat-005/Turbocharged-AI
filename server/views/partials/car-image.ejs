@@ -1,0 +1,13 @@
+<%# Car photo, or a neutral placeholder when no licensed photo exists. Locals: car, cls, eager %>
+<% if (car.image) { %>
+    <img src="/uploads/cars/<%= car.image %>" alt="<%= car.full_name %>" class="<%= cls %>" <%= typeof eager !== 'undefined' && eager ? 'fetchpriority=high' : 'loading=lazy decoding=async' %>>
+<% } else { %>
+    <div class="<%= cls %> relative grid place-items-center bg-gradient-to-br from-ink-800 to-ink-900" role="img" aria-label="<%= car.full_name %> (photo coming soon)">
+        <div class="bg-grid absolute inset-0 opacity-60"></div>
+        <svg class="relative w-1/2 max-w-[220px] text-white/[0.12]" viewBox="0 0 220 80" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 58h192M20 58c-6 0-8-4-8-9v-6c0-4 3-7 7-8l34-6 26-15c5-3 11-4 17-4h38c7 0 13 2 18 6l20 15 26 5c6 1 10 5 10 11v4c0 5-3 7-8 7"/>
+            <circle cx="56" cy="58" r="13"/><circle cx="164" cy="58" r="13"/><path d="M84 29h86"/>
+        </svg>
+        <span class="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600">Photo coming soon</span>
+    </div>
+<% } %>

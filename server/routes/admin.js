@@ -1,10 +1,13 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const { admins, cars, spares, bookings, messages } = require('../db/models');
+const { admins, brands, cars, spares, bookings, messages } = require('../db/models');
 const { requireAdmin } = require('../middleware/auth');
 const { uploadCarImage, uploadSpareImage } = require('../middleware/upload');
+const { CATEGORIES } = require('../lib/catalog');
 
 const router = express.Router();
+
+const ADMIN_PARTS_PAGE_SIZE = 40;
 
 // ======================= Auth =======================
 
@@ -41,16 +44,19 @@ router.get('/', (req, res) => {
         stats: {
             pendingRequests: bookings.countByStatus('Pending'),
             unreadMessages: messages.countUnread(),
-            totalCars: cars.listAvailable().length,
-            totalSpares: spares.listAvailable().length,
+            totalCars: cars.countAvailable(),
+            totalSpares: spares.countAvailable(),
+            totalFitments: spares.countFitments(),
+            totalBrands: brands.listWithCounts().length,
         },
+        recent: bookings.listAll().slice(0, 6),
     });
 });
 
 // ======================= Service requests (bookings) =======================
 
 router.get('/requests', (req, res) => {
-    res.render('admin/requests', { pageTitle: 'Service Requests', requests: bookings.listAll() });
+    res.render('admin/requests', { pageTitle: 'Bookings', requests: bookings.listAll() });
 });
 
 router.post('/requests/:id/approve', (req, res) => {
@@ -68,38 +74,98 @@ router.post('/requests/:id/delete', (req, res) => {
     res.redirect('/admin/requests');
 });
 
-// ======================= Vehicles (service packages) =======================
+// ======================= Vehicles =======================
 
-router.get('/vehicles', (req, res) => {
-    res.render('admin/vehicles', { pageTitle: 'Vehicle Management', vehicles: cars.listAvailable(), error: null, success: null });
-});
+function renderVehicles(res, { error = null, success = null, form = {} } = {}) {
+    res.render('admin/vehicles', {
+        pageTitle: 'Vehicles',
+        vehicles: cars.listAll(),
+        brandList: brands.listAll(),
+        error,
+        success,
+        form,
+    });
+}
+
+router.get('/vehicles', (req, res) => renderVehicles(res));
 
 router.post('/vehicles', uploadCarImage.single('image'), (req, res) => {
-    const { car_name, car_type, hire_cost, capacity } = req.body;
-    const renderError = (error) =>
-        res.render('admin/vehicles', { pageTitle: 'Vehicle Management', vehicles: cars.listAvailable(), error, success: null });
+    const { brand_id, new_brand, model, body_type, fuel_types, seats, service_price, is_trending } = req.body;
+    const fail = (error) => renderVehicles(res, { error, form: req.body });
 
-    if (!car_name || !car_type || !hire_cost || !capacity) {
-        return renderError('Please fill in all fields.');
-    }
-    if (!req.file) {
-        return renderError('Please choose an image for this service package.');
+    if ((!brand_id && !new_brand?.trim()) || [model, body_type, fuel_types, seats, service_price].some((v) => !v || !String(v).trim())) {
+        return fail('Please fill in all fields.');
     }
 
-    cars.create({
-        car_name: car_name.trim(),
-        car_type: car_type.trim(),
-        image: req.file.filename,
-        hire_cost: parseInt(hire_cost, 10),
-        capacity: parseInt(capacity, 10),
-    });
+    const brand = new_brand?.trim() ? brands.findOrCreate(new_brand.trim()) : brands.findById(Number(brand_id));
+    if (!brand) return fail('Please choose a brand.');
 
-    res.render('admin/vehicles', {
-        pageTitle: 'Vehicle Management',
-        vehicles: cars.listAvailable(),
-        error: null,
-        success: 'Vehicle added successfully.',
-    });
+    try {
+        cars.create({
+            brand_id: brand.id,
+            model: model.trim(),
+            body_type: body_type.trim(),
+            fuel_types: fuel_types.trim(),
+            seats: parseInt(seats, 10),
+            service_price: parseInt(service_price, 10),
+            is_trending: is_trending === 'on',
+            image: req.file ? req.file.filename : null,
+        });
+    } catch (err) {
+        if (String(err.message).includes('UNIQUE')) return fail(`${brand.name} ${model.trim()} is already in the catalog.`);
+        throw err;
+    }
+
+    renderVehicles(res, { success: `${brand.name} ${model.trim()} added.` });
+});
+
+// ---- Edit a vehicle ----
+
+const isBlank = (v) => !v || !String(v).trim();
+
+function renderVehicleEdit(res, car, { error = null, form = null } = {}) {
+    res.render('admin/vehicle-edit', { pageTitle: `Edit ${car.full_name}`, car, form: form || car, error });
+}
+
+router.get('/vehicles/:id/edit', (req, res) => {
+    const car = cars.findById(Number(req.params.id));
+    if (!car) return res.redirect('/admin/vehicles');
+    renderVehicleEdit(res, car);
+});
+
+router.post('/vehicles/:id', uploadCarImage.single('image'), (req, res) => {
+    const car = cars.findById(Number(req.params.id));
+    if (!car) return res.redirect('/admin/vehicles');
+
+    const { model, body_type, fuel_types, seats, service_price, is_trending, status } = req.body;
+    if ([model, body_type, fuel_types, seats, service_price].some(isBlank)) {
+        return renderVehicleEdit(res, car, { error: 'Please fill in all fields.', form: { ...car, ...req.body } });
+    }
+
+    try {
+        cars.update(car.id, {
+            model: model.trim(),
+            body_type: body_type.trim(),
+            fuel_types: fuel_types.trim(),
+            seats: parseInt(seats, 10),
+            service_price: parseInt(service_price, 10),
+            is_trending: is_trending === 'on',
+            status: status === 'Unavailable' ? 'Unavailable' : 'Available',
+            image: req.file ? req.file.filename : null,
+        });
+    } catch (err) {
+        if (String(err.message).includes('UNIQUE')) {
+            return renderVehicleEdit(res, car, { error: 'Another vehicle of this brand already has that model name.', form: { ...car, ...req.body } });
+        }
+        throw err;
+    }
+    res.redirect('/admin/vehicles#v-' + car.id);
+});
+
+router.post('/vehicles/:id/trending', (req, res) => {
+    const car = cars.findById(Number(req.params.id));
+    if (car) cars.setTrending(car.id, !car.is_trending);
+    res.redirect('/admin/vehicles#v-' + Number(req.params.id));
 });
 
 router.post('/vehicles/:id/delete', (req, res) => {
@@ -109,46 +175,132 @@ router.post('/vehicles/:id/delete', (req, res) => {
 
 // ======================= Spare parts =======================
 
-router.get('/spares', (req, res) => {
-    res.render('admin/spares', { pageTitle: 'Spare Parts Management', parts: spares.listAvailable(), error: null, success: null });
-});
-
-router.post('/spares', uploadSpareImage.single('image'), (req, res) => {
-    const { car_name, spare_type, spare_cost } = req.body;
-    const renderError = (error) =>
-        res.render('admin/spares', { pageTitle: 'Spare Parts Management', parts: spares.listAvailable(), error, success: null });
-
-    if (!car_name || !spare_type || !spare_cost) {
-        return renderError('Please fill in all fields.');
-    }
-    if (!req.file) {
-        return renderError('Please choose an image for this spare part.');
-    }
-
-    spares.create({
-        car_name: car_name.trim(),
-        spare_type: spare_type.trim(),
-        image: req.file.filename,
-        spare_cost: parseInt(spare_cost, 10),
+function renderSpares(req, res, { error = null, success = null, form = {} } = {}) {
+    const car = req.query.car ? cars.findBySlug(String(req.query.car)) : null;
+    const category = CATEGORIES[req.query.category] ? String(req.query.category) : '';
+    const q = String(req.query.q || '').trim().slice(0, 80);
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const { total, rows } = spares.search({
+        q,
+        category,
+        carId: car ? car.id : null,
+        limit: ADMIN_PARTS_PAGE_SIZE,
+        offset: (page - 1) * ADMIN_PARTS_PAGE_SIZE,
+        includeHidden: true,
     });
 
     res.render('admin/spares', {
-        pageTitle: 'Spare Parts Management',
-        parts: spares.listAvailable(),
-        error: null,
-        success: 'Spare part added successfully.',
+        pageTitle: 'Spare Parts',
+        parts: rows.map((p) => ({ ...p, fitments: spares.fitments(p.id, { includeHidden: true }) })),
+        total,
+        page,
+        pages: Math.max(1, Math.ceil(total / ADMIN_PARTS_PAGE_SIZE)),
+        filters: { car: car ? car.slug : '', category, q },
+        vehicles: cars.listAll(),
+        error,
+        success,
+        form,
     });
+}
+
+router.get('/spares', (req, res) => renderSpares(req, res));
+
+router.post('/spares', uploadSpareImage.single('image'), (req, res) => {
+    const { name, category, description, part_number, spare_cost, fit_note } = req.body;
+    const fail = (error) => renderSpares(req, res, { error, form: req.body });
+
+    if (!name?.trim() || !CATEGORIES[category] || !spare_cost) {
+        return fail('Please fill in the part name, category and price.');
+    }
+
+    // Checkbox list → array of car ids; every id must be a real vehicle.
+    const carIds = [].concat(req.body.car_ids || []).map(Number).filter(Boolean);
+    const valid = carIds.filter((id) => cars.findById(id));
+    if (!valid.length) return fail('Select at least one vehicle this part fits.');
+
+    try {
+        spares.create({
+            name: name.trim(),
+            category,
+            description: description?.trim(),
+            part_number: part_number?.trim(),
+            image: req.file ? req.file.filename : null,
+            spare_cost: parseInt(spare_cost, 10),
+            fitments: valid.map((car_id) => ({ car_id, note: fit_note?.trim() || null })),
+        });
+    } catch (err) {
+        if (String(err.message).includes('UNIQUE')) return fail('A part with this name already exists.');
+        throw err;
+    }
+
+    renderSpares(req, res, { success: `${name.trim()} added — fits ${valid.length} vehicle${valid.length > 1 ? 's' : ''}.` });
+});
+
+// ---- Edit a spare part ----
+
+function renderSpareEdit(res, part, { error = null, form = null } = {}) {
+    const fitments = spares.fitments(part.id, { includeHidden: true });
+    res.render('admin/spare-edit', {
+        pageTitle: `Edit part`,
+        part,
+        fitments,
+        vehicles: cars.listAll(),
+        form: form || { ...part, car_ids: fitments.map((f) => f.id) },
+        error,
+    });
+}
+
+router.get('/spares/:id/edit', (req, res) => {
+    const part = spares.findById(Number(req.params.id));
+    if (!part) return res.redirect('/admin/spares');
+    renderSpareEdit(res, part);
+});
+
+router.post('/spares/:id', uploadSpareImage.single('image'), (req, res) => {
+    const part = spares.findById(Number(req.params.id));
+    if (!part) return res.redirect('/admin/spares');
+
+    const { name, category, description, part_number, spare_cost, fit_note, status } = req.body;
+    const fail = (error) => renderSpareEdit(res, part, { error, form: { ...part, ...req.body } });
+
+    if (!name?.trim() || !CATEGORIES[category] || !spare_cost) return fail('Please fill in the part name, category and price.');
+    const carIds = [].concat(req.body.car_ids || []).map(Number).filter((id) => id && cars.findById(id));
+    if (!carIds.length) return fail('Select at least one vehicle this part fits.');
+
+    try {
+        spares.update(part.id, {
+            name: name.trim(),
+            category,
+            description: description?.trim(),
+            part_number: part_number?.trim(),
+            image: req.file ? req.file.filename : null,
+            spare_cost: parseInt(spare_cost, 10),
+            status: status === 'Unavailable' ? 'Unavailable' : 'Available',
+            carIds,
+            newNote: fit_note?.trim(),
+        });
+    } catch (err) {
+        if (String(err.message).includes('UNIQUE')) return fail('A part with this name already exists.');
+        throw err;
+    }
+    res.redirect('/admin/spares?q=' + encodeURIComponent(name.trim().split(' — ')[0]));
 });
 
 router.post('/spares/:id/delete', (req, res) => {
     spares.delete(Number(req.params.id));
-    res.redirect('/admin/spares');
+    // Return to the same filtered page; only ever a local path, never the Referer's host.
+    let back = '/admin/spares';
+    try {
+        const ref = new URL(req.get('Referer') || '', 'http://local');
+        if (ref.pathname === '/admin/spares') back = ref.pathname + ref.search;
+    } catch { /* malformed Referer: use the default */ }
+    res.redirect(back);
 });
 
 // ======================= Messages =======================
 
 router.get('/messages', (req, res) => {
-    res.render('admin/messages', { pageTitle: 'Client Messages', messages: messages.listAll() });
+    res.render('admin/messages', { pageTitle: 'Messages', messages: messages.listAll() });
 });
 
 router.post('/messages/:id/delete', (req, res) => {

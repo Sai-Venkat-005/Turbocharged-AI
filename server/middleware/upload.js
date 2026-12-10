@@ -10,7 +10,7 @@ function makeUploader(subfolder) {
         filename(req, file, cb) {
             const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
             const unique = crypto.randomBytes(8).toString('hex');
-            cb(null, `${Date.now()}-${unique}${ext}`);
+            cb(null, `custom-${Date.now()}-${unique}${ext}`); // custom-* is git-ignored
         },
     });
 

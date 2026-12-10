@@ -1,25 +1,29 @@
 /*
- * Tailwind is loaded via the CDN script in each view's <head> and scans the
- * rendered page for utility classes, so this file only covers the handful
- * of things that aren't plain utility classes: body font, focus rings, and
- * a couple of small animations.
+ * Design tokens and component classes live in views/partials/head.ejs
+ * (Tailwind Play CDN, `<style type="text/tailwindcss">`). This file only
+ * holds plain CSS that Tailwind doesn't cover.
  */
 
-body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+html {
+    scroll-behavior: smooth;
 }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid #f97316;
-    outline-offset: 2px;
+/* Reserve space so the sticky header doesn't cover in-page anchors. */
+:target {
+    scroll-margin-top: 6rem;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
         transition-duration: 0.001ms !important;
         animation-duration: 0.001ms !important;
     }

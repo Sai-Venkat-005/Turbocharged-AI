@@ -1,6 +1,13 @@
+const fs = require('fs');
+const path = require('path');
 const bcrypt = require('bcryptjs');
 const db = require('./db');
 const config = require('../config');
+const { BRANDS, ENGINES, VEHICLES } = require('./catalog/vehicles');
+const { buildParts } = require('./catalog/parts');
+
+// Starting price of the periodic service package, by vehicle segment.
+const SERVICE_BASE = { entry: 2999, compact: 3499, mid: 4499, premium: 5999, ev: 2499 };
 
 function seedAdmin() {
     const existing = db.prepare('SELECT id FROM admins WHERE username = ?').get(config.seedAdminUsername);
@@ -17,70 +24,79 @@ function seedAdmin() {
     console.log(`Created admin account "${config.seedAdminUsername}".`);
 }
 
-const CARS = [
-    { car_name: 'Maruti Suzuki Alto', car_type: 'Hatchback', image: 'alto.jpg', hire_cost: 2499, capacity: 5 },
-    { car_name: 'Honda Amaze', car_type: 'Sedan', image: 'amaze.jpg', hire_cost: 3499, capacity: 5 },
-    { car_name: 'Maruti Suzuki Baleno', car_type: 'Hatchback', image: 'baleno.jpg', hire_cost: 2999, capacity: 5 },
-    { car_name: 'Maruti Suzuki Brezza', car_type: 'Compact SUV', image: 'brezza.jpg', hire_cost: 3999, capacity: 5 },
-    { car_name: 'Maruti Suzuki Ciaz', car_type: 'Sedan', image: 'ciaz.jpg', hire_cost: 3499, capacity: 5 },
-    { car_name: 'Hyundai Creta', car_type: 'SUV', image: 'creta.jpeg', hire_cost: 4499, capacity: 5 },
-    { car_name: 'Renault Duster', car_type: 'SUV', image: 'duster.jpg', hire_cost: 3999, capacity: 5 },
-    { car_name: 'Maruti Suzuki Dzire', car_type: 'Sedan', image: 'dzire.jpg', hire_cost: 2999, capacity: 5 },
-    { car_name: 'Hyundai i10', car_type: 'Hatchback', image: 'i10.jpg', hire_cost: 2499, capacity: 5 },
-    { car_name: 'Hyundai i20', car_type: 'Hatchback', image: 'i20.jpg', hire_cost: 2999, capacity: 5 },
-    { car_name: 'Renault Kwid', car_type: 'Hatchback', image: 'kwid.jpg', hire_cost: 2199, capacity: 5 },
-    { car_name: 'Tata Nexon', car_type: 'Compact SUV', image: 'nexon.jpeg', hire_cost: 3999, capacity: 5 },
-    { car_name: 'Maruti Suzuki S-Cross', car_type: 'SUV', image: 'scross.jpg', hire_cost: 3999, capacity: 5 },
-    { car_name: 'Kia Seltos', car_type: 'SUV', image: 'seltos.jpg', hire_cost: 4499, capacity: 5 },
-    { car_name: 'Maruti Suzuki Swift', car_type: 'Hatchback', image: 'swift.jpg', hire_cost: 2699, capacity: 5 },
-    { car_name: 'Tata Tiago', car_type: 'Hatchback', image: 'tiago.jpg', hire_cost: 2199, capacity: 5 },
-    { car_name: 'Hyundai Verna', car_type: 'Sedan', image: 'verna.jpeg', hire_cost: 3999, capacity: 5 },
-    { car_name: 'Maruti Suzuki Wagon R', car_type: 'Hatchback', image: 'wagon-r.jpg', hire_cost: 2299, capacity: 5 },
-    { car_name: 'Mahindra XUV500', car_type: 'SUV', image: 'xuv500.jpg', hire_cost: 4999, capacity: 7 },
-];
-
-const SPARES = [
-    { car_name: 'Maruti Alto', spare_type: 'Side Mirror', image: 'alto_sm.jpg', spare_cost: 799 },
-    { car_name: 'Maruti Alto', spare_type: 'Wiper Blades (Pair)', image: 'alto_wipers.jpg', spare_cost: 399 },
-    { car_name: 'Maruti Alto', spare_type: 'Windshield', image: 'alto_ws.jpg', spare_cost: 3499 },
-    { car_name: 'Maruti Brezza', spare_type: 'Tail Light Cluster', image: 'brezza_tc.jpg', spare_cost: 1999 },
-    { car_name: 'Universal', spare_type: 'Clutch Plate', image: 'clutchplate.jpg', spare_cost: 1899 },
-    { car_name: 'Universal', spare_type: 'LED Headlight Kit', image: 'ledlights.jpg', spare_cost: 1499 },
-    { car_name: 'Maruti Swift', spare_type: 'Side Mirror', image: 'swift_sm.jpg', spare_cost: 799 },
-];
-
-function seedCars() {
-    const { count } = db.prepare('SELECT COUNT(*) AS count FROM cars').get();
-    if (count > 0) {
-        console.log(`cars table already has ${count} row(s), skipping.`);
-        return;
-    }
-
-    const insert = db.prepare(
-        'INSERT INTO cars (car_name, car_type, image, hire_cost, capacity, status) VALUES (@car_name, @car_type, @image, @hire_cost, @capacity, \'Available\')'
-    );
-    const insertMany = db.transaction((rows) => rows.forEach((row) => insert.run(row)));
-    insertMany(CARS);
-    console.log(`Seeded ${CARS.length} service packages into cars.`);
+function loadCredits() {
+    const file = path.join(__dirname, 'catalog', 'image-credits.json');
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 }
 
-function seedSpares() {
-    const { count } = db.prepare('SELECT COUNT(*) AS count FROM spares').get();
+function seedCatalog() {
+    const { count } = db.prepare('SELECT COUNT(*) AS count FROM cars').get();
     if (count > 0) {
-        console.log(`spares table already has ${count} row(s), skipping.`);
+        console.log(`cars table already has ${count} row(s), skipping catalog. (npm run db:reset to rebuild)`);
         return;
     }
 
-    const insert = db.prepare(
-        'INSERT INTO spares (car_name, spare_type, image, spare_cost, status) VALUES (@car_name, @spare_type, @image, @spare_cost, \'Available\')'
+    const credits = loadCredits();
+    const imageDir = path.join(__dirname, '..', 'public', 'uploads', 'cars');
+
+    const insertBrand = db.prepare('INSERT INTO brands (name, slug, sort_order) VALUES (?, ?, ?)');
+    const insertCar = db.prepare(`
+        INSERT INTO cars (brand_id, model, slug, body_type, fuel_types, seats, engines, service_price,
+                          sales_units, sales_rank, sales_growth, sales_note, is_trending, image, image_credit)
+        VALUES (@brand_id, @model, @slug, @body_type, @fuel_types, @seats, @engines, @service_price,
+                @sales_units, @sales_rank, @sales_growth, @sales_note, @is_trending, @image, @image_credit)`);
+    const insertSpare = db.prepare(
+        'INSERT INTO spares (name, category, description, spare_cost) VALUES (?, ?, ?, ?)'
     );
-    const insertMany = db.transaction((rows) => rows.forEach((row) => insert.run(row)));
-    insertMany(SPARES);
-    console.log(`Seeded ${SPARES.length} spare parts.`);
+    const insertFit = db.prepare('INSERT INTO spare_fitments (spare_id, car_id, note) VALUES (?, ?, ?)');
+
+    const run = db.transaction(() => {
+        const brandIds = {};
+        BRANDS.forEach((b, i) => {
+            brandIds[b.slug] = insertBrand.run(b.name, b.slug, (i + 1) * 10).lastInsertRowid;
+        });
+
+        const carIds = {};
+        for (const v of VEHICLES) {
+            const credit = credits[v.slug];
+            const hasImage = credit && fs.existsSync(path.join(imageDir, credit.image));
+            carIds[v.slug] = insertCar.run({
+                brand_id: brandIds[v.brand],
+                model: v.model,
+                slug: v.slug,
+                body_type: v.body,
+                fuel_types: v.fuels,
+                seats: v.seats,
+                engines: v.engines.map((e) => ENGINES[e].label).join(' | ') || 'Electric motor',
+                service_price: SERVICE_BASE[v.segment],
+                sales_units: v.sales?.units ?? null,
+                sales_rank: v.sales?.rank ?? null,
+                sales_growth: v.sales?.growth ?? null,
+                sales_note: v.sales?.note ?? null,
+                is_trending: v.trending ? 1 : 0,
+                image: hasImage ? credit.image : null,
+                image_credit: hasImage
+                    ? JSON.stringify({ author: credit.author, license: credit.license, licenseUrl: credit.licenseUrl, pageUrl: credit.pageUrl })
+                    : null,
+            }).lastInsertRowid;
+        }
+
+        const parts = buildParts();
+        let fitments = 0;
+        for (const p of parts) {
+            const spareId = insertSpare.run(p.name, p.category, p.description, p.price).lastInsertRowid;
+            for (const f of p.fit) {
+                insertFit.run(spareId, carIds[f.slug], f.note);
+                fitments++;
+            }
+        }
+
+        console.log(`Seeded ${BRANDS.length} brands, ${VEHICLES.length} vehicles, ${parts.length} spare parts, ${fitments} fitments.`);
+    });
+    run();
 }
 
 seedAdmin();
-seedCars();
-seedSpares();
+seedCatalog();
 
 console.log('Seeding complete.');

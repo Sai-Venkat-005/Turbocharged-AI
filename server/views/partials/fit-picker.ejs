@@ -1,0 +1,37 @@
+<%# Vehicle checklist for a part's fitment. Locals: vehicles, picked (Set of car ids), notes (Map car id → note, optional), submitLabel %>
+<%
+const vehicleGroups = [];
+vehicles.forEach((v) => {
+    let g = vehicleGroups[vehicleGroups.length - 1];
+    if (!g || g.name !== v.brand_name) vehicleGroups.push((g = { name: v.brand_name, cars: [] }));
+    g.cars.push(v);
+});
+const noteFor = (id) => (typeof notes !== 'undefined' && notes.get(id)) || '';
+%>
+<fieldset class="rounded-xl border border-white/[0.07]" data-fit-picker>
+    <legend class="sr-only">Fits these vehicles</legend>
+    <div class="flex items-center gap-2 border-b border-white/[0.07] p-3">
+        <input type="search" class="input !py-1.5" placeholder="Filter vehicles…" data-fit-filter aria-label="Filter vehicles">
+        <span class="shrink-0 font-mono text-xs text-zinc-500"><span data-fit-count>0</span> selected</span>
+    </div>
+    <div class="max-h-80 space-y-3 overflow-y-auto p-3">
+        <% vehicleGroups.forEach((g) => { %>
+        <div data-fit-group>
+            <div class="mb-1.5 flex items-center justify-between">
+                <p class="eyebrow !text-[10px] !text-zinc-400"><%= g.name %></p>
+                <button type="button" class="text-[11px] text-zinc-500 hover:text-white" data-fit-all>Select all</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1 sm:grid-cols-3">
+                <% g.cars.forEach((v) => { %>
+                <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-zinc-300 hover:bg-white/[0.04] has-[:checked]:bg-accent/10 has-[:checked]:text-white" data-fit-item data-name="<%= v.full_name.toLowerCase() %>">
+                    <input type="checkbox" name="car_ids" value="<%= v.id %>" class="size-3.5 accent-[#ff6a2b]" <%= picked.has(v.id) ? 'checked' : '' %>> <%= v.model %><% if (noteFor(v.id)) { %> <span class="text-amber-300" title="<%= noteFor(v.id) %>">*</span><% } %>
+                </label>
+                <% }) %>
+            </div>
+        </div>
+        <% }) %>
+    </div>
+    <div class="border-t border-white/[0.07] p-3 text-right">
+        <button type="submit" class="btn-primary"><%= submitLabel %></button>
+    </div>
+</fieldset>

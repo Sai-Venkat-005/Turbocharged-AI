@@ -1,53 +1,154 @@
 <%- include('partials/header', { pageTitle }) %>
 
-<div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border-b border-slate-800 py-20 text-center">
-    <div class="max-w-2xl mx-auto px-4">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
-            Find Your <span class="text-orange-400">Service Package</span>
-        </h1>
-        <p class="text-slate-400 text-lg">Professional car care for your favourite vehicle. Book online in minutes.</p>
-        <div class="mt-8 flex flex-wrap justify-center gap-6 text-sm text-slate-400">
-            <div class="flex items-center gap-2"><span class="text-orange-400">✓</span> Expert Technicians</div>
-            <div class="flex items-center gap-2"><span class="text-orange-400">✓</span> Genuine Parts</div>
-            <div class="flex items-center gap-2"><span class="text-orange-400">✓</span> Transparent Pricing</div>
-        </div>
-    </div>
-</div>
+<main id="main" class="flex-1">
 
-<main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 py-12 w-full">
-    <h2 class="text-2xl font-bold text-white mb-8">Available Service Packages</h2>
+    <%# ───────────── Hero + vehicle finder ───────────── %>
+    <section class="relative overflow-hidden border-b border-white/[0.06]">
+        <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0"></div>
+        <div class="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-accent/[0.13] blur-[120px]"></div>
 
-    <% if (cars.length === 0) { %>
-        <div class="text-center py-20 text-slate-400">
-            <div class="text-5xl mb-4">🔧</div>
-            <p class="text-lg">No service packages available at the moment.</p>
-            <p class="text-sm mt-2">Check back soon — more vehicles will be added.</p>
-        </div>
-    <% } else { %>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <% cars.forEach((car) => { %>
-            <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/40 transition-all group">
-                <a href="/services/<%= car.id %>">
-                    <div class="overflow-hidden h-48 bg-slate-800">
-                        <img src="/uploads/cars/<%= car.image %>" alt="<%= car.car_name %>"
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        <div class="container-x relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">
+            <div>
+                <p class="eyebrow inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 !text-zinc-400">
+                    <span class="size-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+                    Multi-brand workshop · NH-65 Abdullapurmet
+                </p>
+                <h1 class="h-display mt-6">Service any car.<br><span class="bg-gradient-to-r from-accent-400 via-accent to-amber-300 bg-clip-text text-transparent">Parts that actually fit.</span></h1>
+                <p class="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+                    One workshop for <%= stats.brands %> brands. Pick your model, choose a service package, and see every spare part mapped to your exact engine and body, shared parts included.
+                </p>
+                <dl class="mt-8 grid max-w-md grid-cols-3 divide-x divide-white/[0.07] rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+                    <div class="px-4 py-3"><dt class="eyebrow !text-[10px]">Brands</dt><dd class="mt-1 font-mono text-xl text-white"><%= stats.brands %></dd></div>
+                    <div class="px-4 py-3"><dt class="eyebrow !text-[10px]">Models</dt><dd class="mt-1 font-mono text-xl text-white"><%= stats.models %></dd></div>
+                    <div class="px-4 py-3"><dt class="eyebrow !text-[10px]">Parts mapped</dt><dd class="mt-1 font-mono text-xl text-white"><%= stats.parts %></dd></div>
+                </dl>
+            </div>
+
+            <form class="card relative p-5 shadow-2xl shadow-black/40 sm:p-6" data-finder action="/cars" method="get">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm font-semibold text-white">Find your car</p>
+                    <span class="tag border border-white/10 text-zinc-500">Step 1 / 2</span>
+                </div>
+                <div class="mt-5 space-y-3">
+                    <div>
+                        <label class="label" for="finder-brand">Brand</label>
+                        <select id="finder-brand" class="select" data-finder-brand required>
+                            <option value="">Select brand</option>
+                        </select>
                     </div>
-                </a>
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-white"><%= car.car_name %></h3>
-                    <p class="text-slate-400 text-sm mt-1"><%= car.car_type %></p>
-                    <div class="flex items-center justify-between mt-5">
-                        <span class="text-orange-400 font-bold text-xl">₹<%= car.hire_cost.toLocaleString('en-IN') %></span>
-                        <a href="/services/<%= car.id %>"
-                           class="bg-orange-500 text-white text-sm px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors font-medium">
-                            Book Now →
-                        </a>
+                    <div>
+                        <label class="label" for="finder-model">Model</label>
+                        <select id="finder-model" class="select" data-finder-model required disabled>
+                            <option value="">Select model</option>
+                        </select>
                     </div>
                 </div>
+                <div class="mt-5 grid grid-cols-2 gap-2.5">
+                    <button type="submit" class="btn-primary" data-finder-go="/cars/{slug}" disabled>
+                        <%- include('partials/icon', { name: 'wrench' }) %> Book service
+                    </button>
+                    <button type="submit" class="btn-secondary" data-finder-go="/spares?car={slug}" disabled>
+                        <%- include('partials/icon', { name: 'parts' }) %> Find parts
+                    </button>
+                </div>
+                <p class="mt-4 flex items-center gap-2 text-xs text-zinc-500">
+                    <%- include('partials/icon', { name: 'shield', cls: 'size-3.5' }) %> Fitment checked against engine & platform
+                </p>
+                <script type="application/json" data-finder-data><%- JSON.stringify(finder).replace(/</g, '\\u003c') %></script>
+            </form>
+        </div>
+    </section>
+
+    <%# ───────────── Trending ───────────── %>
+    <% if (trending.length) { %>
+    <section class="container-x pt-14 sm:pt-20">
+        <div class="flex items-end justify-between gap-4">
+            <div>
+                <p class="eyebrow flex items-center gap-1.5 !text-accent-400"><%- include('partials/icon', { name: 'flame', cls: 'size-3.5' }) %> Trending</p>
+                <h2 class="h-section mt-2">New launches & fastest growing</h2>
             </div>
+            <div class="hidden gap-2 sm:flex">
+                <button type="button" class="btn-secondary btn-sm !px-2" data-scroll="#trending-row" data-dir="-1" aria-label="Scroll left"><%- include('partials/icon', { name: 'chevron', cls: 'size-4 rotate-180' }) %></button>
+                <button type="button" class="btn-secondary btn-sm !px-2" data-scroll="#trending-row" data-dir="1" aria-label="Scroll right"><%- include('partials/icon', { name: 'chevron', cls: 'size-4' }) %></button>
+            </div>
+        </div>
+        <div id="trending-row" class="scrollbar-none -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-4 pb-2 sm:mx-0 sm:px-0">
+            <% trending.forEach((car) => { %>
+                <div class="w-[78%] shrink-0 snap-start sm:w-[300px]"><%- include('partials/car-card', { car, showRank: false }) %></div>
             <% }) %>
         </div>
+    </section>
     <% } %>
+
+    <%# ───────────── Popular ───────────── %>
+    <section class="container-x pt-14 sm:pt-20">
+        <div class="flex items-end justify-between gap-4">
+            <div>
+                <p class="eyebrow flex items-center gap-1.5"><%- include('partials/icon', { name: 'trend', cls: 'size-3.5' }) %> Most popular · <%= SALES_PERIOD %></p>
+                <h2 class="h-section mt-2">India's best sellers, serviced here</h2>
+            </div>
+            <a href="/cars" class="btn-ghost btn-sm shrink-0">All <%= stats.models %> cars <%- include('partials/icon', { name: 'arrow', cls: 'size-3.5' }) %></a>
+        </div>
+        <div class="mt-6 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
+            <% popular.forEach((car) => { %>
+                <%- include('partials/car-card', { car, showRank: true }) %>
+            <% }) %>
+        </div>
+    </section>
+
+    <%# ───────────── Browse by brand / body ───────────── %>
+    <section class="container-x pt-14 sm:pt-20">
+        <p class="eyebrow">Browse</p>
+        <h2 class="h-section mt-2">By brand</h2>
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <% brandList.forEach((b) => { %>
+                <a href="/cars?brand=<%= b.slug %>" class="group card card-hover flex items-center justify-between gap-3 px-4 py-4">
+                    <span>
+                        <span class="block text-sm font-semibold text-white"><%= b.name %></span>
+                        <span class="mt-0.5 block font-mono text-[11px] text-zinc-500"><%= b.model_count %> model<%= b.model_count > 1 ? 's' : '' %></span>
+                    </span>
+                    <%- include('partials/icon', { name: 'chevron', cls: 'size-4 text-zinc-600 transition group-hover:translate-x-0.5 group-hover:text-accent-400' }) %>
+                </a>
+            <% }) %>
+        </div>
+
+        <h2 class="h-section mt-12">By body type</h2>
+        <div class="mt-5 flex flex-wrap gap-2">
+            <% bodyTypes.forEach((t) => { %>
+                <a href="/cars?body=<%= encodeURIComponent(t.body_type) %>" class="chip !py-2"><%= t.body_type %> <span class="font-mono text-zinc-600"><%= t.count %></span></a>
+            <% }) %>
+        </div>
+    </section>
+
+    <%# ───────────── How it works ───────────── %>
+    <section class="container-x py-14 sm:py-20">
+        <div class="card relative overflow-hidden p-6 sm:p-10">
+            <div class="bg-grid pointer-events-none absolute inset-0 opacity-50 mask-fade-b"></div>
+            <div class="relative grid gap-10 lg:grid-cols-[1fr_2fr]">
+                <div>
+                    <p class="eyebrow">How it works</p>
+                    <h2 class="h-section mt-2">From booking to bay in three steps</h2>
+                    <p class="mt-3 text-sm leading-relaxed text-zinc-400">No phone tag. Every booking is reviewed by our service advisor within 24 hours and tracked online.</p>
+                </div>
+                <ol class="grid gap-4 sm:grid-cols-3">
+                    <% [
+                        ['01', 'car', 'Pick your car', 'Choose brand and model. We show only the packages and parts that apply to it.'],
+                        ['02', 'wrench', 'Choose a package', 'Essential, Comprehensive or Premium Care, with transparent pricing per model.'],
+                        ['03', 'clock', 'Track it live', 'Pay by UPI, then follow approval and status from your account.'],
+                    ].forEach(([n, icon, title, text]) => { %>
+                    <li class="rounded-2xl border border-white/[0.07] bg-ink-950/60 p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="grid size-9 place-items-center rounded-xl bg-accent/10 text-accent-400"><%- include('partials/icon', { name: icon, cls: 'size-[18px]' }) %></span>
+                            <span class="font-mono text-xs text-zinc-600"><%= n %></span>
+                        </div>
+                        <p class="mt-4 font-semibold text-white"><%= title %></p>
+                        <p class="mt-1.5 text-sm leading-relaxed text-zinc-400"><%= text %></p>
+                    </li>
+                    <% }) %>
+                </ol>
+            </div>
+        </div>
+    </section>
 </main>
 
 <%- include('partials/footer') %>

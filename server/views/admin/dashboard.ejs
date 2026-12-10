@@ -1,48 +1,46 @@
 <%- include('../partials/admin-header', { pageTitle, admin }) %>
 
-<main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full">
-    <h1 class="text-2xl font-bold text-white mb-6">Dashboard</h1>
+<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <p class="eyebrow">Overview</p>
+    <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white">Good to see you, <%= admin.username %></h1>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-        <a href="/admin/requests" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
-            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Pending Requests</p>
-            <p class="text-3xl font-bold text-yellow-400"><%= stats.pendingRequests %></p>
-        </a>
-        <a href="/admin/messages" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
-            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Unread Messages</p>
-            <p class="text-3xl font-bold text-orange-400"><%= stats.unreadMessages %></p>
-        </a>
-        <a href="/admin/vehicles" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
-            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Service Packages</p>
-            <p class="text-3xl font-bold text-white"><%= stats.totalCars %></p>
-        </a>
-        <a href="/admin/spares" class="bg-slate-900 border border-slate-800 hover:border-orange-500/40 rounded-xl p-5 transition-colors">
-            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Spare Parts</p>
-            <p class="text-3xl font-bold text-white"><%= stats.totalSpares %></p>
-        </a>
+    <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <% [
+            ['/admin/requests', 'Pending bookings', stats.pendingRequests, 'receipt', stats.pendingRequests ? 'text-amber-300' : 'text-white'],
+            ['/admin/messages', 'Unread messages', stats.unreadMessages, 'message', stats.unreadMessages ? 'text-sky-300' : 'text-white'],
+            ['/admin/vehicles', `Vehicles · ${stats.totalBrands} brands`, stats.totalCars, 'car', 'text-white'],
+            ['/admin/spares', `Parts · ${stats.totalFitments} fitments`, stats.totalSpares, 'parts', 'text-white'],
+        ].forEach(([href, label, value, icon, color]) => { %>
+            <a href="<%= href %>" class="group card card-hover p-5">
+                <div class="flex items-center justify-between text-zinc-500">
+                    <span class="text-xs"><%= label %></span>
+                    <%- include('../partials/icon', { name: icon, cls: 'size-4 transition group-hover:text-accent-400' }) %>
+                </div>
+                <p class="mt-3 font-mono text-3xl <%= color %>"><%= value %></p>
+            </a>
+        <% }) %>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <a href="/admin/requests" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
-            <div class="text-2xl mb-2">📝</div>
-            <p class="text-white font-medium">Review Requests</p>
-            <p class="text-slate-400 text-sm mt-1">Approve or reject bookings</p>
-        </a>
-        <a href="/admin/vehicles" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
-            <div class="text-2xl mb-2">🚗</div>
-            <p class="text-white font-medium">Manage Vehicles</p>
-            <p class="text-slate-400 text-sm mt-1">Add or remove service packages</p>
-        </a>
-        <a href="/admin/spares" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
-            <div class="text-2xl mb-2">🔩</div>
-            <p class="text-white font-medium">Manage Spare Parts</p>
-            <p class="text-slate-400 text-sm mt-1">Add or remove inventory</p>
-        </a>
-        <a href="/admin/messages" class="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:bg-slate-800/60 transition-colors">
-            <div class="text-2xl mb-2">📋</div>
-            <p class="text-white font-medium">Client Messages</p>
-            <p class="text-slate-400 text-sm mt-1">Read and manage inquiries</p>
-        </a>
+    <div class="mt-8 flex items-center justify-between">
+        <h2 class="font-semibold text-white">Latest bookings</h2>
+        <a href="/admin/requests" class="btn-ghost btn-sm">View all <%- include('../partials/icon', { name: 'arrow', cls: 'size-3.5' }) %></a>
+    </div>
+    <div class="card mt-3 overflow-hidden">
+        <% if (!recent.length) { %>
+            <p class="px-6 py-10 text-center text-sm text-zinc-500">No bookings yet.</p>
+        <% } else { %>
+            <ul class="divide-y divide-white/[0.06]">
+                <% recent.forEach((b) => { %>
+                <li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3.5 text-sm">
+                    <span class="font-mono text-xs text-zinc-600">#<%= b.id %></span>
+                    <span class="min-w-0 flex-1 truncate text-white"><%= b.kind === 'service' ? `${b.package} service` : (b.spare_name || 'Part').split(' — ')[0] %> <span class="text-zinc-500">· <%= b.car_name || '—' %></span></span>
+                    <span class="text-zinc-400"><%= b.full_name %></span>
+                    <span class="font-mono text-zinc-300"><%= b.amount ? inr(b.amount) : '—' %></span>
+                    <span class="tag border status-<%= b.status %>"><%= b.status %></span>
+                </li>
+                <% }) %>
+            </ul>
+        <% } %>
     </div>
 </main>
 

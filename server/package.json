@@ -1,18 +1,20 @@
 {
   "name": "turbocharged-server",
   "version": "1.0.0",
-  "description": "Turbocharged Car Care Center — Node.js/Express/SQLite car service management app",
+  "description": "Turbocharged Car Care Center \u2014 Node.js/Express/SQLite car service management app",
   "private": true,
   "main": "server.js",
   "scripts": {
     "db:migrate": "node db/migrate.js",
     "db:seed": "node db/seed.js",
+    "db:reset": "node db/reset.js",
+    "catalog:images": "node db/catalog/fetch-images.js",
     "setup": "npm run db:migrate && npm run db:seed",
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18 <25"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -22,5 +24,8 @@
     "express": "^4.19.2",
     "express-session": "^1.18.0",
     "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }
