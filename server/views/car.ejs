@@ -23,7 +23,7 @@ const shortList = (csv, max) => {
         <%# ───────────── Vehicle ───────────── %>
         <div>
             <figure>
-                <div class="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-800">
+                <div class="on-dark relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-800">
                     <%- include('partials/car-image', { car, cls: 'size-full object-cover', eager: true }) %>
                     <div class="absolute left-4 top-4 flex flex-wrap gap-1.5">
                         <% if (car.sales_rank) { %><span class="tag bg-black/60 text-white backdrop-blur">#<%= car.sales_rank %> in India · <%= SALES_PERIOD %></span><% } %>

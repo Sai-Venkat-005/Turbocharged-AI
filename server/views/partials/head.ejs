@@ -6,27 +6,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#08090b">
+<%# Theme: dark by default; the toggle (partials/theme-toggle) switches to light and
+    remembers the choice. Runs before first paint so there is no flash. %>
+<script>
+    (function () {
+        var root = document.documentElement, theme = null;
+        root.classList.add('js');
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        function apply(light) {
+            root.classList.toggle('light', light);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.content = light ? '#f6f7f9' : '#08090b';
+        }
+        apply(theme === 'light');
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest || !e.target.closest('[data-theme-toggle]')) return;
+            var light = !root.classList.contains('light');
+            apply(light);
+            try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (err) {}
+        });
+    })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6a2b'/%3E%3Cpath d='M18 5 9 18h6l-1 9 9-13h-6z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/img/logo-mark.png">
+<link rel="apple-touch-icon" href="/img/logo-mark.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                fontFamily: {
-                    sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-                    mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-                },
-                colors: {
-                    ink: { 950: '#08090b', 900: '#0e1013', 850: '#13161a', 800: '#1a1d22', 700: '#262a31' },
-                    accent: { DEFAULT: '#ff6a2b', 300: '#ffa47a', 400: '#ff8650', 500: '#ff6a2b', 600: '#ec5419' },
+    // Theme-aware colours resolve to CSS variables (set in the <style> below), so
+    // every existing utility (text-white, bg-ink-900, border-white/10, text-zinc-400 …)
+    // flips with the theme. `snow` is a fixed white for text on accent or on photos.
+    (function () {
+        var v = function (name) { return 'rgb(var(--' + name + ') / <alpha-value>)'; };
+        var scale = function (name, steps) {
+            var out = {};
+            steps.forEach(function (s) { out[s] = v(name + '-' + s); });
+            return out;
+        };
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        white: v('c-white'),
+                        snow: '#ffffff',
+                        ink: scale('ink', [950, 900, 850, 800, 700]),
+                        zinc: scale('zinc', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+                        accent: { DEFAULT: '#ff6a2b', 300: v('accent-300'), 400: v('accent-400'), 500: '#ff6a2b', 600: '#ec5419' },
+                        red: scale('red', [100, 200, 300, 400]),
+                        emerald: scale('emerald', [100, 200, 300, 400]),
+                        amber: scale('amber', [100, 200, 300, 400]),
+                        sky: scale('sky', [100, 200, 300, 400]),
+                    },
                 },
             },
-        },
-    };
+        };
+    })();
 </script>
+<style>
+    /* Dark (default). `.on-dark` restores these inside light mode for things that
+       always sit on a dark surface: photos, the hero visual, accent buttons. */
+    :root, html.light .on-dark, html.light .btn-primary {
+        color-scheme: dark;
+        --c-white: 255 255 255;
+        --ink-950: 8 9 11; --ink-900: 14 16 19; --ink-850: 19 22 26; --ink-800: 26 29 34; --ink-700: 38 42 49;
+        --zinc-50: 250 250 250; --zinc-100: 244 244 245; --zinc-200: 228 228 231; --zinc-300: 212 212 216;
+        --zinc-400: 161 161 170; --zinc-500: 113 113 122; --zinc-600: 82 82 91; --zinc-700: 63 63 70;
+        --zinc-800: 39 39 42; --zinc-900: 24 24 27; --zinc-950: 9 9 11;
+        --accent-300: 255 164 122; --accent-400: 255 134 80;
+        --red-100: 254 226 226; --red-200: 254 202 202; --red-300: 252 165 165; --red-400: 248 113 113;
+        --emerald-100: 209 250 229; --emerald-200: 167 243 208; --emerald-300: 110 231 183; --emerald-400: 52 211 153;
+        --amber-100: 254 243 199; --amber-200: 253 230 138; --amber-300: 252 211 77; --amber-400: 251 191 36;
+        --sky-100: 224 242 254; --sky-200: 186 230 253; --sky-300: 125 211 252; --sky-400: 56 189 248;
+    }
+    /* Light: "white" becomes ink, the ink surfaces become paper, the zinc ramp is
+       mirrored, and pale status colours darken to keep their contrast. */
+    html.light {
+        color-scheme: light;
+        --c-white: 17 19 24;
+        --ink-950: 246 247 249; --ink-900: 255 255 255; --ink-850: 249 250 251; --ink-800: 236 238 241; --ink-700: 224 227 232;
+        --zinc-50: 9 9 11; --zinc-100: 24 24 27; --zinc-200: 39 39 42; --zinc-300: 63 63 70;
+        --zinc-400: 82 82 91; --zinc-500: 107 107 116; --zinc-600: 140 140 150; --zinc-700: 190 190 198;
+        --zinc-800: 228 228 231; --zinc-900: 244 244 245; --zinc-950: 250 250 250;
+        --accent-300: 176 60 14; --accent-400: 200 70 18;
+        --red-100: 153 27 27; --red-200: 153 27 27; --red-300: 185 28 28; --red-400: 220 38 38;
+        --emerald-100: 6 95 70; --emerald-200: 6 95 70; --emerald-300: 4 120 87; --emerald-400: 5 150 105;
+        --amber-100: 146 64 14; --amber-200: 146 64 14; --amber-300: 180 83 9; --amber-400: 217 119 6;
+        --sky-100: 7 89 133; --sky-200: 7 89 133; --sky-300: 3 105 161; --sky-400: 2 132 199;
+    }
+    html:not(.js) [data-theme-toggle] { display: none; }
+    html.light .theme-icon-dark, html:not(.light) .theme-icon-light { display: none; }
+</style>
 <style type="text/tailwindcss">
     @layer base {
         html { -webkit-tap-highlight-color: transparent; }
@@ -74,8 +148,8 @@
         .scrollbar-none { scrollbar-width: none; }
         .scrollbar-none::-webkit-scrollbar { display: none; }
         .bg-grid {
-            background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+            background-image: linear-gradient(rgb(var(--c-white) / 0.045) 1px, transparent 1px),
+                              linear-gradient(90deg, rgb(var(--c-white) / 0.045) 1px, transparent 1px);
             background-size: 44px 44px;
         }
         .mask-fade-b { mask-image: linear-gradient(to bottom, black 40%, transparent); }

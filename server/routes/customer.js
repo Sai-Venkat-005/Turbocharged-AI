@@ -202,6 +202,13 @@ router.post('/spares/:id/book', (req, res) => {
     res.redirect('/pay');
 });
 
+router.get('/about', (req, res) => {
+    res.render('about', {
+        pageTitle: 'About us',
+        stats: { brands: brands.listWithCounts().length, models: cars.countAvailable(), parts: spares.countAvailable() },
+    });
+});
+
 router.get('/contact', (req, res) => {
     res.render('contact', { pageTitle: 'Contact Us' });
 });

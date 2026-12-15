@@ -7,10 +7,11 @@
  * (Oct 2026) on V3Cars. `sales` is only set for models that appear in that
  * top-25 table; other brands' models are their current mainstream sellers.
  *
- * Photos are NOT bundled from any car portal. `npm run catalog:images`
- * downloads each model's Wikipedia lead photo (Wikimedia Commons, freely
- * licensed) into public/uploads/cars/<slug>.jpg and records the author and
- * licence in image-credits.json, which the UI shows as attribution.
+ * Photos are NOT bundled from any car portal. Most cars use the workshop's
+ * own photos (`source: 'own'` in image-credits.json). For the rest,
+ * `npm run catalog:images` downloads the model's Wikipedia lead photo
+ * (Wikimedia Commons, freely licensed) into public/uploads/cars/<slug>.jpg and
+ * records the author and licence, which the UI shows as attribution.
  *
  * `engines` and `platform` / `shell` drive spare-part fitment (see parts.js):
  *   - engines   → oil filter, spark plugs, diesel fuel filter

@@ -1,435 +1,7 @@
 {
-  "maruti-dzire": {
-    "image": "maruti-dzire.jpg",
-    "file": "Suzuki_Dzire_II_1.2_GLX_Hybrid_Arctic_White_Pearl.jpg",
-    "fromArticle": "Suzuki Dzire",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Dzire_II_1.2_GLX_Hybrid_Arctic_White_Pearl.jpg",
-    "author": "Ethan Llamas",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "maruti-ertiga": {
-    "image": "maruti-ertiga.jpg",
-    "file": "Suzuki_Ertiga_NC_FL_1.5_GLX_Hybrid_Snow_White_Pearl.jpg",
-    "fromArticle": "Suzuki Ertiga",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Ertiga_NC_FL_1.5_GLX_Hybrid_Snow_White_Pearl.jpg",
-    "author": "Ethan Llamas",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "maruti-wagon-r": {
-    "image": "maruti-wagon-r.jpg",
-    "file": "Maruti Wagon R 2019 (rear).png",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Maruti_Wagon_R_2019_(rear).png",
-    "author": "Agratsa",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "maruti-swift": {
-    "image": "maruti-swift.jpg",
-    "file": "Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
-    "fromArticle": "Suzuki Swift",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
-    "author": "Alexander-93",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "maruti-baleno": {
-    "image": "maruti-baleno.jpg",
-    "file": "2022 Maruti Suzuki Baleno Alpha (India) front view.jpg",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Baleno_Alpha_(India)_front_view.jpg",
-    "author": "Milind Kwatra",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "maruti-fronx": {
-    "image": "maruti-fronx.jpg",
-    "file": "2024_Suzuki_Fronx.jpg",
-    "fromArticle": "Suzuki Fronx",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2024_Suzuki_Fronx.jpg",
-    "author": "TTTNIS",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "maruti-brezza": {
-    "image": "maruti-brezza.jpg",
-    "file": "2022_Maruti_Suzuki_Brezza_ZXi+_(India)_front_view_03.png",
-    "fromArticle": "Suzuki Brezza",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Maruti_Suzuki_Brezza_ZXi%2B_(India)_front_view_03.png",
-    "author": "DriveSpark",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "maruti-victoris": {
-    "image": "maruti-victoris.jpg",
-    "file": "Suzuki_Victoris_CBG.jpg",
-    "fromArticle": "Maruti Suzuki Victoris",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Victoris_CBG.jpg",
-    "author": "TTTNIS",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "maruti-eeco": {
-    "image": "maruti-eeco.jpg",
-    "file": "White_Maruti_Eeco_01.jpg",
-    "fromArticle": "Maruti Suzuki Eeco",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:White_Maruti_Eeco_01.jpg",
-    "author": "Bams siblings",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "maruti-alto-k10": {
-    "image": "maruti-alto-k10.jpg",
-    "file": "Maruti Suzuki Alto K10 - front.jpg",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Maruti_Suzuki_Alto_K10_-_front.jpg",
-    "author": "Vis M",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "maruti-grand-vitara": {
-    "image": "maruti-grand-vitara.jpg",
-    "file": "2022_Suzuki_Grand_Vitara_GX_Smart_Hybrid_(Indonesia)_front_view.jpg",
-    "fromArticle": "Suzuki Grand Vitara (2022)",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Suzuki_Grand_Vitara_GX_Smart_Hybrid_(Indonesia)_front_view.jpg",
-    "author": "Andra Febrian",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "tata-punch": {
-    "image": "tata-punch.jpg",
-    "file": "2021_Tata_Punch_Creative_(India)_front_view_01.png",
-    "fromArticle": "Tata Punch",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_Tata_Punch_Creative_(India)_front_view_01.png",
-    "author": "Athira Murali",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "tata-nexon": {
-    "image": "tata-nexon.jpg",
-    "file": "Tata_Nexon_Blue_Dual_Tone.jpg",
-    "fromArticle": "Tata Nexon",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tata_Nexon_Blue_Dual_Tone.jpg",
-    "author": "Keithkberger",
-    "license": "Public domain",
-    "licenseUrl": null
-  },
-  "tata-sierra": {
-    "image": "tata-sierra.jpg",
-    "file": "Tata_Sierra_Turbo_GJ10DA0696_(cropped).jpg",
-    "fromArticle": "Tata Sierra",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tata_Sierra_Turbo_GJ10DA0696_(cropped).jpg",
-    "author": "File:Tata Sierra Turbo GJ10DA0696.jpg: Raisahabone derivative work: Mr.choppers",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "tata-tiago": {
-    "image": "tata-tiago.jpg",
-    "file": "2022_Tata_Tiago_XZA+_front_20230512.jpg",
-    "fromArticle": "Tata Tiago",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Tata_Tiago_XZA%2B_front_20230512.jpg",
-    "author": "Dairokkan9",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "tata-altroz": {
-    "image": "tata-altroz.jpg",
-    "file": "Tata_Altroz_front_20230617.jpg",
-    "fromArticle": "Tata Altroz",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tata_Altroz_front_20230617.jpg",
-    "author": "Dairokkan9",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "tata-harrier": {
-    "image": "tata-harrier.jpg",
-    "file": "Tata_Buzzard_Sport,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0651).jpg",
-    "fromArticle": "Tata Harrier",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tata_Buzzard_Sport,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0651).jpg",
-    "author": "Matti Blume",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "mahindra-scorpio-n": {
-    "image": "mahindra-scorpio-n.jpg",
-    "file": "2024_Mahindra_Scorpio_Z8L_front.jpg",
-    "fromArticle": "Mahindra Scorpio-N",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2024_Mahindra_Scorpio_Z8L_front.jpg",
-    "author": "LuvsMG481",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "mahindra-scorpio-classic": {
-    "image": "mahindra-scorpio-classic.jpg",
-    "file": "Mahindra_Scorpio_GLX_2.6_m-Hawk_2011_(36756517492).jpg",
-    "fromArticle": "Mahindra Scorpio",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mahindra_Scorpio_GLX_2.6_m-Hawk_2011_(36756517492).jpg",
-    "author": "RL GNZLZ from Chile",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-  },
-  "mahindra-thar": {
-    "image": "mahindra-thar.jpg",
-    "file": "Mahindra_Thar_SUV_in_\"Red_Rage\"_color_at_Ashiana_Brahmanda,_East_Singbhum_India_(Ank_Kumar,_Infosys_limited)_02_(cropped).jpg",
-    "fromArticle": "Mahindra Thar",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda,_East_Singbhum_India_(Ank_Kumar,_Infosys_limited)_02_(cropped).jpg",
-    "author": "Ank Kumar",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "mahindra-thar-roxx": {
-    "image": "mahindra-thar-roxx.jpg",
-    "file": "Mahindra_Thar_ROXX_on_rocks_(cropped).jpg",
-    "fromArticle": "Mahindra Thar Roxx",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mahindra_Thar_ROXX_on_rocks_(cropped).jpg",
-    "author": "The Drivers Hub",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "mahindra-bolero-neo": {
-    "image": "mahindra-bolero-neo.jpg",
-    "file": "Mahindra_TUV_300_Chennai_2016_(2).JPG",
-    "fromArticle": "Mahindra Bolero Neo",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mahindra_TUV_300_Chennai_2016_(2).JPG",
-    "author": "SnapMeUp",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "mahindra-xuv-7xo": {
-    "image": "mahindra-xuv-7xo.jpg",
-    "file": "2021_Mahindra_XUV700_2.2_AX7_(India)_front_view.png",
-    "fromArticle": "Mahindra XUV700",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_Mahindra_XUV700_2.2_AX7_(India)_front_view.png",
-    "author": "DriveSpark",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "mahindra-xuv-3xo": {
-    "image": "mahindra-xuv-3xo.jpg",
-    "file": "2025_Mahindra_XUV_3XO_AX7L_front.jpg",
-    "fromArticle": "Mahindra XUV 3XO",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2025_Mahindra_XUV_3XO_AX7L_front.jpg",
-    "author": "LuvsMG481",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "hyundai-creta": {
-    "image": "hyundai-creta.jpg",
-    "file": "2024_Hyundai_Creta_1.5_MPi_SX(O)_(India)_front_view.png",
-    "fromArticle": "Hyundai Creta",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Creta_1.5_MPi_SX(O)_(India)_front_view.png",
-    "author": "CARS WORLD Kannada",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "hyundai-venue": {
-    "image": "hyundai-venue.jpg",
-    "file": "2022_Hyundai_Venue_Preferred_in_Polar_White,_Front_Right,_09-12-2023.jpg",
-    "fromArticle": "Hyundai Venue",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_Venue_Preferred_in_Polar_White,_Front_Right,_09-12-2023.jpg",
-    "author": "Elise240SX",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "hyundai-exter": {
-    "image": "hyundai-exter.jpg",
-    "file": "2023_Hyundai_Exter_SX_(O).png",
-    "fromArticle": "Hyundai Exter",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Exter_SX_(O).png",
-    "author": "Connect2Sam",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "hyundai-i20": {
-    "image": "hyundai-i20.jpg",
-    "file": "Hyundai_i20_(III,_Facelift)_–_f_11102025.jpg",
-    "fromArticle": "Hyundai i20",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Hyundai_i20_(III,_Facelift)_%E2%80%93_f_11102025.jpg",
-    "author": "© M 93",
-    "license": "CC BY-SA 3.0 de",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
-  },
-  "hyundai-grand-i10-nios": {
-    "image": "hyundai-grand-i10-nios.jpg",
-    "file": "2021 Hyundai Grand i10 Nios 1.0AT Standard red front view in Brunei.jpg",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Grand_i10_Nios_1.0AT_Standard_red_front_view_in_Brunei.jpg",
-    "author": "AIMHO'S REBELLION 8490s",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "hyundai-alcazar": {
-    "image": "hyundai-alcazar.jpg",
-    "file": "2021_Hyundai_Alcazar_2.0_Signature_(India)_front_view.png",
-    "fromArticle": "Hyundai Alcazar",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Alcazar_2.0_Signature_(India)_front_view.png",
-    "author": "Hindi DriveSpark",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "kia-seltos": {
-    "image": "kia-seltos.jpg",
-    "file": "Kia_Seltos_SP2_PE_Snow_White_Pearl_(17)_(cropped).jpg",
-    "fromArticle": "Kia Seltos",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Kia_Seltos_SP2_PE_Snow_White_Pearl_(17)_(cropped).jpg",
-    "author": "Damian B Oh",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "kia-sonet": {
-    "image": "kia-sonet.jpg",
-    "file": "2021_Kia_Sonet_1.5_Premiere_(Indonesia)_front_view_03.jpg",
-    "fromArticle": "Kia Sonet",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_Kia_Sonet_1.5_Premiere_(Indonesia)_front_view_03.jpg",
-    "author": "Andra Febrian",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "kia-carens-clavis": {
-    "image": "kia-carens-clavis.jpg",
-    "file": "2022 Kia Carens 1.4 (India) front view 01.jpg",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Kia_Carens_1.4_(India)_front_view_01.jpg",
-    "author": "DriveSpark",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "kia-syros": {
-    "image": "kia-syros.jpg",
-    "file": "2025_Kia_Syros_1.5_HTX+_(O)_(India)_front_view_01.jpg",
-    "fromArticle": "Kia Syros",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2025_Kia_Syros_1.5_HTX%2B_(O)_(India)_front_view_01.jpg",
-    "author": "The Drivers Hub",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "toyota-hyryder": {
-    "image": "toyota-hyryder.jpg",
-    "file": "2022 Toyota Urban Cruiser Hyryder V Hybrid (India) front view.jpg",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Urban_Cruiser_Hyryder_V_Hybrid_(India)_front_view.jpg",
-    "author": "DriveSpark",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "toyota-innova-hycross": {
-    "image": "toyota-innova-hycross.jpg",
-    "file": "Toyota_Innova_Zenix_2.0_V_(III)_–_f_22032025.jpg",
-    "fromArticle": "Toyota Innova Hycross",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Zenix_2.0_V_(III)_%E2%80%93_f_22032025.jpg",
-    "author": "© M 93",
-    "license": "CC BY-SA 3.0 de",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
-  },
-  "toyota-innova-crysta": {
-    "image": "toyota-innova-crysta.jpg",
-    "file": "Toyota Innova Crysta 2.4 Z front right.jpg",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_Crysta_2.4_Z_front_right.jpg",
-    "author": "Premnath Kudva",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "toyota-fortuner": {
-    "image": "toyota-fortuner.jpg",
-    "file": "2015_Toyota_Fortuner_(New_Zealand).jpg",
-    "fromArticle": "Toyota Fortuner",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2015_Toyota_Fortuner_(New_Zealand).jpg",
-    "author": "NZ Car Freak",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "toyota-taisor": {
-    "image": "toyota-taisor.jpg",
-    "file": "2024_Suzuki_Fronx.jpg",
-    "fromArticle": "Toyota Urban Cruiser Taisor",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2024_Suzuki_Fronx.jpg",
-    "author": "TTTNIS",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "toyota-glanza": {
-    "image": "toyota-glanza.jpg",
-    "file": "Toyota Glanza 2022 Facelift.jpg",
-    "fromArticle": null,
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Glanza_2022_Facelift.jpg",
-    "author": "AcrobatZ",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "toyota-rumion": {
-    "image": "toyota-rumion.jpg",
-    "file": "Suzuki_Ertiga_NC_FL_1.5_GLX_Hybrid_Snow_White_Pearl.jpg",
-    "fromArticle": "Toyota Rumion",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Ertiga_NC_FL_1.5_GLX_Hybrid_Snow_White_Pearl.jpg",
-    "author": "Ethan Llamas",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "mg-windsor-ev": {
-    "image": "mg-windsor-ev.jpg",
-    "file": "Baojun_Yunduo_010.jpg",
-    "fromArticle": "MG Windsor EV",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Baojun_Yunduo_010.jpg",
-    "author": "JustAnotherCarDesigner",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
-  },
-  "mg-hector": {
-    "image": "mg-hector.jpg",
-    "file": "2018_Baojun_530.jpg",
-    "fromArticle": "MG Hector",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2018_Baojun_530.jpg",
-    "author": "User3204",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "mg-comet-ev": {
-    "image": "mg-comet-ev.jpg",
-    "file": "2023_Wuling_Air_EV_Standard_Range.jpg",
-    "fromArticle": "MG Comet EV",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2023_Wuling_Air_EV_Standard_Range.jpg",
-    "author": "Chanokchon",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "skoda-kylaq": {
-    "image": "skoda-kylaq.jpg",
-    "file": "2025_Skoda_Kylaq.png",
-    "fromArticle": "Škoda Kylaq",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2025_Skoda_Kylaq.png",
-    "author": "Faisal Khan",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "skoda-kushaq": {
-    "image": "skoda-kushaq.jpg",
-    "file": "2021_Škoda_Kushaq_(India)_front_view.png",
-    "fromArticle": "Škoda Kushaq",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_%C5%A0koda_Kushaq_(India)_front_view.png",
-    "author": "DriveSpark",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
-  "skoda-slavia": {
-    "image": "skoda-slavia.jpg",
-    "file": "2021_Škoda_Slavia_1.5_TSI_Style_(India)_front_view.png",
-    "fromArticle": "Škoda Slavia",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_%C5%A0koda_Slavia_1.5_TSI_Style_(India)_front_view.png",
-    "author": "Athira Murali",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
-  },
   "honda-amaze": {
     "image": "honda-amaze.jpg",
-    "file": "Honda_Amaze_(front).png",
-    "fromArticle": "Honda Amaze",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Honda_Amaze_(front).png",
-    "author": "Agratsa",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "source": "own"
   },
   "honda-city": {
     "image": "honda-city.jpg",
@@ -442,65 +14,226 @@
   },
   "honda-elevate": {
     "image": "honda-elevate.jpg",
-    "file": "2026_Honda_WR-V_Prestige_(Colombia)_front_view.jpg",
-    "fromArticle": "Honda Elevate",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2026_Honda_WR-V_Prestige_(Colombia)_front_view.jpg",
-    "author": "Autosdeprimera",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    "source": "own"
   },
-  "renault-triber": {
-    "image": "renault-triber.jpg",
-    "file": "2021_Renault_Triber_RXZ_(Indonesia)_front_view.jpg",
-    "fromArticle": "Renault Triber",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2021_Renault_Triber_RXZ_(Indonesia)_front_view.jpg",
-    "author": "Andra Febrian",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "hyundai-alcazar": {
+    "image": "hyundai-alcazar.jpg",
+    "source": "own"
   },
-  "renault-kiger": {
-    "image": "renault-kiger.jpg",
-    "file": "Renault_Kiger_front_20230602.jpg",
-    "fromArticle": "Renault Kiger",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Renault_Kiger_front_20230602.jpg",
-    "author": "Dairokkan9",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "hyundai-creta": {
+    "image": "hyundai-creta.jpg",
+    "source": "own"
   },
-  "renault-kwid": {
-    "image": "renault-kwid.jpg",
-    "file": "2023_Renault_Kwid_Iconic_(Colombia)_front_view_01.png",
-    "fromArticle": "Renault Kwid",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2023_Renault_Kwid_Iconic_(Colombia)_front_view_01.png",
-    "author": "Autosdeprimera",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  "hyundai-exter": {
+    "image": "hyundai-exter.jpg",
+    "source": "own"
   },
-  "vw-virtus": {
-    "image": "vw-virtus.jpg",
-    "file": "2022_Volkswagen_Virtus_1.5_GT_(India)_front_view_02.png",
-    "fromArticle": "Volkswagen Virtus",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Virtus_1.5_GT_(India)_front_view_02.png",
-    "author": "DriveSpark",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  "hyundai-grand-i10-nios": {
+    "image": "hyundai-grand-i10-nios.jpg",
+    "source": "own"
   },
-  "vw-taigun": {
-    "image": "vw-taigun.jpg",
-    "file": "Volkswagen_Taigun_front_20230528.jpg",
-    "fromArticle": "Volkswagen Taigun",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Volkswagen_Taigun_front_20230528.jpg",
-    "author": "Dairokkan9",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "hyundai-i20": {
+    "image": "hyundai-i20.jpg",
+    "source": "own"
+  },
+  "hyundai-venue": {
+    "image": "hyundai-venue.jpg",
+    "source": "own"
+  },
+  "hyundai-verna": {
+    "image": "hyundai-verna.jpg",
+    "source": "own"
+  },
+  "kia-carens-clavis": {
+    "image": "kia-carens-clavis.jpg",
+    "source": "own"
+  },
+  "kia-seltos": {
+    "image": "kia-seltos.jpg",
+    "source": "own"
+  },
+  "kia-sonet": {
+    "image": "kia-sonet.jpg",
+    "source": "own"
+  },
+  "kia-syros": {
+    "image": "kia-syros.jpg",
+    "source": "own"
+  },
+  "mahindra-bolero-neo": {
+    "image": "mahindra-bolero-neo.jpg",
+    "source": "own"
+  },
+  "mahindra-scorpio-classic": {
+    "image": "mahindra-scorpio-classic.jpg",
+    "source": "own"
+  },
+  "mahindra-scorpio-n": {
+    "image": "mahindra-scorpio-n.jpg",
+    "source": "own"
+  },
+  "mahindra-thar": {
+    "image": "mahindra-thar.jpg",
+    "source": "own"
+  },
+  "mahindra-thar-roxx": {
+    "image": "mahindra-thar-roxx.jpg",
+    "source": "own"
+  },
+  "mahindra-xuv-3xo": {
+    "image": "mahindra-xuv-3xo.jpg",
+    "source": "own"
+  },
+  "mahindra-xuv-7xo": {
+    "image": "mahindra-xuv-7xo.jpg",
+    "source": "own"
+  },
+  "maruti-alto-k10": {
+    "image": "maruti-alto-k10.jpg",
+    "source": "own"
+  },
+  "maruti-baleno": {
+    "image": "maruti-baleno.jpg",
+    "source": "own"
+  },
+  "maruti-brezza": {
+    "image": "maruti-brezza.jpg",
+    "source": "own"
+  },
+  "maruti-dzire": {
+    "image": "maruti-dzire.jpg",
+    "source": "own"
+  },
+  "maruti-eeco": {
+    "image": "maruti-eeco.jpg",
+    "source": "own"
+  },
+  "maruti-ertiga": {
+    "image": "maruti-ertiga.jpg",
+    "source": "own"
+  },
+  "maruti-fronx": {
+    "image": "maruti-fronx.jpg",
+    "source": "own"
+  },
+  "maruti-grand-vitara": {
+    "image": "maruti-grand-vitara.jpg",
+    "source": "own"
+  },
+  "maruti-swift": {
+    "image": "maruti-swift.jpg",
+    "source": "own"
+  },
+  "maruti-victoris": {
+    "image": "maruti-victoris.jpg",
+    "source": "own"
+  },
+  "maruti-wagon-r": {
+    "image": "maruti-wagon-r.jpg",
+    "source": "own"
+  },
+  "mg-comet-ev": {
+    "image": "mg-comet-ev.jpg",
+    "source": "own"
+  },
+  "mg-hector": {
+    "image": "mg-hector.jpg",
+    "source": "own"
+  },
+  "mg-windsor-ev": {
+    "image": "mg-windsor-ev.jpg",
+    "source": "own"
   },
   "nissan-magnite": {
     "image": "nissan-magnite.jpg",
-    "file": "Nissan_Magnite_2025_1.0_Exclusive_at_WTC_Montevideo_-_04.jpg",
-    "fromArticle": "Nissan Magnite",
-    "pageUrl": "https://commons.wikimedia.org/wiki/File:Nissan_Magnite_2025_1.0_Exclusive_at_WTC_Montevideo_-_04.jpg",
-    "author": "NaBUru38",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "source": "own"
+  },
+  "renault-kiger": {
+    "image": "renault-kiger.jpg",
+    "source": "own"
+  },
+  "renault-kwid": {
+    "image": "renault-kwid.jpg",
+    "source": "own"
+  },
+  "renault-triber": {
+    "image": "renault-triber.jpg",
+    "source": "own"
+  },
+  "skoda-kushaq": {
+    "image": "skoda-kushaq.jpg",
+    "source": "own"
+  },
+  "skoda-kylaq": {
+    "image": "skoda-kylaq.jpg",
+    "source": "own"
+  },
+  "skoda-slavia": {
+    "image": "skoda-slavia.jpg",
+    "source": "own"
+  },
+  "tata-altroz": {
+    "image": "tata-altroz.jpg",
+    "source": "own"
+  },
+  "tata-harrier": {
+    "image": "tata-harrier.jpg",
+    "source": "own"
+  },
+  "tata-nexon": {
+    "image": "tata-nexon.jpg",
+    "source": "own"
+  },
+  "tata-punch": {
+    "image": "tata-punch.jpg",
+    "source": "own"
+  },
+  "tata-safari": {
+    "image": "tata-safari.jpg",
+    "source": "own"
+  },
+  "tata-sierra": {
+    "image": "tata-sierra.jpg",
+    "source": "own"
+  },
+  "tata-tiago": {
+    "image": "tata-tiago.jpg",
+    "source": "own"
+  },
+  "toyota-fortuner": {
+    "image": "toyota-fortuner.jpg",
+    "source": "own"
+  },
+  "toyota-glanza": {
+    "image": "toyota-glanza.jpg",
+    "source": "own"
+  },
+  "toyota-hyryder": {
+    "image": "toyota-hyryder.jpg",
+    "source": "own"
+  },
+  "toyota-innova-crysta": {
+    "image": "toyota-innova-crysta.jpg",
+    "source": "own"
+  },
+  "toyota-innova-hycross": {
+    "image": "toyota-innova-hycross.jpg",
+    "source": "own"
+  },
+  "toyota-rumion": {
+    "image": "toyota-rumion.jpg",
+    "source": "own"
+  },
+  "toyota-taisor": {
+    "image": "toyota-taisor.jpg",
+    "source": "own"
+  },
+  "vw-taigun": {
+    "image": "vw-taigun.jpg",
+    "source": "own"
+  },
+  "vw-virtus": {
+    "image": "vw-virtus.jpg",
+    "source": "own"
   }
 }

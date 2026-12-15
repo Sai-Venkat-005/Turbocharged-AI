@@ -6,7 +6,7 @@
 <a href="/cars/<%= car.slug %>"
    class="group card card-hover flex flex-col overflow-hidden js-car"
    data-brand="<%= car.brand_slug %>" data-body="<%= car.body_type %>" data-name="<%= (car.full_name + ' ' + car.body_type + ' ' + car.fuel_types).toLowerCase() %>">
-    <div class="relative aspect-[16/10] overflow-hidden bg-ink-800">
+    <div class="on-dark relative aspect-[16/10] overflow-hidden bg-ink-800">
         <%- include('car-image', { car, cls: 'size-full object-cover transition duration-500 group-hover:scale-[1.04]' }) %>
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
         <div class="absolute left-3 top-3 flex gap-1.5">
@@ -38,7 +38,7 @@
                     <p class="font-mono text-sm font-medium text-white"><%= inr(car.service_price) %></p>
                 </div>
             <% } %>
-            <span class="grid size-8 place-items-center rounded-full border border-white/10 text-zinc-400 transition group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+            <span class="grid size-8 place-items-center rounded-full border border-white/10 text-zinc-400 transition group-hover:border-accent group-hover:bg-accent group-hover:text-snow">
                 <%- include('icon', { name: 'arrow', cls: 'size-4' }) %>
             </span>
         </div>

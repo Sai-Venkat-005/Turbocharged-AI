@@ -56,7 +56,7 @@ server/
 │       ├── vehicles.js        # brands, models, engine families, platforms, body shells, sales ranks
 │       ├── parts.js           # generates parts + fitments from vehicles.js
 │       ├── fetch-images.js    # npm run catalog:images — Wikimedia Commons photos + credits
-│       └── image-credits.json # photo attribution, shown on car pages
+│       └── image-credits.json # per-car photo record: Wikimedia attribution, or `source: own`
 ├── lib/catalog.js          # service packages, part categories, formatting helpers
 ├── middleware/
 │   ├── auth.js             # requireCustomer / requireAdmin / exposeSessionToViews
@@ -83,6 +83,8 @@ below `/admin/login` and `/admin/logout`.
 - **CSS framework:** Tailwind CSS via CDN (Play CDN) — no build step
 - **Design system lives in `views/partials/head.ejs`**: Tailwind config (Geist / Geist Mono fonts, `ink-*` near-black surfaces, `accent` orange `#ff6a2b`) and component classes defined once with `@apply` in a `<style type="text/tailwindcss">` block. Use them instead of long utility strings:
   `.btn-primary` `.btn-secondary` `.btn-ghost` `.btn-danger` (+ `.btn-sm` / `.btn-lg`), `.input` `.select` `.label`, `.card` `.card-hover`, `.chip` `.chip-active`, `.tag`, `.spec`, `.eyebrow`, `.alert-error` `.alert-success`, `.status-Pending|Approved|Rejected`, `.container-x`
+- **Light / dark theme:** dark by default; `partials/theme-toggle.ejs` switches and remembers it (localStorage, script in `head.ejs`). Theme-aware colours (`white`, `zinc-*`, `ink-*`, `accent-300/400`, pale `red/emerald/amber/sky`) are CSS variables that flip under `html.light`, so plain utilities like `text-white` / `bg-ink-900` adapt automatically. Use `text-snow` for text that must stay white (on accent fills), and wrap photos or other always-dark surfaces in `.on-dark`.
+- Brand assets: `public/img/logo-mark.png` (logo icon, also the favicon) and `public/img/hero.webp` (home hero visual)
 - Icons: `include('partials/icon', { name, cls })` (inline SVG line icons) — no emoji in the UI
 - Mobile-first: bottom tab bar on small screens (in `partials/footer.ejs`), horizontal scroll rows, 2-column car grid on phones
 - Every page works without JS; `public/js/main.js` only enhances (brand → model finder, instant filters on `/cars`, package price sync)
@@ -90,7 +92,7 @@ below `/admin/login` and `/admin/logout`.
 ## Catalog & fitment
 
 - Vehicle data is in `db/catalog/vehicles.js`. Popular ranks come from public H1 2026 India sales data; `trending: true` marks new launches / fastest growers.
-- Car photos come **only** from Wikimedia Commons (`npm run catalog:images`), with credits stored in `image-credits.json` and shown on car pages. Do not copy photos or listings from car or parts portals (CarDekho, Boodmo, …): they are not licensed for reuse.
+- Car photos are the workshop's own images (1600×1000 JPEGs at `public/uploads/cars/<slug>.jpg`, marked `"source": "own"` in `image-credits.json`, shown without a credit line) or, where none exists, Wikimedia Commons photos from `npm run catalog:images`, credited on the car page. `catalog:images` never touches `own` entries. Do not copy photos or listings from car or parts portals (CarDekho, Boodmo, …): they are not licensed for reuse.
 - Parts are generated in `db/catalog/parts.js`: engine consumables are shared by engine family, brakes/filters by platform, glass/mirrors by body shell (badge-twins only), lamps/bumpers are model-specific. A part may only be ordered for a vehicle in its `spare_fitments`.
 - Seed prices are indicative and OEM part numbers are blank on purpose; admins edit them.
 

@@ -13,6 +13,10 @@
  * Images already on disk are skipped unless --force is passed. Only ever
  * run this against Wikimedia: do not point it at car portals, whose photos
  * are not licensed for reuse.
+ *
+ * Entries marked `"source": "own"` in image-credits.json are the workshop's
+ * own photos (dropped into public/uploads/cars/<slug>.jpg by hand). This
+ * script never touches them, not even with --force or --reencode.
  */
 const fs = require('fs');
 const path = require('path');
@@ -55,6 +59,8 @@ const args = process.argv.slice(2);
 const force = args.includes('--force');
 const reencodeOnly = args.includes('--reencode'); // re-process files on disk, no network
 const only = new Set(args.filter((a) => !a.startsWith('--')));
+
+const isOwn = (c) => c && c.source === 'own';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -143,6 +149,7 @@ async function main() {
     const credits = fs.existsSync(CREDITS_FILE) ? JSON.parse(fs.readFileSync(CREDITS_FILE, 'utf8')) : {};
     if (reencodeOnly) {
         for (const [slug, c] of Object.entries(credits)) {
+            if (isOwn(c)) continue;
             const src = path.join(OUT_DIR, c.image);
             const out = await encode(fs.readFileSync(src));
             if (c.image !== `${slug}.jpg`) fs.rmSync(src);
@@ -150,12 +157,12 @@ async function main() {
             fs.writeFileSync(path.join(OUT_DIR, c.image), out);
         }
         fs.writeFileSync(CREDITS_FILE, JSON.stringify(credits, null, 2) + '\n');
-        console.log(`Re-encoded ${Object.keys(credits).length} images.`);
+        console.log(`Re-encoded ${Object.values(credits).filter((c) => !isOwn(c)).length} images.`);
         return;
     }
 
     for (const slug of NO_PHOTO) {
-        if (credits[slug]) {
+        if (credits[slug] && !isOwn(credits[slug])) {
             fs.rmSync(path.join(OUT_DIR, credits[slug].image), { force: true });
             delete credits[slug];
         }
@@ -163,6 +170,7 @@ async function main() {
     const todo = VEHICLES.filter(
         (v) =>
             !NO_PHOTO.has(v.slug) &&
+            !isOwn(credits[v.slug]) &&
             (!only.size || only.has(v.slug)) &&
             (force || !credits[v.slug] || !fs.existsSync(path.join(OUT_DIR, credits[v.slug].image)))
     );

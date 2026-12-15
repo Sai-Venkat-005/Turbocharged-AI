@@ -2,6 +2,7 @@
 const navItems = [
     { href: '/cars', label: 'Cars', match: /^\/cars/ },
     { href: '/spares', label: 'Spare parts', match: /^\/spares/ },
+    { href: '/about', label: 'About', match: /^\/about/ },
     { href: '/contact', label: 'Contact', match: /^\/(contact|message)/ },
 ];
 const here = typeof currentPath !== 'undefined' ? currentPath : '';
@@ -20,13 +21,8 @@ const here = typeof currentPath !== 'undefined' ? currentPath : '';
 <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-ink-950/75 backdrop-blur-xl">
     <div class="container-x flex h-16 items-center gap-6">
         <a href="/" class="group flex items-center gap-2.5" aria-label="Turbocharged home">
-            <span class="grid size-8 place-items-center rounded-lg bg-accent text-white shadow-[0_0_24px_-4px_rgba(255,106,43,0.7)] transition group-hover:rotate-[-6deg]">
-                <%- include('icon', { name: 'bolt', cls: 'size-[18px]', stroke: 2 }) %>
-            </span>
-            <span class="leading-none">
-                <span class="block text-[15px] font-semibold tracking-tight text-white">Turbocharged</span>
-                <span class="block font-mono text-[9.5px] uppercase tracking-[0.2em] text-zinc-500">Car Care · Multi-brand</span>
-            </span>
+            <img src="/img/logo-mark.png" alt="" width="36" height="36" class="size-9 rounded-[10px] shadow-[0_0_24px_-4px_rgba(255,106,43,0.7)] transition group-hover:rotate-[-6deg]">
+            <span class="text-[17px] font-semibold tracking-tight text-white">Turbocharged</span>
         </a>
 
         <nav class="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
@@ -36,6 +32,7 @@ const here = typeof currentPath !== 'undefined' ? currentPath : '';
         </nav>
 
         <div class="ml-auto flex items-center gap-2">
+            <%- include('theme-toggle') %>
             <% if (customer) { %>
                 <a href="/status" class="btn-ghost btn-sm hidden sm:inline-flex">
                     <%- include('icon', { name: 'receipt', cls: 'size-4' }) %> My bookings

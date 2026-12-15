@@ -54,10 +54,13 @@ Use `npm run dev` instead of `npm start` to auto-restart on file changes
   `/admin/spares`. Fitment groupings follow engine/platform sharing and should
   be confirmed against the OEM catalogue you order from.
 
-Car photos are Wikimedia Commons images (CC-BY / CC-BY-SA / CC0 / PD),
-credited on each car page. Hyundai Verna and Tata Safari have no suitable
-free photo yet and show a placeholder until an admin uploads one. Some MG
-models use photos of their identical overseas twins (Baojun / Wuling).
+Car photos are the workshop's own 1600×1000 images, recorded as
+`"source": "own"` in `db/catalog/image-credits.json` (no credit line). A car
+without one falls back to a Wikimedia Commons photo (CC-BY / CC-BY-SA / CC0 /
+PD) from `npm run catalog:images`, credited on its car page; currently that
+is only the Honda City. To add or replace a photo, save it as
+`public/uploads/cars/<slug>.jpg`, mark the slug `own` in image-credits.json,
+and re-seed (or upload it from the admin vehicle page).
 
 Seeding is idempotent — re-running `npm run db:seed` skips the catalog if
 vehicles already exist.

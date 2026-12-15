@@ -1,0 +1,28 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<main id="main" class="relative flex-1 overflow-hidden">
+    <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0"></div>
+    <div class="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[800px] -translate-x-1/2 rounded-full bg-accent/[0.10] blur-[120px]"></div>
+
+    <div class="container-x relative max-w-5xl py-12 sm:py-20">
+        <p class="eyebrow inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 !text-zinc-400">
+            <span class="size-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+            Multi-brand workshop · NH-65 Abdullapurmet
+        </p>
+        <h1 class="h-display mt-6">Service any car.<br><span class="bg-gradient-to-r from-accent-400 via-accent to-amber-300 bg-clip-text text-transparent">Parts that actually fit.</span></h1>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            One workshop for <%= stats.brands %> brands. Pick your model, choose a service package, and see every spare part mapped to your exact engine and body, shared parts included.
+        </p>
+        <dl class="mt-8 grid max-w-md grid-cols-3 divide-x divide-white/[0.07] rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+            <div class="px-4 py-3"><dt class="eyebrow !text-[10px]">Brands</dt><dd class="mt-1 font-mono text-xl text-white"><%= stats.brands %></dd></div>
+            <div class="px-4 py-3"><dt class="eyebrow !text-[10px]">Models</dt><dd class="mt-1 font-mono text-xl text-white"><%= stats.models %></dd></div>
+            <div class="px-4 py-3"><dt class="eyebrow !text-[10px]">Parts mapped</dt><dd class="mt-1 font-mono text-xl text-white"><%= stats.parts %></dd></div>
+        </dl>
+        <div class="mt-10 flex flex-wrap gap-3">
+            <a href="/cars" class="btn-primary btn-lg"><%- include('partials/icon', { name: 'wrench' }) %> Book a service</a>
+            <a href="/contact" class="btn-secondary btn-lg"><%- include('partials/icon', { name: 'pin' }) %> Visit the workshop</a>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

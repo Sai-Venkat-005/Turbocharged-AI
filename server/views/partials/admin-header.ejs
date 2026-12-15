@@ -20,7 +20,7 @@ const herePath = typeof currentPath !== 'undefined' ? currentPath : ''; // full 
 <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-ink-950/80 backdrop-blur-xl">
     <div class="mx-auto flex h-14 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <a href="/admin" class="flex shrink-0 items-center gap-2">
-            <span class="grid size-7 place-items-center rounded-md bg-accent text-white"><%- include('icon', { name: 'bolt', cls: 'size-4', stroke: 2 }) %></span>
+            <img src="/img/logo-mark.png" alt="" width="28" height="28" class="size-7 rounded-lg">
             <span class="text-sm font-semibold text-white">Turbocharged</span>
             <span class="tag border border-white/10 text-zinc-500">Admin</span>
         </a>
@@ -32,6 +32,7 @@ const herePath = typeof currentPath !== 'undefined' ? currentPath : ''; // full 
             <% }) %>
         </nav>
         <div class="flex shrink-0 items-center gap-2 text-xs">
+            <%- include('theme-toggle') %>
             <span class="hidden text-zinc-500 sm:block"><%= admin.username %></span>
             <a href="/" class="btn-ghost btn-sm hidden sm:inline-flex">View site</a>
             <a href="/admin/logout" class="btn-ghost btn-sm" aria-label="Log out"><%- include('icon', { name: 'logout', cls: 'size-4' }) %></a>

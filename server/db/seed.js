@@ -75,7 +75,8 @@ function seedCatalog() {
                 sales_note: v.sales?.note ?? null,
                 is_trending: v.trending ? 1 : 0,
                 image: hasImage ? credit.image : null,
-                image_credit: hasImage
+                // Workshop-supplied photos (source: 'own') carry no credit line.
+                image_credit: hasImage && credit.source !== 'own'
                     ? JSON.stringify({ author: credit.author, license: credit.license, licenseUrl: credit.licenseUrl, pageUrl: credit.pageUrl })
                     : null,
             }).lastInsertRowid;
