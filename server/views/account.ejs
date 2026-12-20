@@ -1,0 +1,34 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<main id="main" class="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-14">
+    <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-60"></div>
+    <div class="relative w-full max-w-sm">
+        <div class="text-center">
+            <p class="eyebrow">Customer account</p>
+            <h1 class="mt-2 text-2xl font-semibold tracking-tight text-white">Welcome back</h1>
+            <p class="mt-1.5 text-sm text-zinc-500">Log in to book faster and track your bookings.</p>
+        </div>
+
+        <form method="post" action="/account/login" class="card mt-8 space-y-4 p-6">
+            <% if (registered) { %>
+                <div class="alert-success" role="status"><%- include('partials/icon', { name: 'check', cls: 'size-4 mt-0.5 shrink-0' }) %><span>Account created. Log in with your email and registration number.</span></div>
+            <% } %>
+            <% if (error) { %>
+                <div class="alert-error" role="alert"><%- include('partials/icon', { name: 'info', cls: 'size-4 mt-0.5 shrink-0' }) %><span><%= error %></span></div>
+            <% } %>
+            <div>
+                <label class="label" for="email">Email</label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com" class="input">
+            </div>
+            <div>
+                <label class="label" for="pass">Vehicle registration no.</label>
+                <input type="password" id="pass" name="pass" required autocomplete="current-password" placeholder="TS09AB1234" class="input font-mono tracking-wider">
+            </div>
+            <button type="submit" class="btn-primary w-full">Log in</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-zinc-500">New here? <a href="/account/signup" class="link">Create an account</a></p>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

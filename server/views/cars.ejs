@@ -1,0 +1,66 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<main id="main" class="flex-1">
+    <section class="border-b border-white/[0.06]">
+        <div class="container-x pb-6 pt-10 sm:pt-14">
+            <p class="eyebrow">Catalog</p>
+            <div class="mt-2 flex flex-wrap items-end justify-between gap-3">
+                <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">All cars we service</h1>
+                <p class="font-mono text-xs text-zinc-500"><span data-filter-count><%= total %></span> / <%= total %> models</p>
+            </div>
+        </div>
+
+        <%# Filter bar — chips are links so the page still filters without JS %>
+        <form class="sticky top-16 z-40 border-t border-white/[0.06] bg-ink-950/85 backdrop-blur-xl" data-car-filter data-initial-brand="<%= filters.brand %>" action="/cars" method="get">
+            <div class="container-x flex flex-col gap-3 py-3 lg:flex-row lg:items-center">
+                <div class="flex gap-2">
+                    <label class="relative flex-1 lg:w-72 lg:flex-none">
+                        <span class="sr-only">Search models</span>
+                        <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"><%- include('partials/icon', { name: 'search' }) %></span>
+                        <input type="search" name="q" value="<%= filters.q %>" placeholder="Search models" class="input !py-2 pl-10" data-filter-q autocomplete="off">
+                    </label>
+                    <label class="w-40 shrink-0">
+                        <span class="sr-only">Body type</span>
+                        <select name="body" class="select !py-2" data-filter-body>
+                            <option value="">All body types</option>
+                            <% bodyTypes.forEach((t) => { %>
+                                <option value="<%= t.body_type %>" <%= filters.body === t.body_type ? 'selected' : '' %>><%= t.body_type %></option>
+                            <% }) %>
+                        </select>
+                    </label>
+                </div>
+                <div class="scrollbar-none mask-fade-x -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter by brand">
+                    <a href="/cars" class="chip <%= !filters.brand ? 'chip-active' : '' %>" data-filter-brand="">All brands</a>
+                    <% groups.forEach((g) => { %>
+                        <a href="/cars?brand=<%= g.slug %>" class="chip <%= filters.brand === g.slug ? 'chip-active' : '' %>" data-filter-brand="<%= g.slug %>"><%= g.name %></a>
+                    <% }) %>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <div class="container-x space-y-14 py-10 sm:py-14">
+        <% groups.forEach((g) => { %>
+            <section id="brand-<%= g.slug %>" data-brand-section class="scroll-mt-40" <%= filters.brand && filters.brand !== g.slug ? 'hidden' : '' %>>
+                <div class="mb-5 flex items-baseline justify-between gap-3 border-b border-white/[0.06] pb-3">
+                    <h2 class="text-lg font-semibold tracking-tight text-white"><%= g.name %></h2>
+                    <span class="font-mono text-xs text-zinc-500"><%= g.cars.length %> model<%= g.cars.length > 1 ? 's' : '' %></span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                    <% g.cars.forEach((car) => { %>
+                        <div data-card-wrap class="flex [&>a]:flex-1"><%- include('partials/car-card', { car, showRank: false }) %></div>
+                    <% }) %>
+                </div>
+            </section>
+        <% }) %>
+
+        <div data-filter-empty hidden class="card grid place-items-center px-6 py-20 text-center">
+            <span class="grid size-12 place-items-center rounded-2xl bg-white/[0.04] text-zinc-500"><%- include('partials/icon', { name: 'search', cls: 'size-5' }) %></span>
+            <p class="mt-4 font-medium text-white">No cars match these filters</p>
+            <p class="mt-1 text-sm text-zinc-500">Try another brand or body type. We service most other makes too, just ask.</p>
+            <button type="button" class="btn-secondary btn-sm mt-5" data-filter-reset>Clear filters</button>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

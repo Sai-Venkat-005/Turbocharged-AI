@@ -1,0 +1,7 @@
+<%- include('partials/header', { pageTitle }) %>
+<%- include('partials/notice', {
+    icon: 'check', tone: 'success', title: 'Message sent',
+    text: "Thanks for reaching out. We'll get back to you by phone or email, usually within a working day.",
+    actions: [{ href: '/', label: 'Back to home', primary: true }, customer ? { href: '/status', label: 'My bookings' } : { href: '/cars', label: 'Browse cars' }],
+}) %>
+<%- include('partials/footer') %>

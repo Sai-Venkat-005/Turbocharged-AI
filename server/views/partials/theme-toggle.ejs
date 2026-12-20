@@ -1,0 +1,5 @@
+<%# Light / dark switch. The click handler lives in partials/head.ejs; without JS the button is hidden. %>
+<button type="button" class="btn-ghost btn-sm !px-2" data-theme-toggle aria-label="Switch between light and dark theme" title="Switch theme">
+    <span class="theme-icon-dark"><%- include('icon', { name: 'sun', cls: 'size-[18px]' }) %></span>
+    <span class="theme-icon-light"><%- include('icon', { name: 'moon', cls: 'size-[18px]' }) %></span>
+</button>

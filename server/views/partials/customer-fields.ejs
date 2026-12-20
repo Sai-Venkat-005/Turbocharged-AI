@@ -1,0 +1,32 @@
+<%# Contact-detail fields shared by booking, ordering and signup forms. Locals: form %>
+<div class="grid gap-3 sm:grid-cols-2">
+    <div>
+        <label class="label" for="f-fname">Full name</label>
+        <input id="f-fname" type="text" name="fname" required autocomplete="name" placeholder="Your name" value="<%= form.fname || '' %>" class="input">
+    </div>
+    <div>
+        <label class="label" for="f-phone">Phone</label>
+        <input id="f-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="98765 43210" value="<%= form.phone || '' %>" class="input">
+    </div>
+    <div class="sm:col-span-2">
+        <label class="label" for="f-email">Email</label>
+        <input id="f-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" value="<%= form.email || '' %>" class="input">
+    </div>
+    <div class="sm:col-span-2">
+        <label class="label" for="f-reg">Vehicle registration no. <span class="text-zinc-600">· used as your login password</span></label>
+        <input id="f-reg" type="text" name="reg_no" required autocapitalize="characters" placeholder="TS09AB1234" value="<%= form.reg_no || '' %>" class="input font-mono uppercase tracking-wider">
+    </div>
+    <div>
+        <label class="label" for="f-gender">Gender <span class="text-zinc-600">· optional</span></label>
+        <select id="f-gender" name="gender" class="select">
+            <option value="">Prefer not to say</option>
+            <% ['Male', 'Female', 'Other'].forEach((g) => { %>
+                <option value="<%= g %>" <%= form.gender === g ? 'selected' : '' %>><%= g %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div>
+        <label class="label" for="f-location">Area / city</label>
+        <input id="f-location" type="text" name="location" required autocomplete="address-level2" placeholder="Hayathnagar" value="<%= form.location || '' %>" class="input">
+    </div>
+</div>

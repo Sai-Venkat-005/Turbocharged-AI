@@ -1,0 +1,67 @@
+<%
+const NOTES = {
+    Pending: 'Under review. We verify your payment and confirm within 24 hours.',
+    Approved: 'Approved. Bring your vehicle in; we will call to fix a slot.',
+    Rejected: 'Not approved. Contact us if you think this is a mistake.',
+};
+const fmtDate = (s) => new Date(s.replace(' ', 'T') + 'Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+%>
+<%- include('partials/header', { pageTitle }) %>
+
+<main id="main" class="flex-1">
+    <div class="container-x max-w-4xl py-10 sm:py-14">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <p class="eyebrow">Account</p>
+                <h1 class="mt-2 text-3xl font-semibold tracking-tight text-white">My bookings</h1>
+            </div>
+            <a href="/cars" class="btn-primary btn-sm"><%- include('partials/icon', { name: 'plus', cls: 'size-3.5' }) %> New booking</a>
+        </div>
+
+        <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="spec"><dt class="eyebrow !text-[10px]">Name</dt><dd class="mt-1.5 truncate text-sm text-white"><%= customerRecord.full_name %></dd></div>
+            <div class="spec"><dt class="eyebrow !text-[10px]">Reg. no.</dt><dd class="mt-1.5 font-mono text-sm text-white"><%= customerRecord.reg_no %></dd></div>
+            <div class="spec"><dt class="eyebrow !text-[10px]">Phone</dt><dd class="mt-1.5 font-mono text-sm text-white"><%= customerRecord.phone %></dd></div>
+            <div class="spec"><dt class="eyebrow !text-[10px]">Bookings</dt><dd class="mt-1.5 font-mono text-sm text-white"><%= history.length %></dd></div>
+        </dl>
+
+        <% if (!history.length) { %>
+            <div class="card mt-8 grid place-items-center px-6 py-16 text-center">
+                <span class="grid size-12 place-items-center rounded-2xl bg-white/[0.04] text-zinc-500"><%- include('partials/icon', { name: 'receipt', cls: 'size-5' }) %></span>
+                <p class="mt-4 font-medium text-white">No bookings yet</p>
+                <p class="mt-1 text-sm text-zinc-500">Pick your car to book a service or order a part.</p>
+                <a href="/cars" class="btn-secondary btn-sm mt-5">Browse cars</a>
+            </div>
+        <% } else { %>
+            <ul class="mt-8 space-y-3">
+                <% history.forEach((b, i) => { %>
+                <li class="card p-5 <%= i === 0 ? 'ring-1 ring-accent/20' : '' %>">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex min-w-0 items-start gap-3">
+                            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-white/[0.04] text-zinc-400"><%- include('partials/icon', { name: b.kind === 'service' ? 'wrench' : (b.spare_category || 'parts'), cls: 'size-[18px]' }) %></span>
+                            <div class="min-w-0">
+                                <p class="font-medium text-white"><%= b.kind === 'service' ? `${b.package || 'Service'} service` : (b.spare_name || 'Spare part (removed)').split(' — ')[0] %></p>
+                                <p class="mt-0.5 text-sm text-zinc-500"><%= b.car_name || 'Vehicle removed from catalog' %></p>
+                            </div>
+                        </div>
+                        <span class="tag border px-2 py-1 status-<%= b.status %>"><%= b.status %></span>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-white/[0.06] pt-3 font-mono text-xs text-zinc-500">
+                        <span>#<%= b.id %></span>
+                        <span><%= fmtDate(b.created_at) %></span>
+                        <span class="text-zinc-300"><%= b.amount ? inr(b.amount) : '—' %></span>
+                        <span>Txn: <%= b.transaction_id || 'not submitted' %></span>
+                    </div>
+                    <p class="mt-2 text-xs text-zinc-400"><%= NOTES[b.status] %>
+                        <% if (b.status === 'Pending' && !b.transaction_id && i === 0) { %><a href="/pay" class="link ml-1">Submit payment →</a><% } %>
+                    </p>
+                </li>
+                <% }) %>
+            </ul>
+        <% } %>
+
+        <p class="mt-8 text-center text-sm text-zinc-500">Questions about a booking? <a href="/message" class="link">Message us</a></p>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

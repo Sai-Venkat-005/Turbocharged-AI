@@ -1,0 +1,110 @@
+<%
+const groups = [];
+vehicles.forEach((v) => {
+    let g = groups[groups.length - 1];
+    if (!g || g.name !== v.brand_name) groups.push((g = { name: v.brand_name, cars: [] }));
+    g.cars.push(v);
+});
+const BODY_TYPES = ['Hatchback', 'Sedan', 'Compact SUV', 'Micro SUV', 'SUV', 'MPV', 'Off-roader', 'Crossover', 'City EV', 'Van'];
+%>
+<%- include('../partials/admin-header', { pageTitle, admin }) %>
+
+<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="eyebrow">Catalog</p>
+            <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white">Vehicles <span class="font-mono text-base text-zinc-500"><%= vehicles.length %></span></h1>
+            <p class="mt-1 text-sm text-zinc-500">Trending models appear first on the home page. Popular ranks come from sales data in the seed catalog.</p>
+        </div>
+    </div>
+
+    <% if (error) { %><div class="alert-error mt-5" role="alert"><%= error %></div><% } %>
+    <% if (success) { %><div class="alert-success mt-5" role="status"><%= success %></div><% } %>
+
+    <details class="card group mt-6" <%= error ? 'open' : '' %>>
+        <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 [&::-webkit-details-marker]:hidden">
+            <span class="flex items-center gap-2 font-medium text-white"><%- include('../partials/icon', { name: 'plus' }) %> Add a vehicle</span>
+            <%- include('../partials/icon', { name: 'chevron-down', cls: 'size-4 text-zinc-500 transition group-open:rotate-180' }) %>
+        </summary>
+        <form method="post" action="/admin/vehicles" enctype="multipart/form-data" class="grid gap-4 border-t border-white/[0.06] p-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+                <label class="label" for="brand_id">Brand</label>
+                <select id="brand_id" name="brand_id" class="select">
+                    <option value="">Select brand</option>
+                    <% brandList.forEach((b) => { %><option value="<%= b.id %>" <%= Number(form.brand_id) === b.id ? 'selected' : '' %>><%= b.name %></option><% }) %>
+                </select>
+            </div>
+            <div>
+                <label class="label" for="new_brand">…or new brand</label>
+                <input id="new_brand" name="new_brand" class="input" placeholder="e.g. BYD" value="<%= form.new_brand || '' %>">
+            </div>
+            <div>
+                <label class="label" for="model">Model</label>
+                <input id="model" name="model" class="input" required placeholder="e.g. Creta" value="<%= form.model || '' %>">
+            </div>
+            <div>
+                <label class="label" for="body_type">Body type</label>
+                <select id="body_type" name="body_type" class="select" required>
+                    <% BODY_TYPES.forEach((t) => { %><option <%= form.body_type === t ? 'selected' : '' %>><%= t %></option><% }) %>
+                </select>
+            </div>
+            <div>
+                <label class="label" for="fuel_types">Fuel types</label>
+                <input id="fuel_types" name="fuel_types" class="input" required placeholder="Petrol · Diesel" value="<%= form.fuel_types || '' %>">
+            </div>
+            <div>
+                <label class="label" for="seats">Seats</label>
+                <input id="seats" name="seats" type="number" min="2" max="9" class="input" required value="<%= form.seats || 5 %>">
+            </div>
+            <div>
+                <label class="label" for="service_price">Service from (₹)</label>
+                <input id="service_price" name="service_price" type="number" min="0" class="input" required value="<%= form.service_price || '' %>" placeholder="3499">
+            </div>
+            <div>
+                <label class="label" for="image">Photo <span class="text-zinc-600">· optional</span></label>
+                <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="input !py-2 file:mr-3 file:rounded-md file:border-0 file:bg-white/10 file:px-2.5 file:py-1 file:text-xs file:text-white">
+            </div>
+            <label class="flex items-center gap-2.5 text-sm text-zinc-300 sm:col-span-2">
+                <input type="checkbox" name="is_trending" class="size-4 rounded accent-[#ff6a2b]" <%= form.is_trending ? 'checked' : '' %>> Show in Trending
+            </label>
+            <div class="sm:col-span-2 sm:text-right lg:col-span-2">
+                <button type="submit" class="btn-primary">Add vehicle</button>
+            </div>
+        </form>
+    </details>
+
+    <div class="mt-8 space-y-8">
+        <% groups.forEach((g) => { %>
+        <section>
+            <h2 class="eyebrow mb-3 !text-zinc-400"><%= g.name %> · <%= g.cars.length %></h2>
+            <ul class="card divide-y divide-white/[0.06] overflow-hidden">
+                <% g.cars.forEach((v) => { %>
+                <li id="v-<%= v.id %>" class="flex flex-wrap items-center gap-4 px-4 py-3">
+                    <div class="h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-ink-800">
+                        <%- include('../partials/car-image', { car: v, cls: 'size-full object-cover' }) %>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <a href="/cars/<%= v.slug %>" class="font-medium text-white hover:text-accent-300"><%= v.model %></a>
+                        <% if (v.status === 'Unavailable') { %><span class="tag ml-1.5 border border-white/10 text-zinc-500">Hidden</span><% } %>
+                        <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-500"><%= v.body_type %> · <%= v.fuel_types %> · <%= v.seats %> seats</p>
+                    </div>
+                    <span class="hidden w-24 font-mono text-xs text-zinc-500 sm:block"><%= v.sales_rank ? '#' + v.sales_rank + ' popular' : '—' %></span>
+                    <span class="w-20 text-right font-mono text-sm text-white"><%= inr(v.service_price) %></span>
+                    <form method="post" action="/admin/vehicles/<%= v.id %>/trending">
+                        <button class="btn-sm btn border <%= v.is_trending ? 'border-accent/40 bg-accent/10 text-accent-300' : 'border-white/10 text-zinc-500 hover:text-white' %>" aria-pressed="<%= !!v.is_trending %>">
+                            <%- include('../partials/icon', { name: 'flame', cls: 'size-3.5' }) %> Trending
+                        </button>
+                    </form>
+                    <a href="/admin/vehicles/<%= v.id %>/edit" class="btn-secondary btn-sm">Edit</a>
+                    <form method="post" action="/admin/vehicles/<%= v.id %>/delete" class="js-confirm" data-confirm="Delete <%= v.full_name %>? Its part fitments are removed too; past bookings are kept.">
+                        <button class="btn-danger btn-sm !px-2" aria-label="Delete <%= v.full_name %>"><%- include('../partials/icon', { name: 'trash', cls: 'size-3.5' }) %></button>
+                    </form>
+                </li>
+                <% }) %>
+            </ul>
+        </section>
+        <% }) %>
+    </div>
+</main>
+
+<%- include('../partials/admin-footer') %>

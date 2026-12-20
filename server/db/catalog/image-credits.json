@@ -1,0 +1,239 @@
+{
+  "honda-amaze": {
+    "image": "honda-amaze.jpg",
+    "source": "own"
+  },
+  "honda-city": {
+    "image": "honda-city.jpg",
+    "file": "Honda_City_1.5_i-VTEC_V_(VIII,_Facelift)_–_f_22032025.jpg",
+    "fromArticle": "Honda City",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Honda_City_1.5_i-VTEC_V_(VIII,_Facelift)_%E2%80%93_f_22032025.jpg",
+    "author": "© M 93",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "honda-elevate": {
+    "image": "honda-elevate.jpg",
+    "source": "own"
+  },
+  "hyundai-alcazar": {
+    "image": "hyundai-alcazar.jpg",
+    "source": "own"
+  },
+  "hyundai-creta": {
+    "image": "hyundai-creta.jpg",
+    "source": "own"
+  },
+  "hyundai-exter": {
+    "image": "hyundai-exter.jpg",
+    "source": "own"
+  },
+  "hyundai-grand-i10-nios": {
+    "image": "hyundai-grand-i10-nios.jpg",
+    "source": "own"
+  },
+  "hyundai-i20": {
+    "image": "hyundai-i20.jpg",
+    "source": "own"
+  },
+  "hyundai-venue": {
+    "image": "hyundai-venue.jpg",
+    "source": "own"
+  },
+  "hyundai-verna": {
+    "image": "hyundai-verna.jpg",
+    "source": "own"
+  },
+  "kia-carens-clavis": {
+    "image": "kia-carens-clavis.jpg",
+    "source": "own"
+  },
+  "kia-seltos": {
+    "image": "kia-seltos.jpg",
+    "source": "own"
+  },
+  "kia-sonet": {
+    "image": "kia-sonet.jpg",
+    "source": "own"
+  },
+  "kia-syros": {
+    "image": "kia-syros.jpg",
+    "source": "own"
+  },
+  "mahindra-bolero-neo": {
+    "image": "mahindra-bolero-neo.jpg",
+    "source": "own"
+  },
+  "mahindra-scorpio-classic": {
+    "image": "mahindra-scorpio-classic.jpg",
+    "source": "own"
+  },
+  "mahindra-scorpio-n": {
+    "image": "mahindra-scorpio-n.jpg",
+    "source": "own"
+  },
+  "mahindra-thar": {
+    "image": "mahindra-thar.jpg",
+    "source": "own"
+  },
+  "mahindra-thar-roxx": {
+    "image": "mahindra-thar-roxx.jpg",
+    "source": "own"
+  },
+  "mahindra-xuv-3xo": {
+    "image": "mahindra-xuv-3xo.jpg",
+    "source": "own"
+  },
+  "mahindra-xuv-7xo": {
+    "image": "mahindra-xuv-7xo.jpg",
+    "source": "own"
+  },
+  "maruti-alto-k10": {
+    "image": "maruti-alto-k10.jpg",
+    "source": "own"
+  },
+  "maruti-baleno": {
+    "image": "maruti-baleno.jpg",
+    "source": "own"
+  },
+  "maruti-brezza": {
+    "image": "maruti-brezza.jpg",
+    "source": "own"
+  },
+  "maruti-dzire": {
+    "image": "maruti-dzire.jpg",
+    "source": "own"
+  },
+  "maruti-eeco": {
+    "image": "maruti-eeco.jpg",
+    "source": "own"
+  },
+  "maruti-ertiga": {
+    "image": "maruti-ertiga.jpg",
+    "source": "own"
+  },
+  "maruti-fronx": {
+    "image": "maruti-fronx.jpg",
+    "source": "own"
+  },
+  "maruti-grand-vitara": {
+    "image": "maruti-grand-vitara.jpg",
+    "source": "own"
+  },
+  "maruti-swift": {
+    "image": "maruti-swift.jpg",
+    "source": "own"
+  },
+  "maruti-victoris": {
+    "image": "maruti-victoris.jpg",
+    "source": "own"
+  },
+  "maruti-wagon-r": {
+    "image": "maruti-wagon-r.jpg",
+    "source": "own"
+  },
+  "mg-comet-ev": {
+    "image": "mg-comet-ev.jpg",
+    "source": "own"
+  },
+  "mg-hector": {
+    "image": "mg-hector.jpg",
+    "source": "own"
+  },
+  "mg-windsor-ev": {
+    "image": "mg-windsor-ev.jpg",
+    "source": "own"
+  },
+  "nissan-magnite": {
+    "image": "nissan-magnite.jpg",
+    "source": "own"
+  },
+  "renault-kiger": {
+    "image": "renault-kiger.jpg",
+    "source": "own"
+  },
+  "renault-kwid": {
+    "image": "renault-kwid.jpg",
+    "source": "own"
+  },
+  "renault-triber": {
+    "image": "renault-triber.jpg",
+    "source": "own"
+  },
+  "skoda-kushaq": {
+    "image": "skoda-kushaq.jpg",
+    "source": "own"
+  },
+  "skoda-kylaq": {
+    "image": "skoda-kylaq.jpg",
+    "source": "own"
+  },
+  "skoda-slavia": {
+    "image": "skoda-slavia.jpg",
+    "source": "own"
+  },
+  "tata-altroz": {
+    "image": "tata-altroz.jpg",
+    "source": "own"
+  },
+  "tata-harrier": {
+    "image": "tata-harrier.jpg",
+    "source": "own"
+  },
+  "tata-nexon": {
+    "image": "tata-nexon.jpg",
+    "source": "own"
+  },
+  "tata-punch": {
+    "image": "tata-punch.jpg",
+    "source": "own"
+  },
+  "tata-safari": {
+    "image": "tata-safari.jpg",
+    "source": "own"
+  },
+  "tata-sierra": {
+    "image": "tata-sierra.jpg",
+    "source": "own"
+  },
+  "tata-tiago": {
+    "image": "tata-tiago.jpg",
+    "source": "own"
+  },
+  "toyota-fortuner": {
+    "image": "toyota-fortuner.jpg",
+    "source": "own"
+  },
+  "toyota-glanza": {
+    "image": "toyota-glanza.jpg",
+    "source": "own"
+  },
+  "toyota-hyryder": {
+    "image": "toyota-hyryder.jpg",
+    "source": "own"
+  },
+  "toyota-innova-crysta": {
+    "image": "toyota-innova-crysta.jpg",
+    "source": "own"
+  },
+  "toyota-innova-hycross": {
+    "image": "toyota-innova-hycross.jpg",
+    "source": "own"
+  },
+  "toyota-rumion": {
+    "image": "toyota-rumion.jpg",
+    "source": "own"
+  },
+  "toyota-taisor": {
+    "image": "toyota-taisor.jpg",
+    "source": "own"
+  },
+  "vw-taigun": {
+    "image": "vw-taigun.jpg",
+    "source": "own"
+  },
+  "vw-virtus": {
+    "image": "vw-virtus.jpg",
+    "source": "own"
+  }
+}

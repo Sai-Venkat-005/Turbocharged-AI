@@ -1,0 +1,30 @@
+/*
+ * Design tokens and component classes live in views/partials/head.ejs
+ * (Tailwind Play CDN, `<style type="text/tailwindcss">`). This file only
+ * holds plain CSS that Tailwind doesn't cover.
+ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Reserve space so the sticky header doesn't cover in-page anchors. */
+:target {
+    scroll-margin-top: 6rem;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+    }
+}

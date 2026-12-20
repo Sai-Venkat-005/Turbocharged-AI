@@ -1,0 +1,6 @@
+<%- include('partials/header', { pageTitle }) %>
+<%- include('partials/notice', {
+    icon: 'info', tone: 'danger', title: pageTitle, text: message,
+    actions: [{ href: '/', label: 'Back to home', primary: true }, { href: '/cars', label: 'Browse cars' }],
+}) %>
+<%- include('partials/footer') %>

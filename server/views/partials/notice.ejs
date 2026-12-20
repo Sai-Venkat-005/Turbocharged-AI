@@ -1,0 +1,18 @@
+<%# Centered confirmation / error panel. Locals: icon, tone ('accent'|'success'|'danger'), title, text, actions [{href,label,primary}], extra (html) %>
+<%
+const tones = { accent: 'bg-accent/10 text-accent-400', success: 'bg-emerald-400/10 text-emerald-300', danger: 'bg-red-400/10 text-red-300' };
+%>
+<main id="main" class="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-16">
+    <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-60"></div>
+    <div class="card relative w-full max-w-md p-8 text-center sm:p-10">
+        <span class="mx-auto grid size-14 place-items-center rounded-2xl <%= tones[tone] || tones.accent %>"><%- include('icon', { name: icon, cls: 'size-6' }) %></span>
+        <h1 class="mt-6 text-2xl font-semibold tracking-tight text-white"><%= title %></h1>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400"><%= text %></p>
+        <% if (typeof extra !== 'undefined' && extra) { %><%- extra %><% } %>
+        <div class="mt-8 flex flex-col justify-center gap-2.5 sm:flex-row">
+            <% actions.forEach((a) => { %>
+                <a href="<%= a.href %>" class="<%= a.primary ? 'btn-primary' : 'btn-secondary' %>"><%= a.label %></a>
+            <% }) %>
+        </div>
+    </div>
+</main>

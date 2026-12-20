@@ -1,0 +1,42 @@
+<%
+const adminNav = [
+    { href: '/admin', label: 'Dashboard', icon: 'dashboard', match: /^\/admin\/?$/ },
+    { href: '/admin/requests', label: 'Bookings', icon: 'receipt', match: /^\/admin\/requests/ },
+    { href: '/admin/vehicles', label: 'Vehicles', icon: 'car', match: /^\/admin\/vehicles/ },
+    { href: '/admin/spares', label: 'Spare parts', icon: 'parts', match: /^\/admin\/spares/ },
+    { href: '/admin/messages', label: 'Messages', icon: 'message', match: /^\/admin\/messages/ },
+    ...(supportEnabled ? [{ href: '/admin/support', label: 'Support', icon: 'headset', match: /^\/admin\/support/ }] : []),
+];
+const herePath = typeof currentPath !== 'undefined' ? currentPath : ''; // full path, set in server.js
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title><%= pageTitle %> · Turbocharged Admin</title>
+    <meta name="robots" content="noindex">
+    <%- include('head') %>
+</head>
+<body class="flex min-h-screen flex-col">
+
+<header class="sticky top-0 z-50 border-b border-white/[0.06] bg-ink-950/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-14 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+        <a href="/admin" class="flex shrink-0 items-center gap-2">
+            <img src="/img/logo-mark.png" alt="" width="28" height="28" class="size-7 rounded-lg">
+            <span class="text-sm font-semibold text-white">Turbocharged</span>
+            <span class="tag border border-white/10 text-zinc-500">Admin</span>
+        </a>
+        <nav class="scrollbar-none mask-fade-x ml-2 flex flex-1 items-center gap-1 overflow-x-auto" aria-label="Admin">
+            <% adminNav.forEach((item) => { const active = item.match.test(herePath); %>
+                <a href="<%= item.href %>" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] transition <%= active ? 'bg-white/[0.07] text-white' : 'text-zinc-400 hover:text-white' %>" <%= active ? 'aria-current=page' : '' %>>
+                    <%- include('icon', { name: item.icon, cls: 'size-3.5' }) %> <%= item.label %>
+                </a>
+            <% }) %>
+        </nav>
+        <div class="flex shrink-0 items-center gap-2 text-xs">
+            <%- include('theme-toggle') %>
+            <span class="hidden text-zinc-500 sm:block"><%= admin.username %></span>
+            <a href="/" class="btn-ghost btn-sm hidden sm:inline-flex">View site</a>
+            <a href="/admin/logout" class="btn-ghost btn-sm" aria-label="Log out"><%- include('icon', { name: 'logout', cls: 'size-4' }) %></a>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,80 @@
+<%- include('../partials/admin-header', { pageTitle, admin }) %>
+<%
+const who = { user: ticket.full_name || 'Customer', assistant: 'Assistant', human_agent: 'Staff' };
+const bubble = {
+    user: 'mr-auto border-white/10 bg-white/[0.04] text-zinc-200',
+    assistant: 'ml-auto border-white/[0.07] bg-ink-850 text-zinc-300',
+    human_agent: 'ml-auto border-accent/30 bg-accent/[0.08] text-white',
+};
+%>
+<main class="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <a href="/admin/support" class="btn-ghost btn-sm -ml-3"><%- include('../partials/icon', { name: 'arrow', cls: 'size-3.5 rotate-180' }) %> All support chats</a>
+
+    <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+            <p class="eyebrow">Ticket #<%= ticket.id %> · <%= ticket.created_at %></p>
+            <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white"><%= ticket.reason %></h1>
+        </div>
+        <span class="tag border <%= ticket.status === 'Open' ? 'status-Pending' : 'border-white/10 text-zinc-500' %>"><%= ticket.status %></span>
+    </div>
+
+    <div class="mt-5 grid gap-3 sm:grid-cols-[1fr_auto]">
+        <div class="spec">
+            <p class="eyebrow !text-[10px]">Assistant's summary</p>
+            <p class="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-zinc-200"><%= ticket.summary %></p>
+        </div>
+        <div class="spec text-sm sm:min-w-56">
+            <p class="eyebrow !text-[10px]">Customer</p>
+            <% if (ticket.full_name) { %>
+                <p class="mt-1.5 font-medium text-white"><%= ticket.full_name %></p>
+                <p class="mt-0.5 text-zinc-400"><a class="link" href="tel:<%= ticket.phone %>"><%= ticket.phone %></a></p>
+                <p class="mt-0.5 truncate text-zinc-500"><%= ticket.email %></p>
+            <% } else { %>
+                <p class="mt-1.5 text-zinc-400">Guest, not logged in. Any contact details they gave are in the chat.</p>
+            <% } %>
+        </div>
+    </div>
+
+    <% if (error) { %><div class="alert-error mt-5" role="alert"><%- include('../partials/icon', { name: 'info', cls: 'size-4 mt-0.5 shrink-0' }) %> <%= error %></div><% } %>
+    <% if (success) { %><div class="alert-success mt-5" role="status"><%- include('../partials/icon', { name: 'check', cls: 'size-4 mt-0.5 shrink-0' }) %> <%= success %></div><% } %>
+
+    <h2 class="mt-8 font-semibold text-white">Conversation</h2>
+    <% if (agentError) { %>
+        <div class="alert-error mt-3" role="alert"><%- include('../partials/icon', { name: 'info', cls: 'size-4 mt-0.5 shrink-0' }) %> <%= agentError %></div>
+    <% } else { %>
+        <div class="card mt-3 space-y-3 p-4 sm:p-5">
+            <% if (!thread.messages.length) { %><p class="text-sm text-zinc-500">No messages.</p><% } %>
+            <% thread.messages.forEach((m) => { %>
+                <div class="max-w-[85%] rounded-2xl border px-3.5 py-2.5 <%= bubble[m.role] || bubble.assistant %>">
+                    <p class="eyebrow !text-[10px] mb-1"><%= who[m.role] || m.role %></p>
+                    <p class="whitespace-pre-line text-sm leading-relaxed"><%= m.text %></p>
+                </div>
+            <% }) %>
+        </div>
+        <p class="mt-2 text-xs text-zinc-500">
+            <% if (thread.awaiting_human) { %>
+                <span class="text-amber-300">The customer is waiting for your reply.</span>
+            <% } else if (thread.escalated) { %>
+                You replied last. The chat stays with staff until you close it; the customer's next message will appear here.
+            <% } else { %>
+                This chat is back with the assistant.
+            <% } %>
+        </p>
+
+        <% if (thread.escalated) { %>
+        <form method="post" action="/admin/support/<%= ticket.id %>/reply" class="card mt-5 space-y-4 p-5">
+            <div>
+                <label for="reply" class="label">Your reply to the customer</label>
+                <textarea id="reply" name="reply" rows="4" maxlength="4000" required class="input" placeholder="Hi, this is the Turbocharged team…"><%= reply %></textarea>
+            </div>
+            <label class="flex items-start gap-2.5 text-sm text-zinc-300">
+                <input type="checkbox" name="close" class="mt-0.5 size-4 accent-[#ff6a2b]">
+                <span>Close the ticket and hand the chat back to the assistant after this reply</span>
+            </label>
+            <button class="btn-primary"><%- include('../partials/icon', { name: 'send' }) %> Send reply</button>
+        </form>
+        <% } %>
+    <% } %>
+</main>
+
+<%- include('../partials/admin-footer') %>

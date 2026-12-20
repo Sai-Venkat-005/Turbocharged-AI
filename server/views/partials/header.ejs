@@ -1,0 +1,61 @@
+<%
+const navItems = [
+    { href: '/cars', label: 'Cars', match: /^\/cars/ },
+    { href: '/spares', label: 'Spare parts', match: /^\/spares/ },
+    { href: '/about', label: 'About', match: /^\/about/ },
+    { href: '/contact', label: 'Contact', match: /^\/(contact|message)/ },
+];
+const here = typeof currentPath !== 'undefined' ? currentPath : '';
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' · Turbocharged' : 'Turbocharged Car Care' %></title>
+    <meta name="description" content="Multi-brand car service and spare parts mapped to your exact vehicle — Turbocharged Car Care Center, Abdullapurmet, Hyderabad.">
+    <%- include('head') %>
+</head>
+<body class="flex min-h-screen flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] btn-primary">Skip to content</a>
+
+<header class="sticky top-0 z-50 border-b border-white/[0.06] bg-ink-950/75 backdrop-blur-xl">
+    <div class="container-x flex h-16 items-center gap-6">
+        <a href="/" class="group flex items-center gap-2.5" aria-label="Turbocharged home">
+            <img src="/img/logo-mark.png" alt="" width="36" height="36" class="size-9 rounded-[10px] shadow-[0_0_24px_-4px_rgba(255,106,43,0.7)] transition group-hover:rotate-[-6deg]">
+            <span class="text-[17px] font-semibold tracking-tight text-white">Turbocharged</span>
+        </a>
+
+        <nav class="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
+            <% navItems.forEach((item) => { const active = item.match.test(here); %>
+                <a href="<%= item.href %>" class="rounded-lg px-3 py-2 text-sm transition <%= active ? 'text-white bg-white/[0.06]' : 'text-zinc-400 hover:text-white' %>" <%= active ? 'aria-current=page' : '' %>><%= item.label %></a>
+            <% }) %>
+        </nav>
+
+        <div class="ml-auto flex items-center gap-2">
+            <%- include('theme-toggle') %>
+            <% if (customer) { %>
+                <a href="/status" class="btn-ghost btn-sm hidden sm:inline-flex">
+                    <%- include('icon', { name: 'receipt', cls: 'size-4' }) %> My bookings
+                </a>
+                <details class="relative">
+                    <summary class="grid size-9 cursor-pointer list-none place-items-center rounded-full border border-white/10 bg-white/[0.04] text-sm font-semibold text-white transition hover:border-white/25 [&::-webkit-details-marker]:hidden" aria-label="Account menu">
+                        <%= (customer.fullName || customer.email).trim().charAt(0).toUpperCase() %>
+                    </summary>
+                    <div class="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-white/10 bg-ink-850 p-1.5 shadow-2xl shadow-black/50">
+                        <div class="px-3 py-2">
+                            <p class="truncate text-sm font-medium text-white"><%= customer.fullName %></p>
+                            <p class="truncate text-xs text-zinc-500"><%= customer.email %></p>
+                        </div>
+                        <div class="my-1 h-px bg-white/[0.06]"></div>
+                        <a href="/status" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white"><%- include('icon', { name: 'receipt' }) %> My bookings</a>
+                        <a href="/message" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-white/[0.06] hover:text-white"><%- include('icon', { name: 'message' }) %> Message us</a>
+                        <a href="/account/logout" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-300 hover:bg-red-500/10"><%- include('icon', { name: 'logout' }) %> Log out</a>
+                    </div>
+                </details>
+            <% } else { %>
+                <a href="/account" class="btn-ghost btn-sm">Log in</a>
+                <a href="/cars" class="btn-primary btn-sm hidden sm:inline-flex">Book a service</a>
+            <% } %>
+        </div>
+    </div>
+</header>

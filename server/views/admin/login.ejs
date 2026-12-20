@@ -1,0 +1,28 @@
+<%- include('../partials/header', { pageTitle }) %>
+
+<main id="main" class="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-14">
+    <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-60"></div>
+    <div class="relative w-full max-w-sm">
+        <div class="text-center">
+            <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-white/[0.04] text-zinc-300"><%- include('../partials/icon', { name: 'shield', cls: 'size-5' }) %></span>
+            <h1 class="mt-5 text-2xl font-semibold tracking-tight text-white">Staff login</h1>
+            <p class="mt-1.5 text-sm text-zinc-500">Manage bookings, vehicles and the parts catalog.</p>
+        </div>
+        <form method="post" action="/admin/login" class="card mt-8 space-y-4 p-6">
+            <% if (error) { %>
+                <div class="alert-error" role="alert"><%- include('../partials/icon', { name: 'info', cls: 'size-4 mt-0.5 shrink-0' }) %><span><%= error %></span></div>
+            <% } %>
+            <div>
+                <label for="uname" class="label">Username</label>
+                <input type="text" id="uname" name="uname" required autocomplete="username" class="input">
+            </div>
+            <div>
+                <label for="pass" class="label">Password</label>
+                <input type="password" id="pass" name="pass" required autocomplete="current-password" class="input">
+            </div>
+            <button type="submit" class="btn-primary w-full">Log in</button>
+        </form>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

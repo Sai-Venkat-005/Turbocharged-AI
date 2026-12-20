@@ -1,0 +1,126 @@
+<%
+const url = (over = {}) => {
+    const p = { ...filters, page: '', ...over };
+    const qs = Object.entries(p).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+    return '/admin/spares' + (qs ? '?' + qs : '');
+};
+const vehicleGroups = [];
+vehicles.forEach((v) => {
+    let g = vehicleGroups[vehicleGroups.length - 1];
+    if (!g || g.name !== v.brand_name) vehicleGroups.push((g = { name: v.brand_name, cars: [] }));
+    g.cars.push(v);
+});
+const picked = new Set([].concat(form.car_ids || []).map(Number));
+%>
+<%- include('../partials/admin-header', { pageTitle, admin }) %>
+
+<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <p class="eyebrow">Catalog</p>
+    <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white">Spare parts <span class="font-mono text-base text-zinc-500"><%= total %></span></h1>
+    <p class="mt-1 max-w-2xl text-sm text-zinc-500">Each part is mapped to every vehicle it fits. Shared engine, platform and body parts list several models, across brands where the hardware is common (e.g. Hyundai/Kia 1.5 CRDi, Toyota/Maruti twins).</p>
+
+    <% if (error) { %><div class="alert-error mt-5" role="alert"><%= error %></div><% } %>
+    <% if (success) { %><div class="alert-success mt-5" role="status"><%= success %></div><% } %>
+
+    <details class="card group mt-6" <%= error ? 'open' : '' %>>
+        <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 [&::-webkit-details-marker]:hidden">
+            <span class="flex items-center gap-2 font-medium text-white"><%- include('../partials/icon', { name: 'plus' }) %> Add a part</span>
+            <%- include('../partials/icon', { name: 'chevron-down', cls: 'size-4 text-zinc-500 transition group-open:rotate-180' }) %>
+        </summary>
+        <form method="post" action="/admin/spares" enctype="multipart/form-data" class="grid gap-5 border-t border-white/[0.06] p-5 lg:grid-cols-[1fr_1.2fr]">
+            <div class="grid content-start gap-4 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                    <label class="label" for="name">Part name</label>
+                    <input id="name" name="name" class="input" required placeholder="Front Brake Pad Set — Kia Sonet" value="<%= form.name || '' %>">
+                </div>
+                <div>
+                    <label class="label" for="category">Category</label>
+                    <select id="category" name="category" class="select" required>
+                        <% Object.entries(CATEGORIES).forEach(([k, label]) => { %><option value="<%= k %>" <%= form.category === k ? 'selected' : '' %>><%= label %></option><% }) %>
+                    </select>
+                </div>
+                <div>
+                    <label class="label" for="spare_cost">Price (₹)</label>
+                    <input id="spare_cost" name="spare_cost" type="number" min="0" class="input" required value="<%= form.spare_cost || '' %>">
+                </div>
+                <div>
+                    <label class="label" for="part_number">OEM part no. <span class="text-zinc-600">· optional</span></label>
+                    <input id="part_number" name="part_number" class="input font-mono" value="<%= form.part_number || '' %>">
+                </div>
+                <div>
+                    <label class="label" for="image">Photo <span class="text-zinc-600">· optional</span></label>
+                    <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="input !py-2 file:mr-3 file:rounded-md file:border-0 file:bg-white/10 file:px-2.5 file:py-1 file:text-xs file:text-white">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="label" for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" class="input"><%= form.description || '' %></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="label" for="fit_note">Fitment note <span class="text-zinc-600">· optional, applies to all selected</span></label>
+                    <input id="fit_note" name="fit_note" class="input" placeholder="e.g. 1.5 diesel variants only" value="<%= form.fit_note || '' %>">
+                </div>
+            </div>
+
+            <%- include('../partials/fit-picker', { vehicles, picked, submitLabel: 'Add part' }) %>
+        </form>
+    </details>
+
+    <form method="get" action="/admin/spares" class="mt-8 flex flex-col gap-2 sm:flex-row">
+        <select name="car" class="select sm:w-64" aria-label="Fits vehicle" onchange="this.form.submit()">
+            <option value="">All vehicles</option>
+            <% vehicleGroups.forEach((g) => { %>
+                <optgroup label="<%= g.name %>">
+                    <% g.cars.forEach((v) => { %><option value="<%= v.slug %>" <%= filters.car === v.slug ? 'selected' : '' %>><%= v.full_name %></option><% }) %>
+                </optgroup>
+            <% }) %>
+        </select>
+        <select name="category" class="select sm:w-48" aria-label="Category" onchange="this.form.submit()">
+            <option value="">All categories</option>
+            <% Object.entries(CATEGORIES).forEach(([k, label]) => { %><option value="<%= k %>" <%= filters.category === k ? 'selected' : '' %>><%= label %></option><% }) %>
+        </select>
+        <input type="search" name="q" value="<%= filters.q %>" placeholder="Search parts" class="input sm:max-w-xs" aria-label="Search parts">
+        <button class="btn-secondary">Filter</button>
+    </form>
+
+    <div class="card mt-4 overflow-hidden">
+        <% if (!parts.length) { %>
+            <p class="px-6 py-12 text-center text-sm text-zinc-500">No parts match.</p>
+        <% } else { %>
+        <ul class="divide-y divide-white/[0.06]">
+            <% parts.forEach((p) => { const [title, scope] = p.name.split(' — '); %>
+            <li class="flex flex-wrap items-start gap-4 px-4 py-3.5">
+                <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[0.04] text-zinc-400"><%- include('../partials/icon', { name: p.category, cls: 'size-4' }) %></span>
+                <div class="min-w-0 flex-1">
+                    <a href="/spares/<%= p.id %>" class="text-sm font-medium text-white hover:text-accent-300"><%= title %></a>
+                    <span class="text-sm text-zinc-500"><%= scope ? '— ' + scope : '' %></span>
+                    <% if (p.status === 'Unavailable') { %><span class="tag ml-1.5 border border-white/10 text-zinc-500">Hidden</span><% } %>
+                    <div class="mt-1.5 flex flex-wrap gap-1">
+                        <% p.fitments.slice(0, 6).forEach((f) => { %>
+                            <span class="rounded-md border border-white/[0.08] px-1.5 py-0.5 text-[11px] text-zinc-400" title="<%= f.note || 'All variants' %>"><%= f.full_name %><%= f.note ? ' *' : '' %></span>
+                        <% }) %>
+                        <% if (p.fitments.length > 6) { %><span class="px-1.5 py-0.5 text-[11px] text-zinc-500">+<%= p.fitments.length - 6 %> more</span><% } %>
+                    </div>
+                </div>
+                <span class="tag border border-white/10 text-zinc-500"><%= CATEGORIES[p.category] %></span>
+                <span class="w-20 text-right font-mono text-sm text-white"><%= inr(p.spare_cost) %></span>
+                <a href="/admin/spares/<%= p.id %>/edit" class="btn-secondary btn-sm">Edit</a>
+                <form method="post" action="/admin/spares/<%= p.id %>/delete" class="js-confirm" data-confirm="Delete this part and its fitments?">
+                    <button class="btn-danger btn-sm !px-2" aria-label="Delete part"><%- include('../partials/icon', { name: 'trash', cls: 'size-3.5' }) %></button>
+                </form>
+            </li>
+            <% }) %>
+        </ul>
+        <% } %>
+    </div>
+    <p class="mt-2 text-[11px] text-zinc-600">* fitment has a note (hover to see it), e.g. limited to one engine.</p>
+
+    <% if (pages > 1) { %>
+        <nav class="mt-6 flex items-center justify-center gap-2" aria-label="Pagination">
+            <% if (page > 1) { %><a href="<%= url({ page: page - 1 }) %>" class="btn-secondary btn-sm">← Prev</a><% } %>
+            <span class="px-3 font-mono text-xs text-zinc-500">Page <%= page %> / <%= pages %></span>
+            <% if (page < pages) { %><a href="<%= url({ page: page + 1 }) %>" class="btn-secondary btn-sm">Next →</a><% } %>
+        </nav>
+    <% } %>
+</main>
+
+<%- include('../partials/admin-footer') %>

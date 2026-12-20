@@ -1,0 +1,60 @@
+<%
+const picked = new Set([].concat(form.car_ids || []).map(Number));
+const notes = new Map(fitments.filter((f) => f.note).map((f) => [f.id, f.note]));
+%>
+<%- include('../partials/admin-header', { pageTitle, admin }) %>
+
+<main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <a href="/admin/spares" class="btn-ghost btn-sm -ml-3">← Spare parts</a>
+    <p class="eyebrow mt-4"><%= CATEGORIES[part.category] %></p>
+    <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white">Edit part</h1>
+    <p class="mt-1 text-sm text-zinc-500"><%= part.name %></p>
+
+    <% if (error) { %><div class="alert-error mt-5" role="alert"><%= error %></div><% } %>
+
+    <form method="post" action="/admin/spares/<%= part.id %>" enctype="multipart/form-data" class="card mt-6 grid gap-5 p-5 lg:grid-cols-[1fr_1.2fr]">
+        <div class="grid content-start gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label class="label" for="name">Part name</label>
+                <input id="name" name="name" class="input" required value="<%= form.name %>">
+            </div>
+            <div>
+                <label class="label" for="category">Category</label>
+                <select id="category" name="category" class="select" required>
+                    <% Object.entries(CATEGORIES).forEach(([k, label]) => { %><option value="<%= k %>" <%= form.category === k ? 'selected' : '' %>><%= label %></option><% }) %>
+                </select>
+            </div>
+            <div>
+                <label class="label" for="spare_cost">Price (₹)</label>
+                <input id="spare_cost" name="spare_cost" type="number" min="0" class="input" required value="<%= form.spare_cost %>">
+            </div>
+            <div>
+                <label class="label" for="part_number">OEM part no.</label>
+                <input id="part_number" name="part_number" class="input font-mono" value="<%= form.part_number || '' %>">
+            </div>
+            <div>
+                <label class="label" for="status">Visibility</label>
+                <select id="status" name="status" class="select">
+                    <option value="Available" <%= form.status !== 'Unavailable' ? 'selected' : '' %>>Shown on site</option>
+                    <option value="Unavailable" <%= form.status === 'Unavailable' ? 'selected' : '' %>>Hidden</option>
+                </select>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="label" for="image">Replace photo <span class="text-zinc-600">· optional</span></label>
+                <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" class="input !py-2 file:mr-3 file:rounded-md file:border-0 file:bg-white/10 file:px-2.5 file:py-1 file:text-xs file:text-white">
+            </div>
+            <div class="sm:col-span-2">
+                <label class="label" for="description">Description</label>
+                <textarea id="description" name="description" rows="3" class="input"><%= form.description || '' %></textarea>
+            </div>
+            <div class="sm:col-span-2">
+                <label class="label" for="fit_note">Note for newly added vehicles <span class="text-zinc-600">· optional</span></label>
+                <input id="fit_note" name="fit_note" class="input" placeholder="e.g. 1.5 diesel variants only" value="<%= form.fit_note || '' %>">
+                <p class="mt-1.5 text-[11px] text-zinc-600">Vehicles already selected keep their current note (marked <span class="text-amber-300">*</span>).</p>
+            </div>
+        </div>
+        <%- include('../partials/fit-picker', { vehicles, picked, notes, submitLabel: 'Save changes' }) %>
+    </form>
+</main>
+
+<%- include('../partials/admin-footer') %>

@@ -1,0 +1,74 @@
+<%
+const tabs = [
+    { href: '/', label: 'Home', icon: 'home', match: /^\/$/ },
+    { href: '/cars', label: 'Cars', icon: 'car', match: /^\/cars/ },
+    { href: '/spares', label: 'Parts', icon: 'parts', match: /^\/spares/ },
+    customer
+        ? { href: '/status', label: 'Bookings', icon: 'receipt', match: /^\/(status|pay|booking)/ }
+        : { href: '/account', label: 'Account', icon: 'user', match: /^\/account/ },
+];
+const herePath = typeof currentPath !== 'undefined' ? currentPath : '';
+%>
+<footer class="mt-auto border-t border-white/[0.06]">
+    <div class="container-x grid gap-10 py-12 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-2">
+            <div class="flex items-center gap-2.5">
+                <img src="/img/logo-mark.png" alt="" width="32" height="32" class="size-8 rounded-[9px]">
+                <span class="font-semibold text-white">Turbocharged Car Care Center</span>
+            </div>
+            <p class="mt-3 max-w-sm leading-relaxed text-zinc-500">Multi-brand servicing and spare parts mapped to your exact model. NH-65, Abdullapurmet, Rangareddy, Telangana 501512.</p>
+            <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-zinc-400">
+                <a href="tel:9515925928" class="inline-flex items-center gap-2 hover:text-white"><%- include('icon', { name: 'phone' }) %> 95159 25928</a>
+                <a href="mailto:teamturbocharged@gmail.com" class="inline-flex items-center gap-2 hover:text-white"><%- include('icon', { name: 'mail' }) %> teamturbocharged@gmail.com</a>
+            </div>
+        </div>
+        <div>
+            <p class="eyebrow mb-3">Explore</p>
+            <ul class="space-y-2 text-zinc-400">
+                <li><a href="/cars" class="hover:text-white">All cars</a></li>
+                <li><a href="/spares" class="hover:text-white">Spare parts finder</a></li>
+                <li><a href="/about" class="hover:text-white">About us</a></li>
+                <li><a href="/contact" class="hover:text-white">Contact & location</a></li>
+                <li><a href="/account" class="hover:text-white">Customer login</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="eyebrow mb-3">Workshop</p>
+            <ul class="space-y-2 text-zinc-400">
+                <li>Periodic servicing</li>
+                <li>Wheel alignment & balancing</li>
+                <li>Diagnostics & repairs</li>
+                <li><a href="/admin/login" class="hover:text-white">Staff login</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="border-t border-white/[0.06]">
+        <div class="container-x py-5 text-xs text-zinc-600">
+            <p>&copy; <%= new Date().getFullYear() %> Turbocharged Car Care Center</p>
+        </div>
+    </div>
+</footer>
+
+<%# Mobile tab bar %>
+<nav class="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-ink-950/90 backdrop-blur-xl md:hidden" aria-label="Primary">
+    <div class="grid grid-cols-4">
+        <% tabs.forEach((t) => { const active = t.match.test(herePath); %>
+        <a href="<%= t.href %>" class="flex flex-col items-center gap-1 py-2.5 text-[10.5px] font-medium transition <%= active ? 'text-accent-400' : 'text-zinc-500' %>" <%= active ? 'aria-current=page' : '' %>>
+            <%- include('icon', { name: t.icon, cls: 'size-[22px]', stroke: active ? 2 : 1.6 }) %>
+            <%= t.label %>
+        </a>
+        <% }) %>
+    </div>
+</nav>
+
+<% if (supportEnabled) {
+    // Page context for the chat's suggested questions (car and part pages).
+    const chatCar = typeof car !== 'undefined' && car && car.full_name ? car.full_name : '';
+    const chatPart = typeof part !== 'undefined' && part && part.name ? part.name.split(' — ')[0] : '';
+%>
+<div id="support-chat" data-signed-in="<%= customer ? '1' : '' %>" data-name="<%= customer ? customer.fullName.split(' ')[0] : '' %>" data-car="<%= chatCar %>" data-part="<%= chatPart %>"></div>
+<script src="/js/support-chat.js?v=<%= assetVersion %>" defer></script>
+<% } %>
+<script src="/js/main.js"></script>
+</body>
+</html>

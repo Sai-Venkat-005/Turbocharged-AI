@@ -1,0 +1,20 @@
+<%- include('partials/header', { pageTitle }) %>
+<%
+const steps = [
+    ['check', 'Booking & payment received', 'Done', true],
+    ['shield', 'Payment verified by our team', 'Within 24 hours', false],
+    ['wrench', 'Approved, bring your car in', "We'll call to fix a slot", false],
+];
+const timeline = `<ol class="mt-8 space-y-3 text-left">${steps.map(([icon, title, sub, done]) => `
+    <li class="flex items-center gap-3 rounded-xl border ${done ? 'border-emerald-400/25 bg-emerald-400/[0.05]' : 'border-white/[0.07]'} px-4 py-3">
+        <span class="grid size-8 shrink-0 place-items-center rounded-lg ${done ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/[0.04] text-zinc-500'} font-mono text-xs">${done ? '✓' : steps.findIndex((s) => s[1] === title) + 1}</span>
+        <span><span class="block text-sm text-white">${title}</span><span class="block text-xs text-zinc-500">${sub}</span></span>
+    </li>`).join('')}</ol>`;
+%>
+<%- include('partials/notice', {
+    icon: 'clock', tone: 'accent', title: 'Booking submitted',
+    text: 'Thanks for choosing Turbocharged. Our service advisor will verify your payment and confirm your booking.',
+    extra: timeline,
+    actions: [{ href: '/status', label: 'Track my booking', primary: true }, { href: '/', label: 'Back to home' }],
+}) %>
+<%- include('partials/footer') %>

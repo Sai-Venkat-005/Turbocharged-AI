@@ -1,0 +1,46 @@
+<%#
+  Vehicle card. Locals: car, showRank (bool), compact (bool).
+  data-* attributes power the client-side filter on /cars.
+%>
+<% const growthUp = car.sales_growth && car.sales_growth.startsWith('+'); %>
+<a href="/cars/<%= car.slug %>"
+   class="group card card-hover flex flex-col overflow-hidden js-car"
+   data-brand="<%= car.brand_slug %>" data-body="<%= car.body_type %>" data-name="<%= (car.full_name + ' ' + car.body_type + ' ' + car.fuel_types).toLowerCase() %>">
+    <div class="on-dark relative aspect-[16/10] overflow-hidden bg-ink-800">
+        <%- include('car-image', { car, cls: 'size-full object-cover transition duration-500 group-hover:scale-[1.04]' }) %>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+        <div class="absolute left-3 top-3 flex gap-1.5">
+            <% if (car.sales_growth === 'New') { %>
+                <span class="tag bg-accent text-white">New</span>
+            <% } else if (car.is_trending && growthUp) { %>
+                <span class="tag bg-black/60 text-emerald-300 backdrop-blur">▲ <%= car.sales_growth %></span>
+            <% } else if (car.is_trending) { %>
+                <span class="tag bg-black/60 text-accent-300 backdrop-blur">Trending</span>
+            <% } %>
+        </div>
+        <% if (typeof showRank !== 'undefined' && showRank && car.sales_rank) { %>
+            <span class="absolute right-3 top-3 font-mono text-[11px] font-medium text-white/90 drop-shadow">#<%= String(car.sales_rank).padStart(2, '0') %></span>
+        <% } %>
+    </div>
+    <div class="flex flex-1 flex-col p-4">
+        <p class="eyebrow !text-[10px]"><%= car.brand_name %></p>
+        <h3 class="mt-1 text-[15px] font-semibold tracking-tight text-white"><%= car.model %></h3>
+        <p class="mt-1 truncate font-mono text-[11px] text-zinc-500"><%= car.body_type %> · <%= car.fuel_types %></p>
+        <div class="mt-auto flex items-end justify-between pt-4">
+            <% if (typeof showRank !== 'undefined' && showRank && car.sales_units) { %>
+                <div>
+                    <p class="text-[11px] text-zinc-500"><%= car.sales_note || 'Sold' %> · <%= SALES_PERIOD %></p>
+                    <p class="font-mono text-sm font-medium text-white"><%= lakh(car.sales_units) %> units</p>
+                </div>
+            <% } else { %>
+                <div>
+                    <p class="text-[11px] text-zinc-500">Service from</p>
+                    <p class="font-mono text-sm font-medium text-white"><%= inr(car.service_price) %></p>
+                </div>
+            <% } %>
+            <span class="grid size-8 place-items-center rounded-full border border-white/10 text-zinc-400 transition group-hover:border-accent group-hover:bg-accent group-hover:text-snow">
+                <%- include('icon', { name: 'arrow', cls: 'size-4' }) %>
+            </span>
+        </div>
+    </div>
+</a>

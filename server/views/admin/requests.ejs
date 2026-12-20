@@ -1,0 +1,69 @@
+<%
+const count = (s) => requests.filter((r) => r.status === s).length;
+%>
+<%- include('../partials/admin-header', { pageTitle, admin }) %>
+
+<main class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="eyebrow">Operations</p>
+            <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white">Bookings</h1>
+        </div>
+        <div class="flex gap-2 font-mono text-xs">
+            <span class="tag border border-white/10 px-2 py-1 text-zinc-400"><%= requests.length %> total</span>
+            <span class="tag border px-2 py-1 status-Pending"><%= count('Pending') %> pending</span>
+            <span class="tag border px-2 py-1 status-Approved"><%= count('Approved') %> approved</span>
+        </div>
+    </div>
+
+    <% if (!requests.length) { %>
+        <div class="card mt-6 px-6 py-16 text-center text-sm text-zinc-500">No bookings yet.</div>
+    <% } else { %>
+        <div class="card mt-6 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[880px] text-sm">
+                    <thead>
+                        <tr class="border-b border-white/[0.06] text-left">
+                            <% ['Customer', 'Booking', 'Vehicle', 'Amount', 'Txn ID', 'Status', ''].forEach((h) => { %>
+                                <th class="eyebrow px-5 py-3 !text-[10px] font-medium"><%= h %></th>
+                            <% }) %>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.05]">
+                        <% requests.forEach((row) => { %>
+                        <tr class="align-top transition hover:bg-white/[0.02]">
+                            <td class="px-5 py-4">
+                                <p class="font-medium text-white"><%= row.full_name %></p>
+                                <p class="mt-0.5 font-mono text-xs text-zinc-500"><%= row.phone %></p>
+                            </td>
+                            <td class="px-5 py-4">
+                                <p class="text-white"><%= row.kind === 'service' ? `${row.package || ''} service` : (row.spare_name || 'Part (deleted)').split(' — ')[0] %></p>
+                                <p class="mt-0.5 font-mono text-xs text-zinc-600">#<%= row.id %> · <%= row.kind %> · <%= row.created_at.slice(0, 10) %></p>
+                            </td>
+                            <td class="px-5 py-4 text-zinc-300"><%= row.car_name || '—' %></td>
+                            <td class="px-5 py-4 font-mono text-white"><%= row.amount ? inr(row.amount) : '—' %></td>
+                            <td class="px-5 py-4 font-mono text-xs text-zinc-400"><%= row.transaction_id || '—' %></td>
+                            <td class="px-5 py-4"><span class="tag border px-2 py-1 status-<%= row.status %>"><%= row.status %></span></td>
+                            <td class="px-5 py-4">
+                                <div class="flex justify-end gap-1.5">
+                                    <% if (row.status !== 'Approved') { %>
+                                    <form method="post" action="/admin/requests/<%= row.id %>/approve"><button class="btn-sm btn border border-emerald-400/30 text-emerald-300 hover:bg-emerald-400/10">Approve</button></form>
+                                    <% } %>
+                                    <% if (row.status !== 'Rejected') { %>
+                                    <form method="post" action="/admin/requests/<%= row.id %>/reject"><button class="btn-secondary btn-sm">Reject</button></form>
+                                    <% } %>
+                                    <form method="post" action="/admin/requests/<%= row.id %>/delete" class="js-confirm" data-confirm="Delete booking #<%= row.id %>? This cannot be undone.">
+                                        <button class="btn-danger btn-sm !px-2" aria-label="Delete booking #<%= row.id %>"><%- include('../partials/icon', { name: 'trash', cls: 'size-3.5' }) %></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    <% } %>
+</main>
+
+<%- include('../partials/admin-footer') %>

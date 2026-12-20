@@ -1,0 +1,29 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<main id="main" class="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-14">
+    <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-60"></div>
+    <div class="relative w-full max-w-lg">
+        <div class="text-center">
+            <p class="eyebrow">Contact</p>
+            <h1 class="mt-2 text-2xl font-semibold tracking-tight text-white">Send us a message</h1>
+            <p class="mt-1.5 text-sm text-zinc-500">Ask about a booking, a part we don't list, or anything else.</p>
+        </div>
+        <form method="post" action="/message" class="card mt-8 space-y-4 p-6">
+            <% if (error) { %>
+                <div class="alert-error" role="alert"><%- include('partials/icon', { name: 'info', cls: 'size-4 mt-0.5 shrink-0' }) %><span><%= error %></span></div>
+            <% } %>
+            <% if (customer) { %>
+                <p class="text-xs text-zinc-500">Sending as <span class="text-zinc-300"><%= customer.email %></span></p>
+            <% } else { %>
+                <p class="text-xs text-zinc-500">Include your phone number or email so we can reply. <a href="/account" class="link">Log in</a> to link this to your account.</p>
+            <% } %>
+            <div>
+                <label for="message" class="label">Message</label>
+                <textarea id="message" name="message" required rows="6" placeholder="Hi, I need a front bumper for a 2023 Kia Seltos…" class="input resize-y"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full">Send message</button>
+        </form>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
