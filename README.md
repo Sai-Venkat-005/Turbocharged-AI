@@ -1,10 +1,52 @@
 # ⚡ TURBOCHARGED
 
-A web platform for car service management at **Turbocharged Car Care Center**, NH-65, Abdullapurmet, Rangareddy, Telangana.
+A multi-brand car service website for **Turbocharged Car Care Center** (NH-65, Abdullapurmet, Rangareddy, Telangana), with an AI support assistant that answers customers from live workshop data and hands the chat to staff when a person is needed.
 
-Customers pick their car (brand → model), book a service package, and order spare parts mapped to the exact vehicles they fit. They pay by UPI or bank transfer, submit the transaction ID, and track approval status. An AI support assistant ("Ask us") answers questions about prices, parts, bookings and payment, and hands the chat to a person when needed. Admins approve or reject bookings, answer handed-off chats, read customer messages, and manage the vehicle and parts catalog from a separate panel.
+![The "Ask us" assistant on the Kia Seltos page, answering a service price and oil filter question from live catalog data](docs/images/support-chat.jpg)
 
-The app is built with **Node.js / Express / SQLite** (`server/`). It was originally a PHP/MySQL app; that legacy code has been decommissioned and removed from the repo (it is still available in git history).
+*The "Ask us" assistant on a car page: the price and the diesel-only oil filter come from the live catalog, with links to book and order.*
+
+## Quick start
+
+Two processes: the web app (Node.js, port 8000) and the support assistant (Python, port 8100). The site works without the assistant; the chat button appears once both are running.
+
+**1. Web app** (Node.js 18–24; 22 recommended):
+
+```bash
+cd server
+npm install
+cp .env.example .env
+npm run setup        # creates and seeds the SQLite database
+npm start            # http://localhost:8000 · admin: /admin/login (admin / admin)
+```
+
+**2. Support assistant** (Python 3.10+, an [Anthropic API key](https://platform.claude.com)), in a second terminal:
+
+```bash
+cd support-agent
+python3 -m pip install --user uv        # if you don't have uv
+uv venv --python 3.13 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+cp .env.example .env                    # then add ANTHROPIC_API_KEY
+.venv/bin/uvicorn app.api:app --port 8100
+```
+
+**3. Connect them.** Generate three secrets with `openssl rand -hex 32` and put the same values on both sides, then restart the web app:
+
+| `server/.env` | `support-agent/.env` |
+|---|---|
+| `SUPPORT_AGENT_URL=http://localhost:8100` | |
+| `SUPPORT_JWT_SECRET=<secret 1>` | `JWT_SECRET=<secret 1>` |
+| `AGENT_API_TOKEN=<secret 2>` | `APP_API_TOKEN=<secret 2>` |
+| `AGENT_CONSOLE_KEY=<secret 3>` | `AGENT_CONSOLE_KEY=<secret 3>` |
+
+Open http://localhost:8000 and click **Ask us** (bottom right). Handed-off chats appear at **/admin/support**. Full details: [Setup](#setup) below and [`support-agent/README.md`](support-agent/README.md).
+
+## What it does
+
+Customers pick their car (brand → model), book a service package, and order spare parts mapped to the exact vehicles they fit. They pay by UPI or bank transfer, submit the transaction ID, and track approval status. The AI support assistant ("Ask us") answers questions about prices, parts, bookings and payment, and hands the chat to a person when needed. Admins approve or reject bookings, answer handed-off chats, read customer messages, and manage the vehicle and parts catalog from a separate panel.
+
+The app is built with **Node.js / Express / SQLite** (`server/`); the assistant is a separate **Python / LangGraph / FastAPI** service (`support-agent/`) using Claude Haiku 5.5. The app was originally PHP/MySQL; that legacy code has been removed from the repo (it is still in git history).
 
 ---
 
