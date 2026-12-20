@@ -15,7 +15,9 @@ ignore case.
 import argparse
 import asyncio
 import json
+import os
 import pathlib
+import sys
 import time
 
 from langchain_core.messages import HumanMessage
@@ -84,7 +86,11 @@ async def main():
             print(f"      tool={tool!r}  " + "; ".join(problems))
             print(f"      reply: {reply[:240]!r}")
     print(f"\n{passed}/{len(cases)} passed")
+    return passed == len(cases)
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        sys.exit("ANTHROPIC_API_KEY is not set (support-agent/.env locally, a repository secret on GitHub).")
+    # Non-zero exit when any case fails, so a CI run shows as failed.
+    sys.exit(0 if asyncio.run(main()) else 1)

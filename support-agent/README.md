@@ -138,7 +138,22 @@ reasoning leaks into the reply. Evals use mock data, so they don't depend on
 the live catalog.
 
 Grow `evals/cases.jsonl` from real chats: every bad answer becomes a case.
-Re-run the evals after any prompt, tool or model change.
+Re-run the evals after any prompt, tool or model change. `run_evals` exits 1
+if any case fails or `ANTHROPIC_API_KEY` is missing.
+
+### On GitHub Actions
+
+`.github/workflows/support-agent-evals.yml` runs the tests and then the evals on
+GitHub. It reads the key from the **`ANTHROPIC_API_KEY` repository secret**
+(Settings → Secrets and variables → Actions), never from a file.
+
+- Start it from the **Actions** tab → *Support agent evals* → **Run workflow**.
+  Optionally type a filter (for example `refund`) to run only matching cases.
+- It runs only when started by hand, so it never spends credits on its own,
+  only people with write access can start it, and pull requests from forks
+  never receive the secret.
+- The PASS/FAIL table appears on the run's summary page. The job fails if any
+  case fails.
 
 ## Security and guardrails
 

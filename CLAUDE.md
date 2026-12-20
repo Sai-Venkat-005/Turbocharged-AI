@@ -55,7 +55,10 @@ cd support-agent
   so don't add sampling parameters. Local Ollama models were tried and removed
   (too slow on the 8 GB dev Mac, and they leaked reasoning into replies).
 - After changing the prompt, a tool or the model, run the evals and add a case
-  to `evals/cases.jsonl` for any bad answer found.
+  to `evals/cases.jsonl` for any bad answer found. They can also run on GitHub:
+  `.github/workflows/support-agent-evals.yml` (manual trigger only, key from
+  the `ANTHROPIC_API_KEY` repository secret). Keep any workflow that uses the
+  secret off `pull_request_target` and off automatic triggers.
 - The widget, `/admin/support` and the internal API are off unless
   `SUPPORT_AGENT_URL` + `SUPPORT_JWT_SECRET` (+ `AGENT_API_TOKEN`) are set in
   `server/.env`; the secrets must match `support-agent/.env`.
