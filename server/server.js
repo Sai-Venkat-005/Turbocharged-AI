@@ -8,6 +8,8 @@ require('./db/db'); // applies schema.sql on startup
 const { exposeSessionToViews } = require('./middleware/auth');
 const customerRoutes = require('./routes/customer');
 const adminRoutes = require('./routes/admin');
+const agentApiRoutes = require('./routes/agent-api');
+const supportRoutes = require('./routes/support');
 const { inr, lakh, CATEGORIES, SALES_PERIOD } = require('./lib/catalog');
 
 const app = express();
@@ -16,7 +18,13 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
 // Formatting helpers available in every view.
-Object.assign(app.locals, { inr, lakh, CATEGORIES, SALES_PERIOD });
+// assetVersion: appended to script URLs that change between deploys, so the
+// 7-day static cache never serves a stale copy after a restart.
+const assetVersion = Date.now().toString(36);
+Object.assign(app.locals, { inr, lakh, CATEGORIES, SALES_PERIOD, supportEnabled: config.supportEnabled, assetVersion });
+
+// Service-to-service API for the support assistant: token auth, no session.
+app.use('/internal/agent', agentApiRoutes);
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
@@ -36,6 +44,7 @@ app.use((req, res, next) => {
     next();
 });
 
+app.use('/support/api', supportRoutes);
 app.use('/', customerRoutes);
 app.use('/admin', adminRoutes);
 

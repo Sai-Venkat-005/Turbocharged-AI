@@ -61,6 +61,14 @@ const herePath = typeof currentPath !== 'undefined' ? currentPath : '';
     </div>
 </nav>
 
+<% if (supportEnabled) {
+    // Page context for the chat's suggested questions (car and part pages).
+    const chatCar = typeof car !== 'undefined' && car && car.full_name ? car.full_name : '';
+    const chatPart = typeof part !== 'undefined' && part && part.name ? part.name.split(' — ')[0] : '';
+%>
+<div id="support-chat" data-signed-in="<%= customer ? '1' : '' %>" data-name="<%= customer ? customer.fullName.split(' ')[0] : '' %>" data-car="<%= chatCar %>" data-part="<%= chatPart %>"></div>
+<script src="/js/support-chat.js?v=<%= assetVersion %>" defer></script>
+<% } %>
 <script src="/js/main.js"></script>
 </body>
 </html>

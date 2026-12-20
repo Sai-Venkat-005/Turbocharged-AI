@@ -2,7 +2,7 @@
 
 A web platform for car service management at **Turbocharged Car Care Center**, NH-65, Abdullapurmet, Rangareddy, Telangana.
 
-Customers browse service packages and spare parts, book online, submit a payment transaction ID, and track approval status. Admins approve or reject bookings, read customer messages, and manage the vehicle and spare-part inventory from a separate panel.
+Customers pick their car (brand → model), book a service package, and order spare parts mapped to the exact vehicles they fit. They pay by UPI or bank transfer, submit the transaction ID, and track approval status. An AI support assistant ("Ask us") answers questions about prices, parts, bookings and payment, and hands the chat to a person when needed. Admins approve or reject bookings, answer handed-off chats, read customer messages, and manage the vehicle and parts catalog from a separate panel.
 
 The app is built with **Node.js / Express / SQLite** (`server/`). It was originally a PHP/MySQL app; that legacy code has been decommissioned and removed from the repo (it is still available in git history).
 
@@ -13,6 +13,7 @@ The app is built with **Node.js / Express / SQLite** (`server/`). It was origina
 | Path | What it is |
 |------|-----------|
 | `server/` | **The app**: Node.js + Express + EJS + SQLite. See [`server/README.md`](server/README.md) |
+| `support-agent/` | **The support assistant**: Python + LangGraph + FastAPI service behind the "Ask us" chat, using Claude Haiku 5.5. See [`support-agent/README.md`](support-agent/README.md) |
 | `website/` | Standalone static landing page (HTML + Tailwind CDN + vanilla JS). Its booking form only validates and shows a confirmation; it is not connected to `server/` |
 | `CLAUDE.md` | Guidance for Claude Code when working in this repo |
 
@@ -28,14 +29,15 @@ The app is built with **Node.js / Express / SQLite** (`server/`). It was origina
 | Auth | `express-session`; admin passwords hashed with `bcryptjs` |
 | Uploads | `multer` for car and spare-part images |
 | Frontend | Tailwind CSS (CDN), vanilla JS |
+| Support assistant | Separate Python 3.13 service (`support-agent/`): LangGraph, FastAPI, Claude Haiku 5.5 via the Anthropic API |
 
-No build step.
+No build step for the web app.
 
 ---
 
 ## Setup
 
-**Prerequisites:** Node.js 18+.
+**Prerequisites:** Node.js 18–24 (use 22, see `server/.nvmrc`; Node 25+ can't build `better-sqlite3`).
 
 ```bash
 cd server
@@ -60,7 +62,8 @@ npm start
 | `npm run dev` | Start with auto-restart on file changes (Node's built-in `--watch`) |
 | `npm run setup` | `db:migrate` + `db:seed` |
 | `npm run db:migrate` | Apply `db/schema.sql` |
-| `npm run db:seed` | Create the admin account plus demo inventory (19 service packages, 7 spare parts). Skips tables that already have rows |
+| `npm run db:seed` | Create the admin account plus the catalog: 12 brands, 58 models, ~590 spare parts with ~760 vehicle fitments. Skips the catalog if vehicles already exist |
+| `npm run db:reset` | Delete the local database and re-seed |
 
 ### Environment variables (`server/.env`)
 
@@ -71,6 +74,26 @@ npm start
 | `DB_FILE` | `./data/turbocharged.db` | SQLite database file |
 | `SEED_ADMIN_USERNAME` | `admin` | First admin account (seed only) |
 | `SEED_ADMIN_PASSWORD` | `admin` | First admin password (seed only, bcrypt-hashed) |
+| `SUPPORT_AGENT_URL` | empty | Support assistant service, e.g. `http://localhost:8100`. Empty hides the chat widget and the admin Support page |
+| `SUPPORT_JWT_SECRET` | empty | Signs a short-lived token per chat request; equals `JWT_SECRET` in `support-agent/.env` |
+| `AGENT_API_TOKEN` | empty | Lets the assistant's tools call `/internal/agent/*`; equals `APP_API_TOKEN` in `support-agent/.env` |
+| `AGENT_CONSOLE_KEY` | empty | Lets `/admin/support` read and answer chats; equals `AGENT_CONSOLE_KEY` in `support-agent/.env` |
+
+### Support assistant (support-agent/)
+
+Optional; the site works without it. Needs Python 3.10+ (3.13 tested) and an
+Anthropic API key. Full setup, cost and tests are in
+[`support-agent/README.md`](support-agent/README.md).
+
+```bash
+cd support-agent
+uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+cp .env.example .env      # add ANTHROPIC_API_KEY and the three shared secrets
+.venv/bin/uvicorn app.api:app --port 8100
+```
+
+Run it alongside `npm start` in `server/`, with the four `SUPPORT_*` / `AGENT_*`
+variables set in `server/.env`. Cost is roughly $0.001 per customer message.
 
 ### Static landing page (website/)
 
@@ -80,12 +103,13 @@ No setup needed. Open `website/index.html` in a browser, or serve the folder wit
 
 ## Customer Flow
 
-1. Browse service packages at `/`, or spare parts at `/spares`
-2. Pick one at `/services/:id` or `/spares/:id`, then fill in your details (or log in) and book. A `Pending` booking is created
+1. Find your car with the brand → model picker on `/`, or browse `/cars`. Find parts that fit it at `/spares?car=<model>`
+2. On the car page (`/cars/:slug`) pick a service package (Essential, Comprehensive or Premium Care), or open a part (`/spares/:id`) and choose which of your vehicles it is for (only vehicles it fits are offered). Fill in your details (or log in) and book. A `Pending` booking is created
 3. Submit the payment transaction ID at `/pay`. It is stored on your latest pending booking
 4. See the confirmation at `/booking/submitted`
 5. Log in at `/account` (email + vehicle registration number) and track the booking at `/status`. Both service and spare-part bookings are shown
 6. Contact the team at `/message`, or find details at `/contact`
+7. Or ask the assistant: **Ask us** (bottom right on every page) answers questions about prices, parts, payment and, once logged in, your bookings. Ask for a person at any time
 
 New customers can also register at `/account/signup`.
 
@@ -93,11 +117,12 @@ New customers can also register at `/account/signup`.
 
 1. Log in at `/admin/login`. Every other `/admin/*` route requires an admin session
 2. **Dashboard** (`/admin`): overview
-3. **Service Requests** (`/admin/requests`): Approve, Reject, or Delete bookings
-4. **Vehicles** (`/admin/vehicles`): add service packages with an image upload, or delete them
-5. **Spare Parts** (`/admin/spares`): add spare parts with an image upload, or delete them
+3. **Bookings** (`/admin/requests`): Approve, Reject, or Delete bookings
+4. **Vehicles** (`/admin/vehicles`): add, edit, hide or delete models, upload photos, flag trending models
+5. **Spare parts** (`/admin/spares`): add, edit or delete parts, set prices and part numbers, edit which vehicles each part fits
 6. **Messages** (`/admin/messages`): read and delete customer messages
-7. Log out at `/admin/logout`
+7. **Support** (`/admin/support`): chats the assistant handed to a person. Read the transcript and the assistant's summary, reply, and tick "close" to hand the chat back to the assistant. The dashboard shows a banner while chats are waiting
+8. Log out at `/admin/logout`
 
 Destructive admin actions ask for confirmation first (`public/js/admin.js`).
 
@@ -113,18 +138,25 @@ server/
 │   ├── schema.sql        # SQLite schema
 │   ├── db.js             # connection; applies schema.sql on every boot
 │   ├── migrate.js        # npm run db:migrate
-│   ├── seed.js           # npm run db:seed: admin account + demo inventory
-│   └── models.js         # all prepared-statement queries, grouped by entity
+│   ├── seed.js           # npm run db:seed: admin account + catalog
+│   ├── models.js         # all prepared-statement queries, grouped by entity
+│   └── catalog/          # vehicles.js, parts.js (fitment generation), car photo credits
+├── lib/
+│   ├── catalog.js        # service packages, part categories, formatting helpers
+│   ├── help-center.js    # help articles the support assistant answers from
+│   └── support-agent.js  # chat token signing, chat identity, staff-console calls
 ├── middleware/
 │   ├── auth.js           # requireCustomer / requireAdmin / exposeSessionToViews
 │   └── upload.js         # multer config for car/spare image uploads
 ├── routes/
 │   ├── customer.js       # public site + customer account + booking flow
-│   └── admin.js          # admin login + dashboard + CRUD
+│   ├── admin.js          # admin login + dashboard + CRUD + /admin/support
+│   ├── support.js        # /support/api/*: chat proxy to the assistant (SSE)
+│   └── agent-api.js      # /internal/agent/*: JSON API for the assistant's tools
 ├── views/                # EJS templates, one per page
-│   ├── partials/         # header/footer/admin-header/admin-footer
+│   ├── partials/         # head (design system), header/footer, admin-header/footer, icon, …
 │   └── admin/
-└── public/               # css/, js/, uploads/cars/, uploads/spares/
+└── public/               # css/, js/ (main.js, admin.js, support-chat.js), img/, uploads/
 ```
 
 Customer views open with `<%- include('partials/header', { pageTitle }) %>` and close with `<%- include('partials/footer') %>`. Admin views use `partials/admin-header` / `partials/admin-footer`. Auth is enforced by the `requireAdmin` middleware, not by the partials.
@@ -137,10 +169,13 @@ Customer views open with `<%- include('partials/header', { pageTitle }) %>` and 
 |-------|-------------|
 | `admins` | `id`, `username` (unique), `password_hash` |
 | `customers` | `id`, `full_name`, `email` (unique), `reg_no`, `phone`, `gender`, `location` |
-| `cars` | `id`, `car_name`, `car_type`, `image`, `hire_cost`, `capacity`, `status` (`Available` / `Unavailable`) |
-| `spares` | `id`, `car_name`, `spare_type`, `image`, `spare_cost`, `status` (`Available` / `Unavailable`) |
-| `bookings` | `id`, `customer_id`, `car_id` *or* `spare_id` (exactly one is set), `status` (`Pending` / `Approved` / `Rejected`), `transaction_id` |
+| `brands` | `id`, `name`, `slug`, `sort_order` |
+| `cars` | `id`, `brand_id`, `model`, `slug`, `body_type`, `fuel_types`, `seats`, `engines`, `service_price`, sales rank fields, `is_trending`, `image`, `status` (`Available` / `Unavailable`) |
+| `spares` | `id`, `name`, `category`, `description`, `part_number`, `image`, `spare_cost`, `status` |
+| `spare_fitments` | `spare_id`, `car_id`, `note` (e.g. "diesel variants only"): which vehicles each part fits |
+| `bookings` | `id`, `customer_id`, `kind` (`service` / `spare`), `car_id`, `spare_id`, `package`, `amount`, `status` (`Pending` / `Approved` / `Rejected`), `transaction_id` |
 | `messages` | `id`, `customer_id`, `message`, `status` (`Unread` / `Read`) |
+| `support_tickets` | `id`, `customer_ref`, `customer_id`, `conversation_id`, `reason`, `summary`, `status` (`Open` / `Closed`), `idempotency_key`: chats the assistant handed to a person |
 
 Every table has a `created_at` timestamp.
 
@@ -152,6 +187,7 @@ Every table has a `created_at` timestamp.
 - Integer IDs from route params are cast with `Number(...)` before use
 - Admin passwords are bcrypt-hashed. Customer "passwords" (vehicle registration numbers) are deliberately stored in plain text because they are printed on the number plate and are not secret. See the comment above `customers` in `db/schema.sql`
 - Every `/admin/*` route except `/admin/login` and `/admin/logout` goes through `requireAdmin`
+- The support assistant never touches the database: it uses `/internal/agent/*`, which requires `AGENT_API_TOKEN`. Customers reach the assistant only through `/support/api/*`, which signs a 5-minute token from the session; the assistant checks that every booking it shows belongs to that customer. Card numbers typed into the chat are masked before they reach the model. See [`support-agent/README.md`](support-agent/README.md#security-and-guardrails)
 
 ---
 
@@ -171,6 +207,7 @@ Full details are in [`server/README.md`](server/README.md).
 
 ## Known Limitations
 
-- Sessions use the in-memory store, so logins are lost when the server restarts. Swap in a persistent store before deploying
-- No automated tests. Test manually
+- Sessions use the in-memory store, so logins are lost when the server restarts. This also gives guests a new chat identity in the support assistant. Swap in a persistent store before deploying
+- No automated tests for `server/`. Test manually. `support-agent/` has pytest tests and model evals
+- The support assistant's help articles (`server/lib/help-center.js`) don't yet cover opening hours, cancellations/refunds or warranty, so it hands those questions to a person
 

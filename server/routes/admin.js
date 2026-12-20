@@ -1,6 +1,8 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const { admins, brands, cars, spares, bookings, messages } = require('../db/models');
+const config = require('../config');
+const { admins, brands, cars, spares, bookings, messages, supportTickets } = require('../db/models');
+const { agentConsoleRequest } = require('../lib/support-agent');
 const { requireAdmin } = require('../middleware/auth');
 const { uploadCarImage, uploadSpareImage } = require('../middleware/upload');
 const { CATEGORIES } = require('../lib/catalog');
@@ -48,6 +50,7 @@ router.get('/', (req, res) => {
             totalSpares: spares.countAvailable(),
             totalFitments: spares.countFitments(),
             totalBrands: brands.listWithCounts().length,
+            openTickets: config.supportEnabled ? supportTickets.countOpen() : 0,
         },
         recent: bookings.listAll().slice(0, 6),
     });
@@ -306,6 +309,73 @@ router.get('/messages', (req, res) => {
 router.post('/messages/:id/delete', (req, res) => {
     messages.delete(Number(req.params.id));
     res.redirect('/admin/messages');
+});
+
+// ======================= Support chats (assistant handoffs) =======================
+// The assistant opens a ticket when it hands a chat to a person. Staff read the
+// transcript here and reply; the reply is posted to the agent service, which
+// shows it in the customer's chat widget. "Close" hands the chat back to the bot.
+
+router.use('/support', (req, res, next) => (config.supportEnabled ? next() : res.redirect('/admin')));
+
+router.get('/support', (req, res) => {
+    res.render('admin/support', { pageTitle: 'Support chats', tickets: supportTickets.listAll() });
+});
+
+const threadPath = (t) => `/v1/agent/threads/${encodeURIComponent(t.customer_ref)}/${encodeURIComponent(t.conversation_id)}`;
+
+async function renderTicket(res, ticket, { error = null, success = null, reply = '' } = {}) {
+    let thread = null;
+    let agentError = null;
+    try {
+        const { status, body } = await agentConsoleRequest(threadPath(ticket));
+        if (status === 200) thread = body;
+        else agentError = status === 401 ? 'The agent service rejected the console key (check AGENT_CONSOLE_KEY).' : `The agent service answered ${status}.`;
+    } catch {
+        agentError = 'The support assistant service is not reachable, so the conversation cannot be shown.';
+    }
+    res.render('admin/support-ticket', { pageTitle: `Support chat #${ticket.id}`, ticket, thread, agentError, error, success, reply });
+}
+
+router.get('/support/:id', async (req, res, next) => {
+    try {
+        const ticket = supportTickets.findById(Number(req.params.id));
+        if (!ticket) return res.redirect('/admin/support');
+        await renderTicket(res, ticket, { success: req.query.sent ? 'Reply sent.' : req.query.closed ? 'Reply sent and chat handed back to the assistant.' : null });
+    } catch (err) {
+        next(err);
+    }
+});
+
+router.post('/support/:id/reply', async (req, res, next) => {
+    try {
+        const ticket = supportTickets.findById(Number(req.params.id));
+        if (!ticket) return res.redirect('/admin/support');
+        const reply = String(req.body.reply || '').trim();
+        const close = req.body.close === 'on';
+        if (!reply) return renderTicket(res, ticket, { error: 'Please write a reply.' });
+        if (reply.length > 4000) return renderTicket(res, ticket, { error: 'Replies are limited to 4,000 characters.', reply });
+
+        let result;
+        try {
+            result = await agentConsoleRequest(`${threadPath(ticket)}/reply`, { method: 'POST', body: { reply, close } });
+        } catch {
+            return renderTicket(res, ticket, { error: 'The support assistant service is not reachable. Your reply was not sent.', reply });
+        }
+        if (result.status === 409) {
+            supportTickets.closeThread(ticket.customer_ref, ticket.conversation_id);
+            return renderTicket(res, supportTickets.findById(ticket.id), {
+                error: 'This chat is already back with the assistant, so the reply was not sent. The ticket has been closed.',
+                reply,
+            });
+        }
+        if (result.status !== 200) return renderTicket(res, ticket, { error: `The agent service answered ${result.status}. Your reply was not sent.`, reply });
+
+        if (close) supportTickets.closeThread(ticket.customer_ref, ticket.conversation_id);
+        res.redirect(`/admin/support/${ticket.id}?${close ? 'closed' : 'sent'}=1`);
+    } catch (err) {
+        next(err);
+    }
 });
 
 module.exports = router;

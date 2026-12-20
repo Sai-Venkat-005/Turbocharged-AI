@@ -4,8 +4,20 @@
     {
       "name": "turbocharged",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-lc", "source ~/.nvm/nvm.sh && nvm use 22 >/dev/null && cd /Users/venkatsai/Docs_Repos/Turbocharged-AI/server && npm start"],
+      "runtimeArgs": [
+        "-lc",
+        "source ~/.nvm/nvm.sh && nvm use 22 >/dev/null && cd /Users/venkatsai/Docs_Repos/Turbocharged-AI/server && npm start"
+      ],
       "port": 8000
+    },
+    {
+      "name": "support-agent",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-lc",
+        "cd /Users/venkatsai/Docs_Repos/Turbocharged-AI/support-agent && .venv/bin/uvicorn app.api:app --port 8100"
+      ],
+      "port": 8100
     }
   ]
 }

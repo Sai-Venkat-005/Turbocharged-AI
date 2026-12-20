@@ -5,6 +5,7 @@ const adminNav = [
     { href: '/admin/vehicles', label: 'Vehicles', icon: 'car', match: /^\/admin\/vehicles/ },
     { href: '/admin/spares', label: 'Spare parts', icon: 'parts', match: /^\/admin\/spares/ },
     { href: '/admin/messages', label: 'Messages', icon: 'message', match: /^\/admin\/messages/ },
+    ...(supportEnabled ? [{ href: '/admin/support', label: 'Support', icon: 'headset', match: /^\/admin\/support/ }] : []),
 ];
 const herePath = typeof currentPath !== 'undefined' ? currentPath : ''; // full path, set in server.js
 %>

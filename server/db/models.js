@@ -280,6 +280,9 @@ const bookings = {
             .prepare("INSERT INTO bookings (customer_id, kind, spare_id, car_id, amount, status) VALUES (?, 'spare', ?, ?, ?, 'Pending')")
             .run(customer_id, spare_id, car_id, amount).lastInsertRowid;
     },
+    findById(id) {
+        return db.prepare(`${BOOKING_SELECT} WHERE b.id = ?`).get(id);
+    },
     findLatestByCustomer(customer_id) {
         return db.prepare(`${BOOKING_SELECT} WHERE b.customer_id = ? ORDER BY b.id DESC LIMIT 1`).get(customer_id);
     },
@@ -343,4 +346,42 @@ const messages = {
     },
 };
 
-module.exports = { admins, customers, brands, cars, spares, bookings, messages };
+// ======================= Support tickets (assistant handoffs) =======================
+
+const TICKET_SELECT = `
+    SELECT t.*, cu.full_name, cu.email, cu.phone
+    FROM support_tickets t
+    LEFT JOIN customers cu ON cu.id = t.customer_id
+`;
+
+const supportTickets = {
+    // Idempotent: the same key returns the ticket it already created.
+    create({ idempotency_key, customer_ref, customer_id, conversation_id, reason, summary }) {
+        db.prepare(
+            `INSERT INTO support_tickets (idempotency_key, customer_ref, customer_id, conversation_id, reason, summary)
+             VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (idempotency_key) DO NOTHING`
+        ).run(idempotency_key, customer_ref, customer_id ?? null, conversation_id, reason, summary);
+        return db.prepare('SELECT * FROM support_tickets WHERE idempotency_key = ?').get(idempotency_key);
+    },
+    findById(id) {
+        return db.prepare(`${TICKET_SELECT} WHERE t.id = ?`).get(id);
+    },
+    listAll() {
+        return db.prepare(`${TICKET_SELECT} ORDER BY t.status = 'Closed', t.id DESC`).all();
+    },
+    // Closing one ticket closes any other open ticket for the same chat:
+    // the chat itself is handed back to the assistant.
+    closeThread(customer_ref, conversation_id) {
+        return db
+            .prepare(
+                `UPDATE support_tickets SET status = 'Closed', closed_at = datetime('now')
+                 WHERE customer_ref = ? AND conversation_id = ? AND status = 'Open'`
+            )
+            .run(customer_ref, conversation_id);
+    },
+    countOpen() {
+        return db.prepare("SELECT COUNT(*) AS count FROM support_tickets WHERE status = 'Open'").get().count;
+    },
+};
+
+module.exports = { admins, customers, brands, cars, spares, bookings, messages, supportTickets };

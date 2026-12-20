@@ -29,6 +29,37 @@ Full architecture, directory layout, and the list of deliberate behavior
 changes vs. the original PHP version are documented in `server/README.md` — read that
 first before making changes here.
 
+## Support assistant (support-agent/)
+
+`support-agent/` is a separate Python 3.13 service (LangGraph + FastAPI, port
+8100) that powers the "Ask us" chat widget. See `support-agent/README.md`.
+
+```bash
+cd support-agent
+.venv/bin/uvicorn app.api:app --port 8100   # needs ANTHROPIC_API_KEY in .env (Claude Haiku 5.5)
+.venv/bin/python -m pytest -q               # plumbing tests, no LLM
+.venv/bin/python -m evals.run_evals         # score the real model
+```
+
+- It never touches the SQLite DB: its tools call `server/routes/agent-api.js`
+  (`/internal/agent/*`, Bearer `AGENT_API_TOKEN`).
+- Customers reach it only through `server/routes/support.js` (`/support/api/*`),
+  which signs a 5-minute HS256 JWT from the session (`sub` = `c<customer id>` or
+  `g<guest id>`) and proxies the SSE stream.
+- Handoffs create `support_tickets` rows; staff answer at `/admin/support`
+  (the app calls the agent with `X-Agent-Key`).
+- Help articles the bot may quote live in `server/lib/help-center.js`. Only
+  add facts the workshop has confirmed; topics without an article are escalated.
+- Model: Claude Haiku 5.5 (`LLM_MODEL`, effort `low`, prompt caching on), key in
+  `support-agent/.env` as `ANTHROPIC_API_KEY`. Haiku 5.5 rejects `temperature`,
+  so don't add sampling parameters. Local Ollama models were tried and removed
+  (too slow on the 8 GB dev Mac, and they leaked reasoning into replies).
+- After changing the prompt, a tool or the model, run the evals and add a case
+  to `evals/cases.jsonl` for any bad answer found.
+- The widget, `/admin/support` and the internal API are off unless
+  `SUPPORT_AGENT_URL` + `SUPPORT_JWT_SECRET` (+ `AGENT_API_TOKEN`) are set in
+  `server/.env`; the secrets must match `support-agent/.env`.
+
 ## Static landing page (website/)
 
 `website/` is a standalone static marketing page (`index.html`, `script.js`,
@@ -47,7 +78,7 @@ server/
 ├── server.js             # Express app entry point, middleware wiring
 ├── config.js             # env var loading (.env)
 ├── db/
-│   ├── schema.sql          # SQLite schema (admins, customers, brands, cars, spares, spare_fitments, bookings, messages)
+│   ├── schema.sql          # SQLite schema (admins, customers, brands, cars, spares, spare_fitments, bookings, messages, support_tickets)
 │   ├── db.js                # connection; applies schema.sql on every boot, refuses a pre-v2 DB file
 │   ├── migrate.js / reset.js  # npm run db:migrate / db:reset
 │   ├── seed.js                # npm run db:seed — admin account + catalog
@@ -58,12 +89,16 @@ server/
 │       ├── fetch-images.js    # npm run catalog:images — Wikimedia Commons photos + credits
 │       └── image-credits.json # per-car photo record: Wikimedia attribution, or `source: own`
 ├── lib/catalog.js          # service packages, part categories, formatting helpers
+├── lib/help-center.js      # help articles the support assistant answers from
+├── lib/support-agent.js    # JWT signing, chat identity, staff-console calls
 ├── middleware/
 │   ├── auth.js             # requireCustomer / requireAdmin / exposeSessionToViews
 │   └── upload.js            # multer config for car/spare image uploads
 ├── routes/
 │   ├── customer.js           # public site + customer account + booking flow
-│   └── admin.js                # admin login + dashboard + CRUD
+│   ├── admin.js                # admin login + dashboard + CRUD + /admin/support
+│   ├── support.js              # /support/api/*: chat proxy to support-agent (JWT + SSE)
+│   └── agent-api.js            # /internal/agent/*: JSON API the agent's tools call
 ├── views/                      # EJS templates, one per page
 │   ├── partials/                  # head (design system), header/footer, admin-header/footer, icon, car-card, …
 │   └── admin/
@@ -87,7 +122,8 @@ below `/admin/login` and `/admin/logout`.
 - Brand assets: `public/img/logo-mark.png` (logo icon, also the favicon) and `public/img/hero.webp` (home hero visual)
 - Icons: `include('partials/icon', { name, cls })` (inline SVG line icons) — no emoji in the UI
 - Mobile-first: bottom tab bar on small screens (in `partials/footer.ejs`), horizontal scroll rows, 2-column car grid on phones
-- Every page works without JS; `public/js/main.js` only enhances (brand → model finder, instant filters on `/cars`, package price sync)
+- Every page works without JS; `public/js/main.js` only enhances (brand → model finder, instant filters on `/cars`, package price sync). The support chat widget (`public/js/support-chat.js`) is JS-only; without JS customers still have `/message` and `/contact`
+- Static files are cached for 7 days. A script that changes between deploys must be included as `src="/js/x.js?v=<%= assetVersion %>"` (`app.locals.assetVersion` changes on every restart), as `support-chat.js` is
 
 ## Catalog & fitment
 
@@ -109,9 +145,10 @@ below `/admin/login` and `/admin/logout`.
 **Admin auth:** `uname` + `pass` → checked against `admins` table (bcrypt), session stores `req.session.admin = { id, username }`
 **Booking:** a `bookings` row is inserted with `status = 'Pending'` and `kind` = `service` (car + package + amount, from `/cars/:slug`) or `spare` (part + the customer's vehicle, which must be in the part's fitment, from `/spares/:id`); admin uses `/admin/requests` to Approve, Reject, or Delete
 **Payment:** Transaction ID stored on the customer's latest pending booking via `POST /pay`
+**Support chat:** widget → `/support/api/chat/stream` → support-agent; on escalation a `support_tickets` row is opened and the chat pauses until staff reply (or close) at `/admin/support/:id`
 
 ## Code Patterns
 
 - Plain Express + EJS — no React/Next, no ORM, prepared statements only
 - Error/success feedback uses view locals (`error`, `success`) rendered as styled Tailwind alert divs — no JavaScript `alert()` calls on the customer or admin pages (destructive admin actions use a small `confirm()` via `public/js/admin.js` instead)
-- No automated tests — manual testing required
+- No automated tests for `server/` — manual testing required (`support-agent/` has pytest tests and model evals)

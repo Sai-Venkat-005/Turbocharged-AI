@@ -108,6 +108,25 @@ CREATE TABLE IF NOT EXISTS messages (
     created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Chats the support assistant (support-agent/) handed to a person.
+--   customer_ref     the agent's customer id: 'c<customers.id>' or 'g<guest id>'
+--   conversation_id  with customer_ref, addresses the chat thread in the agent
+--   idempotency_key  the escalation's tool-call id, so a retried request never
+--                    opens a second ticket
+CREATE TABLE IF NOT EXISTS support_tickets (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    idempotency_key TEXT NOT NULL UNIQUE,
+    customer_ref    TEXT NOT NULL,
+    customer_id     INTEGER REFERENCES customers(id) ON DELETE SET NULL,
+    conversation_id TEXT NOT NULL,
+    reason          TEXT NOT NULL,
+    summary         TEXT NOT NULL,
+    status          TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open', 'Closed')),
+    created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+    closed_at       TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_tickets_status ON support_tickets(status);
 CREATE INDEX IF NOT EXISTS idx_cars_brand ON cars(brand_id);
 CREATE INDEX IF NOT EXISTS idx_spares_category ON spares(category);
 CREATE INDEX IF NOT EXISTS idx_fitments_car ON spare_fitments(car_id);

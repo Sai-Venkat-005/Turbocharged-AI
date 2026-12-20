@@ -142,6 +142,33 @@ one is a direct correctness/completeness gap in the original:
 - Admins can add, edit, hide or delete vehicles and parts, edit a part's
   fitment list, and flag models as trending.
 
+## Support assistant
+
+The "Ask us" chat is answered by `../support-agent/` (a separate Python
+service; setup in its README). This app's side of it:
+
+- `routes/support.js` (`/support/api/*`): proxies chat to the agent with a
+  short-lived JWT for the session's customer (or a guest id), streams replies
+  over SSE, and rate-limits each chat to 20 messages a minute.
+- `routes/agent-api.js` (`/internal/agent/*`): bookings, car service packages,
+  parts by fitment, help search and ticket creation for the agent's tools,
+  behind `AGENT_API_TOKEN`.
+- `/admin/support`: chats the assistant handed to a person, with the
+  transcript and a reply box (tick "close" to hand the chat back to the bot).
+- `lib/help-center.js`: the articles the assistant may quote. Opening hours,
+  cancellations/refunds and warranty are deliberately missing until the
+  workshop confirms them, so those questions go to a person.
+
+- `public/js/support-chat.js`: the chat widget (vanilla JS, included from
+  `views/partials/footer.ejs`). It passes page context (the car or part being
+  viewed) for suggested questions, streams replies, and polls for staff replies
+  after a handoff. Its URL carries `?v=<assetVersion>`, which changes on every
+  restart, so the 7-day static cache never serves an old copy after a deploy.
+- `support_tickets` table (`db/schema.sql`): one row per handoff.
+
+All of it is off until `SUPPORT_AGENT_URL` and the shared secrets are set in
+`.env` (see `.env.example`).
+
 ## Known limitations
 
 - Sessions are stored in memory (`express-session`'s default `MemoryStore`),

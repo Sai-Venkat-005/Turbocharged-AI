@@ -4,6 +4,13 @@
     <p class="eyebrow">Overview</p>
     <h1 class="mt-1 text-2xl font-semibold tracking-tight text-white">Good to see you, <%= admin.username %></h1>
 
+    <% if (stats.openTickets) { %>
+        <a href="/admin/support" class="alert-success mt-6 !border-sky-400/30 !bg-sky-400/[0.07] !text-sky-200 hover:!border-sky-400/50">
+            <%- include('../partials/icon', { name: 'headset', cls: 'size-4 mt-0.5 shrink-0' }) %>
+            <span><strong class="font-medium"><%= stats.openTickets %> support <%= stats.openTickets === 1 ? 'chat is' : 'chats are' %> waiting for a person.</strong> The assistant handed <%= stats.openTickets === 1 ? 'it' : 'them' %> over; open Support chats to reply.</span>
+        </a>
+    <% } %>
+
     <div class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <% [
             ['/admin/requests', 'Pending bookings', stats.pendingRequests, 'receipt', stats.pendingRequests ? 'text-amber-300' : 'text-white'],
