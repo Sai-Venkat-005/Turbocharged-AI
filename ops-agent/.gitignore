@@ -1,0 +1,11 @@
+.venv/
+.env
+.env.local
+__pycache__/
+.pytest_cache/
+*.egg-info/
+mlruns/
+mlflow.db
+.databricks/
+app.agentbricksdev.yaml
+agent-bricks-migrate/

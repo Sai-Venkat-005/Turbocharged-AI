@@ -56,6 +56,7 @@ The app is built with **Node.js / Express / SQLite** (`server/`); the assistant 
 |------|-----------|
 | `server/` | **The app**: Node.js + Express + EJS + SQLite. See [`server/README.md`](server/README.md) |
 | `support-agent/` | **The support assistant**: Python + LangGraph + FastAPI service behind the "Ask us" chat, using Claude Haiku 5.5. See [`support-agent/README.md`](support-agent/README.md) |
+| `ops-agent/` | **The owner insights agent** (learning/demo, sample data): a LangGraph agent for Databricks that answers questions about bookings and parts. See [`ops-agent/README.md`](ops-agent/README.md) |
 | `website/` | Standalone static landing page (HTML + Tailwind CDN + vanilla JS). Its booking form only validates and shows a confirmation; it is not connected to `server/` |
 | `.github/workflows/` | `support-agent-evals.yml`: on-demand GitHub Actions run of the assistant's tests and model evals (uses the `ANTHROPIC_API_KEY` repository secret) |
 | `CLAUDE.md` | Guidance for Claude Code when working in this repo |

@@ -1,0 +1,59 @@
+vehicle_id,brand,model,body_type,service_price
+1,Maruti Suzuki,Dzire,Sedan,3499
+2,Maruti Suzuki,Ertiga,MPV,4499
+3,Maruti Suzuki,Wagon R,Hatchback,2999
+4,Maruti Suzuki,Swift,Hatchback,3499
+5,Maruti Suzuki,Baleno,Hatchback,3499
+6,Maruti Suzuki,Fronx,Compact SUV,3499
+7,Maruti Suzuki,Brezza,Compact SUV,3499
+8,Maruti Suzuki,Victoris,SUV,4499
+9,Maruti Suzuki,Eeco,Van,2999
+10,Maruti Suzuki,Alto K10,Hatchback,2999
+11,Maruti Suzuki,Grand Vitara,SUV,4499
+12,Tata,Punch,Micro SUV,3499
+13,Tata,Nexon,Compact SUV,3499
+14,Tata,Sierra,SUV,4499
+15,Tata,Tiago,Hatchback,2999
+16,Tata,Altroz,Hatchback,3499
+17,Tata,Harrier,SUV,5999
+18,Tata,Safari,SUV,5999
+19,Mahindra,Scorpio-N,SUV,5999
+20,Mahindra,Scorpio Classic,SUV,4499
+21,Mahindra,Thar,Off-roader,4499
+22,Mahindra,Thar Roxx,Off-roader,5999
+23,Mahindra,Bolero Neo,SUV,3499
+24,Mahindra,XUV 7XO,SUV,5999
+25,Mahindra,XUV 3XO,Compact SUV,3499
+26,Hyundai,Creta,SUV,4499
+27,Hyundai,Venue,Compact SUV,3499
+28,Hyundai,Exter,Micro SUV,2999
+29,Hyundai,i20,Hatchback,3499
+30,Hyundai,Verna,Sedan,4499
+31,Hyundai,Grand i10 Nios,Hatchback,2999
+32,Hyundai,Alcazar,SUV,5999
+33,Kia,Seltos,SUV,4499
+34,Kia,Sonet,Compact SUV,3499
+35,Kia,Carens Clavis,MPV,4499
+36,Kia,Syros,Compact SUV,3499
+37,Toyota,Urban Cruiser Hyryder,SUV,4499
+38,Toyota,Innova Hycross,MPV,5999
+39,Toyota,Innova Crysta,MPV,5999
+40,Toyota,Fortuner,SUV,5999
+41,Toyota,Urban Cruiser Taisor,Compact SUV,3499
+42,Toyota,Glanza,Hatchback,3499
+43,Toyota,Rumion,MPV,4499
+44,MG,Windsor EV,Crossover,2499
+45,MG,Hector,SUV,5999
+46,MG,Comet EV,City EV,2499
+47,Skoda,Kylaq,Compact SUV,3499
+48,Skoda,Kushaq,SUV,4499
+49,Skoda,Slavia,Sedan,4499
+50,Honda,Amaze,Sedan,3499
+51,Honda,City,Sedan,4499
+52,Honda,Elevate,SUV,4499
+53,Renault,Triber,MPV,2999
+54,Renault,Kiger,Compact SUV,3499
+55,Renault,Kwid,Hatchback,2999
+56,Volkswagen,Virtus,Sedan,4499
+57,Volkswagen,Taigun,SUV,4499
+58,Nissan,Magnite,Compact SUV,3499

@@ -1,0 +1,1201 @@
+booking_id,customer_id,area,kind,vehicle_id,part_id,package,amount,status,has_payment_ref,booked_on
+1,C0252,Choutuppal,service,3,,Premium Care,6899,Approved,1,2026-01-02
+2,C0181,Vanasthalipuram,service,33,,Essential,4499,Approved,0,2026-01-03
+3,C0198,Vanasthalipuram,service,1,,Comprehensive,5599,Approved,1,2026-01-03
+4,C0377,Vanasthalipuram,service,1,,Essential,3499,Approved,0,2026-01-03
+5,C0144,Ibrahimpatnam,service,8,,Essential,4499,Approved,1,2026-01-03
+6,C0062,Vanasthalipuram,spare,6,223,,3199,Approved,1,2026-01-03
+7,C0232,Choutuppal,spare,9,234,,549,Approved,1,2026-01-05
+8,C0357,Abdullapurmet,service,3,,Essential,2999,Approved,1,2026-01-06
+9,C0071,Abdullapurmet,spare,14,39,,599,Approved,1,2026-01-07
+10,C0070,Choutuppal,service,52,,Premium Care,10349,Approved,1,2026-01-08
+11,C0250,Hayathnagar,service,40,,Essential,5999,Approved,1,2026-01-08
+12,C0407,Abdullapurmet,spare,6,6,,1199,Approved,1,2026-01-08
+13,C0213,Hayathnagar,spare,24,294,,1199,Approved,0,2026-01-08
+14,C0106,Ibrahimpatnam,service,6,,Premium Care,8049,Approved,1,2026-01-08
+15,C0296,Hayathnagar,spare,58,589,,3499,Approved,1,2026-01-08
+16,C0261,Vanasthalipuram,spare,8,86,,2449,Approved,0,2026-01-10
+17,C0409,Abdullapurmet,service,26,,Premium Care,10349,Approved,1,2026-01-10
+18,C0401,Abdullapurmet,service,46,,Comprehensive,3999,Approved,1,2026-01-12
+19,C0242,Vanasthalipuram,spare,51,189,,2449,Approved,0,2026-01-14
+20,C0013,Ibrahimpatnam,service,55,,Comprehensive,4799,Approved,1,2026-01-14
+21,C0036,Uppal,spare,47,556,,3499,Approved,1,2026-01-15
+22,C0199,LB Nagar,spare,13,455,,4499,Approved,0,2026-01-16
+23,C0278,Vanasthalipuram,spare,27,24,,1199,Approved,1,2026-01-16
+24,C0025,Ibrahimpatnam,service,14,,Essential,4499,Approved,1,2026-01-17
+25,C0182,Hayathnagar,service,2,,Essential,4499,Rejected,0,2026-01-18
+26,C0178,Ibrahimpatnam,spare,4,427,,3499,Approved,1,2026-01-19
+27,C0322,Uppal,spare,6,4,,1199,Approved,1,2026-01-19
+28,C0187,Ibrahimpatnam,service,20,,Essential,4499,Approved,1,2026-01-19
+29,C0137,Ibrahimpatnam,service,26,,Comprehensive,7199,Approved,0,2026-01-19
+30,C0088,Abdullapurmet,spare,12,452,,4499,Approved,1,2026-01-19
+31,C0018,Vanasthalipuram,service,38,,Comprehensive,9599,Approved,1,2026-01-20
+32,C0137,Ibrahimpatnam,spare,26,302,,899,Approved,1,2026-01-20
+33,C0401,Abdullapurmet,spare,46,552,,7799,Rejected,0,2026-01-20
+34,C0316,Vanasthalipuram,spare,21,478,,4549,Approved,1,2026-01-20
+35,C0169,Ibrahimpatnam,service,38,,Comprehensive,9599,Approved,1,2026-01-21
+36,C0138,Ibrahimpatnam,service,11,,Essential,4499,Approved,0,2026-01-21
+37,C0164,Vanasthalipuram,service,7,,Comprehensive,5599,Approved,1,2026-01-22
+38,C0098,Abdullapurmet,service,12,,Premium Care,8049,Approved,0,2026-01-23
+39,C0277,Abdullapurmet,spare,12,33,,349,Approved,1,2026-01-23
+40,C0209,Abdullapurmet,spare,23,129,,449,Approved,1,2026-01-24
+41,C0006,Ramoji Film City,service,27,,Essential,3499,Approved,0,2026-01-25
+42,C0262,Vanasthalipuram,spare,27,497,,4499,Approved,1,2026-01-26
+43,C0168,Vanasthalipuram,service,54,,Essential,3499,Approved,1,2026-01-27
+44,C0112,LB Nagar,service,20,,Premium Care,10349,Approved,1,2026-01-27
+45,C0175,LB Nagar,spare,19,472,,6099,Approved,0,2026-01-27
+46,C0095,Ibrahimpatnam,service,16,,Essential,3499,Approved,1,2026-01-28
+47,C0373,LB Nagar,service,1,,Essential,3499,Approved,1,2026-01-28
+48,C0276,Abdullapurmet,service,6,,Essential,3499,Approved,1,2026-01-28
+49,C0141,Hayathnagar,service,26,,Essential,4499,Approved,0,2026-01-28
+50,C0216,LB Nagar,service,26,,Comprehensive,7199,Approved,1,2026-01-29
+51,C0149,Vanasthalipuram,service,10,,Essential,2999,Approved,1,2026-01-29
+52,C0352,Ibrahimpatnam,service,2,,Essential,4499,Approved,1,2026-01-30
+53,C0165,Hayathnagar,spare,30,28,,1549,Approved,1,2026-01-31
+54,C0248,LB Nagar,service,24,,Comprehensive,9599,Approved,0,2026-01-31
+55,C0079,Ramoji Film City,service,10,,Essential,2999,Approved,0,2026-02-02
+56,C0045,Ibrahimpatnam,service,13,,Comprehensive,5599,Approved,1,2026-02-02
+57,C0395,Ibrahimpatnam,spare,51,190,,599,Approved,1,2026-02-03
+58,C0377,Vanasthalipuram,spare,1,203,,3199,Approved,1,2026-02-03
+59,C0115,Hayathnagar,service,5,,Essential,3499,Approved,0,2026-02-04
+60,C0200,Ibrahimpatnam,spare,34,336,,3199,Approved,1,2026-02-04
+61,C0198,Vanasthalipuram,service,1,,Essential,3499,Approved,1,2026-02-04
+62,C0262,Vanasthalipuram,spare,27,495,,6499,Approved,1,2026-02-05
+63,C0061,Ramoji Film City,service,2,,Essential,4499,Approved,1,2026-02-06
+64,C0149,Vanasthalipuram,service,10,,Essential,2999,Approved,1,2026-02-06
+65,C0215,Choutuppal,service,16,,Essential,3499,Approved,1,2026-02-06
+66,C0127,Abdullapurmet,service,1,,Essential,3499,Approved,1,2026-02-07
+67,C0169,Ibrahimpatnam,service,38,,Essential,5999,Approved,1,2026-02-07
+68,C0097,LB Nagar,service,11,,Comprehensive,7199,Approved,1,2026-02-07
+69,C0343,LB Nagar,service,54,,Comprehensive,5599,Rejected,0,2026-02-09
+70,C0418,Vanasthalipuram,service,26,,Essential,4499,Approved,0,2026-02-09
+71,C0062,Vanasthalipuram,service,6,,Comprehensive,5599,Approved,1,2026-02-09
+72,C0275,Hayathnagar,spare,37,11,,449,Approved,1,2026-02-09
+73,C0381,LB Nagar,service,4,,Essential,3499,Approved,1,2026-02-10
+74,C0053,Uppal,service,13,,Comprehensive,5599,Rejected,0,2026-02-10
+75,C0258,Hayathnagar,service,3,,Essential,2999,Approved,1,2026-02-11
+76,C0418,Vanasthalipuram,service,26,,Essential,4499,Approved,1,2026-02-11
+77,C0180,Vanasthalipuram,spare,37,13,,449,Approved,0,2026-02-11
+78,C0351,Vanasthalipuram,spare,1,201,,5999,Approved,1,2026-02-11
+79,C0348,Choutuppal,service,9,,Essential,2999,Approved,1,2026-02-11
+80,C0373,LB Nagar,service,1,,Essential,3499,Approved,1,2026-02-11
+81,C0337,Ramoji Film City,service,44,,Essential,2499,Approved,1,2026-02-12
+82,C0237,LB Nagar,spare,13,249,,5999,Approved,1,2026-02-12
+83,C0219,Hayathnagar,service,14,,Essential,4499,Approved,1,2026-02-12
+84,C0392,Uppal,spare,52,390,,899,Approved,1,2026-02-13
+85,C0051,Vanasthalipuram,service,3,,Comprehensive,4799,Approved,1,2026-02-13
+86,C0306,Abdullapurmet,spare,13,453,,6499,Approved,1,2026-02-13
+87,C0354,Vanasthalipuram,service,24,,Comprehensive,9599,Approved,1,2026-02-13
+88,C0083,Vanasthalipuram,spare,50,381,,5999,Approved,1,2026-02-14
+89,C0024,Vanasthalipuram,spare,29,24,,1199,Approved,1,2026-02-14
+90,C0331,Vanasthalipuram,service,2,,Premium Care,10349,Rejected,0,2026-02-14
+91,C0415,Ibrahimpatnam,service,3,,Essential,2999,Approved,1,2026-02-14
+92,C0184,Uppal,service,27,,Essential,3499,Approved,1,2026-02-16
+93,C0130,Hayathnagar,spare,48,59,,449,Approved,1,2026-02-16
+94,C0217,Abdullapurmet,spare,21,124,,699,Approved,1,2026-02-16
+95,C0217,Abdullapurmet,service,21,,Essential,4499,Approved,1,2026-02-17
+96,C0149,Vanasthalipuram,service,10,,Comprehensive,4799,Approved,0,2026-02-17
+97,C0045,Ibrahimpatnam,service,13,,Essential,3499,Rejected,0,2026-02-17
+98,C0391,Abdullapurmet,service,19,,Comprehensive,9599,Approved,1,2026-02-18
+99,C0204,Ibrahimpatnam,spare,4,427,,3499,Approved,1,2026-02-18
+100,C0093,Abdullapurmet,spare,38,167,,3299,Rejected,0,2026-02-18
+101,C0229,Ramoji Film City,service,4,,Essential,3499,Approved,1,2026-02-20
+102,C0254,LB Nagar,spare,5,431,,4499,Approved,1,2026-02-21
+103,C0068,Abdullapurmet,service,27,,Comprehensive,5599,Approved,0,2026-02-21
+104,C0135,Choutuppal,service,55,,Essential,2999,Approved,1,2026-02-21
+105,C0013,Ibrahimpatnam,service,55,,Premium Care,6899,Approved,1,2026-02-21
+106,C0296,Hayathnagar,service,58,,Comprehensive,5599,Approved,1,2026-02-23
+107,C0284,Uppal,spare,5,219,,3199,Approved,1,2026-02-23
+108,C0279,Ramoji Film City,spare,26,302,,899,Approved,0,2026-02-24
+109,C0052,LB Nagar,service,33,,Premium Care,10349,Approved,1,2026-02-25
+110,C0009,Choutuppal,spare,3,2,,949,Rejected,0,2026-02-25
+111,C0167,LB Nagar,service,55,,Essential,2999,Approved,1,2026-02-25
+112,C0020,Hayathnagar,spare,26,28,,1549,Approved,1,2026-02-26
+113,C0252,Choutuppal,service,3,,Premium Care,6899,Approved,0,2026-02-26
+114,C0191,Ramoji Film City,service,2,,Comprehensive,7199,Approved,1,2026-02-26
+115,C0355,LB Nagar,spare,13,250,,699,Rejected,0,2026-02-27
+116,C0069,Vanasthalipuram,service,6,,Essential,3499,Approved,1,2026-02-28
+117,C0031,Abdullapurmet,service,40,,Comprehensive,9599,Approved,1,2026-02-28
+118,C0256,Vanasthalipuram,spare,2,75,,599,Approved,1,2026-02-28
+119,C0274,Hayathnagar,service,5,,Comprehensive,5599,Approved,1,2026-02-28
+120,C0353,Hayathnagar,spare,19,473,,7849,Approved,1,2026-02-28
+121,C0035,LB Nagar,service,13,,Comprehensive,5599,Approved,1,2026-03-01
+122,C0160,Ibrahimpatnam,service,8,,Essential,4499,Approved,1,2026-03-02
+123,C0017,LB Nagar,service,8,,Premium Care,10349,Approved,0,2026-03-02
+124,C0026,LB Nagar,service,7,,Essential,3499,Approved,1,2026-03-02
+125,C0006,Ramoji Film City,service,27,,Premium Care,8049,Approved,1,2026-03-03
+126,C0120,Abdullapurmet,service,27,,Comprehensive,5599,Approved,1,2026-03-03
+127,C0253,Abdullapurmet,service,7,,Comprehensive,5599,Approved,1,2026-03-03
+128,C0229,Ramoji Film City,service,4,,Essential,3499,Approved,1,2026-03-03
+129,C0069,Vanasthalipuram,spare,6,4,,1199,Approved,1,2026-03-04
+130,C0052,LB Nagar,spare,33,332,,4149,Approved,1,2026-03-04
+131,C0089,Abdullapurmet,spare,46,365,,7199,Approved,1,2026-03-05
+132,C0330,Abdullapurmet,service,27,,Comprehensive,5599,Approved,1,2026-03-05
+133,C0051,Vanasthalipuram,service,3,,Comprehensive,4799,Approved,1,2026-03-05
+134,C0297,LB Nagar,spare,23,289,,5999,Rejected,0,2026-03-06
+135,C0025,Ibrahimpatnam,spare,14,104,,2449,Approved,1,2026-03-06
+136,C0146,Ramoji Film City,service,19,,Premium Care,13799,Approved,1,2026-03-06
+137,C0406,LB Nagar,spare,19,273,,10499,Approved,1,2026-03-07
+138,C0008,Vanasthalipuram,service,6,,Comprehensive,5599,Approved,1,2026-03-07
+139,C0403,LB Nagar,service,19,,Comprehensive,9599,Approved,1,2026-03-08
+140,C0204,Ibrahimpatnam,spare,4,426,,6499,Approved,1,2026-03-08
+141,C0028,Abdullapurmet,service,16,,Essential,3499,Approved,1,2026-03-09
+142,C0336,Vanasthalipuram,spare,54,64,,1199,Approved,1,2026-03-10
+143,C0250,Hayathnagar,service,40,,Comprehensive,9599,Approved,1,2026-03-10
+144,C0362,Ibrahimpatnam,service,53,,Essential,2999,Approved,1,2026-03-11
+145,C0057,Ramoji Film City,spare,3,5,,349,Approved,0,2026-03-11
+146,C0372,Hayathnagar,spare,50,382,,699,Approved,1,2026-03-11
+147,C0179,Choutuppal,service,50,,Premium Care,8049,Approved,1,2026-03-11
+148,C0320,LB Nagar,service,12,,Essential,3499,Approved,1,2026-03-11
+149,C0015,Abdullapurmet,service,15,,Essential,2999,Approved,1,2026-03-12
+150,C0155,Ibrahimpatnam,spare,25,299,,3199,Approved,1,2026-03-12
+151,C0324,LB Nagar,service,57,,Comprehensive,7199,Approved,1,2026-03-12
+152,C0135,Choutuppal,service,55,,Essential,2999,Approved,1,2026-03-12
+153,C0018,Vanasthalipuram,service,38,,Essential,5999,Rejected,0,2026-03-12
+154,C0146,Ramoji Film City,service,19,,Comprehensive,9599,Approved,1,2026-03-13
+155,C0346,Hayathnagar,service,9,,Essential,2999,Approved,1,2026-03-13
+156,C0054,Choutuppal,service,53,,Comprehensive,4799,Approved,1,2026-03-13
+157,C0127,Abdullapurmet,service,1,,Essential,3499,Approved,1,2026-03-13
+158,C0104,Ramoji Film City,service,34,,Comprehensive,5599,Approved,1,2026-03-14
+159,C0065,Hayathnagar,spare,4,215,,3199,Approved,1,2026-03-14
+160,C0119,Ramoji Film City,spare,26,302,,899,Approved,0,2026-03-14
+161,C0390,Ibrahimpatnam,service,19,,Essential,5999,Approved,1,2026-03-14
+162,C0227,LB Nagar,service,33,,Essential,4499,Approved,1,2026-03-15
+163,C0354,Vanasthalipuram,service,24,,Comprehensive,9599,Approved,1,2026-03-16
+164,C0111,Vanasthalipuram,service,4,,Premium Care,8049,Approved,1,2026-03-16
+165,C0232,Choutuppal,spare,9,235,,2549,Approved,1,2026-03-17
+166,C0068,Abdullapurmet,service,27,,Essential,3499,Approved,1,2026-03-17
+167,C0289,Hayathnagar,service,23,,Essential,3499,Approved,1,2026-03-17
+168,C0126,LB Nagar,service,33,,Comprehensive,7199,Approved,1,2026-03-18
+169,C0016,LB Nagar,spare,9,442,,2799,Approved,1,2026-03-18
+170,C0376,Ramoji Film City,spare,12,451,,3499,Approved,1,2026-03-18
+171,C0309,LB Nagar,service,13,,Essential,3499,Rejected,0,2026-03-19
+172,C0195,LB Nagar,service,8,,Comprehensive,7199,Approved,1,2026-03-19
+173,C0137,Ibrahimpatnam,service,26,,Premium Care,10349,Approved,1,2026-03-19
+174,C0357,Abdullapurmet,service,3,,Comprehensive,4799,Approved,1,2026-03-19
+175,C0185,Hayathnagar,service,1,,Essential,3499,Approved,1,2026-03-19
+176,C0066,Ramoji Film City,spare,21,43,,799,Approved,1,2026-03-19
+177,C0066,Ramoji Film City,service,21,,Essential,4499,Approved,1,2026-03-20
+178,C0350,Hayathnagar,spare,3,1,,299,Rejected,0,2026-03-21
+179,C0388,Hayathnagar,service,44,,Essential,2499,Approved,1,2026-03-22
+180,C0295,Hayathnagar,spare,37,13,,449,Approved,0,2026-03-23
+181,C0176,Vanasthalipuram,spare,33,514,,4549,Approved,0,2026-03-23
+182,C0139,Ramoji Film City,spare,10,1,,299,Approved,1,2026-03-24
+183,C0111,Vanasthalipuram,service,4,,Essential,3499,Approved,0,2026-03-25
+184,C0379,Hayathnagar,spare,3,6,,1199,Approved,0,2026-03-25
+185,C0019,Abdullapurmet,service,21,,Essential,4499,Approved,1,2026-03-25
+186,C0332,Abdullapurmet,spare,23,485,,4499,Approved,1,2026-03-25
+187,C0322,Uppal,service,6,,Premium Care,8049,Approved,1,2026-03-25
+188,C0122,Choutuppal,spare,7,225,,5999,Approved,1,2026-03-25
+189,C0344,Vanasthalipuram,service,23,,Premium Care,8049,Approved,0,2026-03-25
+190,C0367,LB Nagar,service,37,,Essential,4499,Rejected,0,2026-03-26
+191,C0055,Abdullapurmet,service,13,,Premium Care,8049,Approved,1,2026-03-27
+192,C0194,Abdullapurmet,service,33,,Essential,4499,Approved,1,2026-03-27
+193,C0046,LB Nagar,service,7,,Essential,3499,Approved,1,2026-03-28
+194,C0295,Hayathnagar,service,37,,Comprehensive,7199,Approved,1,2026-03-28
+195,C0160,Ibrahimpatnam,service,8,,Essential,4499,Approved,1,2026-03-28
+196,C0419,LB Nagar,service,9,,Premium Care,6899,Approved,1,2026-03-28
+197,C0255,Vanasthalipuram,service,7,,Comprehensive,5599,Approved,1,2026-03-30
+198,C0107,Vanasthalipuram,service,39,,Essential,5999,Approved,1,2026-03-31
+199,C0019,Abdullapurmet,service,21,,Essential,4499,Approved,1,2026-04-01
+200,C0359,Uppal,service,7,,Premium Care,8049,Approved,1,2026-04-01
+201,C0275,Hayathnagar,service,37,,Essential,4499,Approved,1,2026-04-01
+202,C0087,Abdullapurmet,spare,26,30,,2099,Approved,1,2026-04-01
+203,C0271,LB Nagar,service,1,,Comprehensive,5599,Approved,0,2026-04-01
+204,C0384,Abdullapurmet,service,1,,Essential,3499,Approved,0,2026-04-01
+205,C0310,Hayathnagar,service,1,,Premium Care,8049,Approved,1,2026-04-01
+206,C0368,Vanasthalipuram,spare,13,103,,549,Approved,1,2026-04-01
+207,C0027,LB Nagar,service,46,,Essential,2499,Rejected,0,2026-04-02
+208,C0299,Ramoji Film City,service,55,,Essential,2999,Approved,1,2026-04-02
+209,C0179,Choutuppal,service,50,,Essential,3499,Approved,0,2026-04-02
+210,C0047,Choutuppal,spare,15,109,,449,Approved,1,2026-04-02
+211,C0144,Ibrahimpatnam,service,8,,Essential,4499,Approved,1,2026-04-02
+212,C0417,LB Nagar,service,35,,Comprehensive,7199,Approved,1,2026-04-03
+213,C0163,LB Nagar,service,52,,Essential,4499,Approved,1,2026-04-03
+214,C0215,Choutuppal,spare,16,33,,349,Approved,1,2026-04-03
+215,C0282,Hayathnagar,service,17,,Premium Care,13799,Approved,1,2026-04-03
+216,C0074,LB Nagar,spare,8,232,,4149,Approved,1,2026-04-03
+217,C0212,Vanasthalipuram,service,11,,Essential,4499,Approved,1,2026-04-03
+218,C0196,Uppal,service,10,,Comprehensive,4799,Approved,1,2026-04-03
+219,C0234,Hayathnagar,service,23,,Comprehensive,5599,Approved,1,2026-04-04
+220,C0159,Hayathnagar,service,13,,Essential,3499,Approved,1,2026-04-04
+221,C0206,Abdullapurmet,service,24,,Essential,5999,Approved,1,2026-04-04
+222,C0026,LB Nagar,service,7,,Essential,3499,Approved,0,2026-04-04
+223,C0290,Hayathnagar,service,13,,Comprehensive,5599,Approved,1,2026-04-05
+224,C0271,LB Nagar,spare,1,204,,3199,Approved,1,2026-04-06
+225,C0016,LB Nagar,service,9,,Comprehensive,4799,Approved,1,2026-04-06
+226,C0398,Vanasthalipuram,service,2,,Essential,4499,Approved,1,2026-04-06
+227,C0417,LB Nagar,spare,35,27,,449,Rejected,0,2026-04-06
+228,C0167,LB Nagar,service,55,,Essential,2999,Approved,1,2026-04-07
+229,C0015,Abdullapurmet,service,15,,Essential,2999,Approved,1,2026-04-07
+230,C0007,Vanasthalipuram,service,29,,Essential,3499,Approved,1,2026-04-07
+231,C0343,LB Nagar,service,54,,Essential,3499,Approved,1,2026-04-09
+232,C0300,Choutuppal,service,3,,Essential,2999,Approved,1,2026-04-09
+233,C0116,LB Nagar,spare,7,85,,549,Approved,1,2026-04-10
+234,C0371,Abdullapurmet,service,13,,Essential,3499,Approved,1,2026-04-10
+235,C0175,LB Nagar,service,19,,Essential,5999,Approved,1,2026-04-10
+236,C0241,Choutuppal,service,43,,Essential,4499,Approved,1,2026-04-10
+237,C0273,Ramoji Film City,service,7,,Comprehensive,5599,Approved,1,2026-04-10
+238,C0139,Ramoji Film City,service,10,,Essential,2999,Approved,1,2026-04-11
+239,C0383,LB Nagar,spare,57,184,,599,Rejected,0,2026-04-12
+240,C0174,Vanasthalipuram,service,10,,Premium Care,6899,Approved,1,2026-04-12
+241,C0295,Hayathnagar,service,37,,Comprehensive,7199,Approved,1,2026-04-13
+242,C0413,Abdullapurmet,service,4,,Essential,3499,Approved,0,2026-04-13
+243,C0284,Uppal,spare,5,6,,1199,Approved,1,2026-04-13
+244,C0192,Hayathnagar,service,9,,Comprehensive,4799,Approved,1,2026-04-14
+245,C0239,Hayathnagar,spare,25,299,,3199,Approved,1,2026-04-15
+246,C0300,Choutuppal,service,3,,Essential,2999,Approved,1,2026-04-15
+247,C0167,LB Nagar,service,55,,Comprehensive,4799,Approved,1,2026-04-16
+248,C0280,LB Nagar,service,8,,Comprehensive,7199,Approved,1,2026-04-16
+249,C0256,Vanasthalipuram,spare,2,76,,699,Approved,1,2026-04-17
+250,C0237,LB Nagar,service,13,,Essential,3499,Approved,1,2026-04-17
+251,C0315,Abdullapurmet,service,1,,Essential,3499,Approved,1,2026-04-17
+252,C0276,Abdullapurmet,service,6,,Essential,3499,Approved,0,2026-04-17
+253,C0060,Ibrahimpatnam,service,21,,Comprehensive,7199,Approved,0,2026-04-18
+254,C0211,Ramoji Film City,service,38,,Premium Care,13799,Approved,1,2026-04-18
+255,C0387,Abdullapurmet,spare,2,207,,4149,Approved,1,2026-04-20
+256,C0363,Hayathnagar,service,27,,Essential,3499,Approved,1,2026-04-20
+257,C0029,Abdullapurmet,service,6,,Comprehensive,5599,Approved,1,2026-04-20
+258,C0019,Abdullapurmet,spare,21,479,,5849,Approved,0,2026-04-20
+259,C0300,Choutuppal,spare,3,5,,349,Approved,1,2026-04-21
+260,C0120,Abdullapurmet,service,27,,Essential,3499,Approved,1,2026-04-21
+261,C0266,Uppal,service,57,,Essential,4499,Approved,1,2026-04-21
+262,C0215,Choutuppal,service,16,,Essential,3499,Approved,1,2026-04-21
+263,C0371,Abdullapurmet,service,13,,Essential,3499,Approved,1,2026-04-21
+264,C0011,Vanasthalipuram,service,26,,Premium Care,10349,Approved,0,2026-04-21
+265,C0002,Choutuppal,service,15,,Comprehensive,4799,Approved,1,2026-04-21
+266,C0074,LB Nagar,spare,8,12,,1549,Rejected,0,2026-04-22
+267,C0037,LB Nagar,service,19,,Essential,5999,Approved,1,2026-04-22
+268,C0370,Vanasthalipuram,service,21,,Comprehensive,7199,Approved,1,2026-04-22
+269,C0054,Choutuppal,service,53,,Comprehensive,4799,Approved,1,2026-04-22
+270,C0303,Ibrahimpatnam,service,33,,Comprehensive,7199,Rejected,0,2026-04-22
+271,C0108,Ramoji Film City,spare,12,98,,1899,Approved,1,2026-04-23
+272,C0010,Choutuppal,service,13,,Essential,3499,Approved,1,2026-04-23
+273,C0116,LB Nagar,service,7,,Essential,3499,Approved,1,2026-04-23
+274,C0108,Ramoji Film City,spare,12,34,,1199,Approved,1,2026-04-24
+275,C0393,Choutuppal,service,26,,Essential,4499,Approved,1,2026-04-24
+276,C0044,LB Nagar,service,13,,Comprehensive,5599,Approved,1,2026-04-24
+277,C0130,Hayathnagar,service,48,,Essential,4499,Approved,1,2026-04-24
+278,C0081,Hayathnagar,service,9,,Essential,2999,Rejected,0,2026-04-25
+279,C0044,LB Nagar,service,13,,Comprehensive,5599,Approved,1,2026-04-25
+280,C0051,Vanasthalipuram,service,3,,Premium Care,6899,Approved,1,2026-04-25
+281,C0166,Abdullapurmet,spare,25,489,,6499,Approved,1,2026-04-27
+282,C0275,Hayathnagar,spare,37,527,,5849,Approved,1,2026-04-28
+283,C0090,Choutuppal,service,19,,Comprehensive,9599,Approved,1,2026-04-29
+284,C0355,LB Nagar,spare,13,103,,549,Approved,1,2026-04-29
+285,C0133,Hayathnagar,spare,46,367,,3849,Approved,1,2026-05-01
+286,C0049,Choutuppal,service,43,,Essential,4499,Approved,0,2026-05-01
+287,C0155,Ibrahimpatnam,service,25,,Essential,3499,Approved,1,2026-05-01
+288,C0353,Hayathnagar,spare,19,116,,3299,Approved,1,2026-05-01
+289,C0175,LB Nagar,spare,19,276,,5599,Approved,1,2026-05-01
+290,C0074,LB Nagar,spare,8,438,,8449,Approved,1,2026-05-02
+291,C0113,Vanasthalipuram,service,3,,Essential,2999,Approved,1,2026-05-02
+292,C0043,Vanasthalipuram,spare,25,298,,699,Approved,1,2026-05-02
+293,C0259,LB Nagar,spare,6,222,,699,Rejected,0,2026-05-03
+294,C0407,Abdullapurmet,service,6,,Essential,3499,Approved,1,2026-05-04
+295,C0166,Abdullapurmet,spare,25,299,,3199,Rejected,0,2026-05-04
+296,C0098,Abdullapurmet,service,12,,Essential,3499,Approved,1,2026-05-04
+297,C0140,Abdullapurmet,service,12,,Essential,3499,Approved,1,2026-05-05
+298,C0126,LB Nagar,spare,33,138,,599,Approved,1,2026-05-05
+299,C0261,Vanasthalipuram,service,8,,Essential,4499,Approved,1,2026-05-05
+300,C0159,Hayathnagar,spare,13,40,,1799,Approved,1,2026-05-06
+301,C0220,Hayathnagar,service,30,,Essential,4499,Approved,1,2026-05-06
+302,C0271,LB Nagar,service,1,,Comprehensive,5599,Approved,1,2026-05-06
+303,C0284,Uppal,spare,5,82,,549,Approved,1,2026-05-07
+304,C0146,Ramoji Film City,service,19,,Premium Care,13799,Approved,1,2026-05-07
+305,C0257,Abdullapurmet,spare,19,273,,10499,Approved,1,2026-05-07
+306,C0404,LB Nagar,service,19,,Essential,5999,Approved,1,2026-05-08
+307,C0062,Vanasthalipuram,spare,6,433,,3499,Approved,1,2026-05-08
+308,C0392,Uppal,service,52,,Essential,4499,Approved,1,2026-05-08
+309,C0033,Hayathnagar,spare,13,101,,1899,Approved,1,2026-05-08
+310,C0156,Hayathnagar,service,26,,Comprehensive,7199,Approved,1,2026-05-08
+311,C0051,Vanasthalipuram,service,3,,Essential,2999,Approved,1,2026-05-08
+312,C0006,Ramoji Film City,service,27,,Essential,3499,Approved,1,2026-05-08
+313,C0304,Hayathnagar,service,5,,Essential,3499,Approved,1,2026-05-09
+314,C0122,Choutuppal,service,7,,Essential,3499,Rejected,0,2026-05-10
+315,C0196,Uppal,spare,10,1,,299,Approved,1,2026-05-11
+316,C0382,Abdullapurmet,service,3,,Essential,2999,Approved,1,2026-05-11
+317,C0328,Vanasthalipuram,service,50,,Essential,3499,Approved,1,2026-05-11
+318,C0241,Choutuppal,service,43,,Essential,4499,Approved,0,2026-05-11
+319,C0330,Abdullapurmet,service,27,,Premium Care,8049,Approved,0,2026-05-11
+320,C0370,Vanasthalipuram,service,21,,Comprehensive,7199,Approved,1,2026-05-12
+321,C0160,Ibrahimpatnam,service,8,,Comprehensive,7199,Approved,1,2026-05-12
+322,C0205,Ibrahimpatnam,service,16,,Comprehensive,5599,Approved,1,2026-05-13
+323,C0012,Hayathnagar,service,5,,Essential,3499,Approved,1,2026-05-14
+324,C0296,Hayathnagar,spare,58,416,,3199,Approved,1,2026-05-14
+325,C0067,LB Nagar,service,50,,Premium Care,8049,Approved,1,2026-05-14
+326,C0224,Abdullapurmet,service,12,,Essential,3499,Approved,1,2026-05-14
+327,C0135,Choutuppal,service,55,,Essential,2999,Approved,1,2026-05-14
+328,C0404,LB Nagar,spare,19,472,,6099,Approved,1,2026-05-15
+329,C0277,Abdullapurmet,service,12,,Essential,3499,Approved,1,2026-05-15
+330,C0146,Ramoji Film City,service,19,,Essential,5999,Approved,1,2026-05-15
+331,C0090,Choutuppal,service,19,,Comprehensive,9599,Approved,1,2026-05-16
+332,C0134,LB Nagar,service,6,,Premium Care,8049,Approved,1,2026-05-18
+333,C0254,LB Nagar,spare,5,217,,5999,Approved,1,2026-05-18
+334,C0338,Hayathnagar,spare,7,227,,3199,Approved,1,2026-05-18
+335,C0111,Vanasthalipuram,service,4,,Premium Care,8049,Approved,1,2026-05-19
+336,C0398,Vanasthalipuram,spare,2,76,,699,Approved,0,2026-05-19
+337,C0038,Hayathnagar,service,25,,Comprehensive,5599,Approved,1,2026-05-19
+338,C0159,Hayathnagar,spare,13,102,,449,Approved,1,2026-05-19
+339,C0390,Ibrahimpatnam,spare,19,276,,5599,Approved,1,2026-05-19
+340,C0419,LB Nagar,service,9,,Essential,2999,Approved,1,2026-05-20
+341,C0019,Abdullapurmet,service,21,,Premium Care,10349,Approved,1,2026-05-20
+342,C0161,Choutuppal,service,21,,Essential,4499,Approved,1,2026-05-20
+343,C0385,Choutuppal,spare,7,227,,3199,Approved,1,2026-05-20
+344,C0405,Hayathnagar,spare,2,12,,1549,Rejected,0,2026-05-20
+345,C0066,Ramoji Film City,service,21,,Comprehensive,7199,Approved,0,2026-05-20
+346,C0407,Abdullapurmet,service,6,,Comprehensive,5599,Approved,1,2026-05-21
+347,C0013,Ibrahimpatnam,service,55,,Essential,2999,Approved,0,2026-05-21
+348,C0404,LB Nagar,service,19,,Essential,5999,Approved,1,2026-05-22
+349,C0123,Hayathnagar,service,8,,Comprehensive,7199,Approved,1,2026-05-22
+350,C0059,Abdullapurmet,service,1,,Comprehensive,5599,Approved,0,2026-05-22
+351,C0104,Ramoji Film City,spare,34,159,,449,Approved,1,2026-05-22
+352,C0285,Abdullapurmet,service,38,,Essential,5999,Approved,1,2026-05-23
+353,C0335,Abdullapurmet,service,56,,Comprehensive,7199,Approved,1,2026-05-23
+354,C0171,Ibrahimpatnam,service,55,,Comprehensive,4799,Approved,1,2026-05-23
+355,C0287,LB Nagar,spare,38,528,,11349,Approved,0,2026-05-23
+356,C0204,Ibrahimpatnam,spare,4,215,,3199,Approved,1,2026-05-25
+357,C0047,Choutuppal,service,15,,Comprehensive,4799,Approved,1,2026-05-25
+358,C0190,LB Nagar,service,4,,Essential,3499,Approved,1,2026-05-25
+359,C0133,Hayathnagar,service,46,,Comprehensive,3999,Approved,1,2026-05-26
+360,C0391,Abdullapurmet,service,19,,Premium Care,13799,Approved,0,2026-05-26
+361,C0227,LB Nagar,spare,33,31,,799,Approved,1,2026-05-26
+362,C0314,Abdullapurmet,service,27,,Comprehensive,5599,Approved,1,2026-05-26
+363,C0280,LB Nagar,service,8,,Essential,4499,Approved,1,2026-05-27
+364,C0274,Hayathnagar,service,5,,Comprehensive,5599,Approved,1,2026-05-27
+365,C0408,Abdullapurmet,service,11,,Premium Care,10349,Approved,0,2026-05-27
+366,C0094,Ramoji Film City,service,18,,Premium Care,13799,Approved,1,2026-05-27
+367,C0246,LB Nagar,spare,1,72,,449,Approved,1,2026-05-27
+368,C0088,Abdullapurmet,service,12,,Premium Care,8049,Rejected,0,2026-05-27
+369,C0085,LB Nagar,spare,16,39,,599,Approved,1,2026-05-28
+370,C0351,Vanasthalipuram,spare,1,417,,6499,Approved,0,2026-05-28
+371,C0165,Hayathnagar,spare,30,318,,899,Approved,1,2026-05-28
+372,C0086,Vanasthalipuram,spare,9,9,,299,Approved,1,2026-05-28
+373,C0238,Vanasthalipuram,service,1,,Comprehensive,5599,Approved,1,2026-05-29
+374,C0074,LB Nagar,service,8,,Essential,4499,Approved,1,2026-05-29
+375,C0022,LB Nagar,service,21,,Comprehensive,7199,Approved,1,2026-05-29
+376,C0279,Ramoji Film City,spare,26,492,,8449,Approved,1,2026-05-29
+377,C0183,Abdullapurmet,service,27,,Premium Care,8049,Approved,1,2026-05-29
+378,C0035,LB Nagar,service,13,,Essential,3499,Approved,1,2026-05-29
+379,C0215,Choutuppal,service,16,,Essential,3499,Approved,1,2026-05-30
+380,C0151,Hayathnagar,service,21,,Essential,4499,Approved,1,2026-05-31
+381,C0187,Ibrahimpatnam,service,20,,Comprehensive,7199,Approved,1,2026-06-01
+382,C0024,Vanasthalipuram,spare,29,24,,1199,Approved,1,2026-06-01
+383,C0076,Abdullapurmet,spare,5,81,,449,Approved,1,2026-06-01
+384,C0394,Ibrahimpatnam,spare,16,33,,349,Approved,1,2026-06-01
+385,C0181,Vanasthalipuram,service,33,,Comprehensive,7199,Approved,1,2026-06-01
+386,C0240,Ibrahimpatnam,service,26,,Essential,4499,Approved,1,2026-06-01
+387,C0243,Hayathnagar,spare,19,274,,1199,Approved,1,2026-06-01
+388,C0141,Hayathnagar,service,26,,Essential,4499,Approved,1,2026-06-02
+389,C0111,Vanasthalipuram,service,4,,Comprehensive,5599,Approved,1,2026-06-02
+390,C0238,Vanasthalipuram,service,1,,Essential,3499,Approved,1,2026-06-02
+391,C0049,Choutuppal,service,43,,Essential,4499,Approved,1,2026-06-02
+392,C0259,LB Nagar,service,6,,Essential,3499,Approved,1,2026-06-02
+393,C0227,LB Nagar,spare,33,139,,699,Rejected,0,2026-06-03
+394,C0002,Choutuppal,spare,15,33,,349,Approved,0,2026-06-03
+395,C0396,Vanasthalipuram,service,53,,Comprehensive,4799,Approved,1,2026-06-03
+396,C0327,LB Nagar,service,23,,Essential,3499,Approved,1,2026-06-03
+397,C0147,Vanasthalipuram,spare,3,424,,2799,Rejected,0,2026-06-03
+398,C0328,Vanasthalipuram,service,50,,Essential,3499,Approved,1,2026-06-03
+399,C0052,LB Nagar,service,33,,Essential,4499,Approved,1,2026-06-04
+400,C0407,Abdullapurmet,service,6,,Comprehensive,5599,Approved,1,2026-06-04
+401,C0085,LB Nagar,service,16,,Essential,3499,Approved,1,2026-06-05
+402,C0315,Abdullapurmet,service,1,,Essential,3499,Approved,1,2026-06-06
+403,C0237,LB Nagar,spare,13,453,,6499,Approved,1,2026-06-06
+404,C0223,Choutuppal,service,27,,Comprehensive,5599,Approved,0,2026-06-06
+405,C0074,LB Nagar,service,8,,Premium Care,10349,Approved,1,2026-06-06
+406,C0094,Ramoji Film City,service,18,,Comprehensive,9599,Approved,1,2026-06-06
+407,C0410,LB Nagar,service,6,,Essential,3499,Approved,1,2026-06-06
+408,C0171,Ibrahimpatnam,service,55,,Comprehensive,4799,Approved,1,2026-06-06
+409,C0190,LB Nagar,service,4,,Premium Care,8049,Rejected,0,2026-06-07
+410,C0376,Ramoji Film City,service,12,,Essential,3499,Approved,1,2026-06-07
+411,C0251,Hayathnagar,service,1,,Premium Care,8049,Approved,1,2026-06-08
+412,C0037,LB Nagar,service,19,,Comprehensive,9599,Approved,1,2026-06-08
+413,C0091,Ramoji Film City,service,13,,Comprehensive,5599,Approved,1,2026-06-08
+414,C0115,Hayathnagar,spare,5,431,,4499,Approved,1,2026-06-08
+415,C0060,Ibrahimpatnam,service,21,,Comprehensive,7199,Approved,1,2026-06-08
+416,C0157,Abdullapurmet,service,7,,Comprehensive,5599,Approved,1,2026-06-09
+417,C0124,Abdullapurmet,service,7,,Comprehensive,5599,Approved,1,2026-06-09
+418,C0180,Vanasthalipuram,service,37,,Essential,4499,Approved,1,2026-06-09
+419,C0183,Abdullapurmet,service,27,,Comprehensive,5599,Approved,1,2026-06-09
+420,C0068,Abdullapurmet,spare,27,497,,4499,Approved,0,2026-06-09
+421,C0298,LB Nagar,service,4,,Essential,3499,Approved,1,2026-06-10
+422,C0189,Vanasthalipuram,spare,16,462,,6499,Approved,1,2026-06-10
+423,C0182,Hayathnagar,service,2,,Essential,4499,Approved,1,2026-06-10
+424,C0331,Vanasthalipuram,service,2,,Premium Care,10349,Rejected,0,2026-06-10
+425,C0067,LB Nagar,service,50,,Comprehensive,5599,Approved,1,2026-06-10
+426,C0302,Abdullapurmet,spare,25,489,,6499,Approved,0,2026-06-10
+427,C0164,Vanasthalipuram,spare,7,227,,3199,Approved,1,2026-06-10
+428,C0186,Vanasthalipuram,service,37,,Essential,4499,Approved,1,2026-06-10
+429,C0026,LB Nagar,spare,7,225,,5999,Approved,1,2026-06-10
+430,C0312,Ramoji Film City,service,13,,Comprehensive,5599,Approved,1,2026-06-11
+431,C0044,LB Nagar,service,13,,Essential,3499,Approved,1,2026-06-11
+432,C0105,Choutuppal,spare,34,334,,699,Approved,1,2026-06-11
+433,C0110,Hayathnagar,spare,52,391,,4149,Rejected,0,2026-06-11
+434,C0274,Hayathnagar,service,5,,Comprehensive,5599,Approved,1,2026-06-12
+435,C0027,LB Nagar,service,46,,Essential,2499,Approved,1,2026-06-12
+436,C0145,Hayathnagar,service,19,,Essential,5999,Approved,1,2026-06-12
+437,C0081,Hayathnagar,spare,9,9,,299,Approved,1,2026-06-13
+438,C0170,Hayathnagar,service,43,,Essential,4499,Approved,0,2026-06-13
+439,C0418,Vanasthalipuram,spare,26,494,,5849,Approved,1,2026-06-13
+440,C0365,Vanasthalipuram,service,42,,Essential,3499,Approved,1,2026-06-13
+441,C0164,Vanasthalipuram,service,7,,Essential,3499,Approved,1,2026-06-15
+442,C0043,Vanasthalipuram,spare,25,299,,3199,Approved,1,2026-06-15
+443,C0100,LB Nagar,spare,7,85,,549,Approved,1,2026-06-15
+444,C0208,Abdullapurmet,service,6,,Comprehensive,5599,Approved,1,2026-06-15
+445,C0255,Vanasthalipuram,spare,7,226,,699,Approved,1,2026-06-16
+446,C0180,Vanasthalipuram,service,37,,Comprehensive,7199,Approved,1,2026-06-16
+447,C0025,Ibrahimpatnam,spare,14,255,,4149,Approved,1,2026-06-16
+448,C0221,LB Nagar,service,9,,Essential,2999,Approved,1,2026-06-16
+449,C0060,Ibrahimpatnam,service,21,,Essential,4499,Approved,1,2026-06-17
+450,C0240,Ibrahimpatnam,service,26,,Essential,4499,Approved,1,2026-06-17
+451,C0149,Vanasthalipuram,spare,10,238,,549,Approved,1,2026-06-17
+452,C0130,Hayathnagar,service,48,,Essential,4499,Approved,1,2026-06-17
+453,C0089,Abdullapurmet,service,46,,Essential,2499,Approved,1,2026-06-18
+454,C0226,Hayathnagar,service,26,,Comprehensive,7199,Approved,1,2026-06-18
+455,C0308,Vanasthalipuram,service,4,,Essential,3499,Approved,0,2026-06-18
+456,C0101,LB Nagar,service,33,,Essential,4499,Approved,1,2026-06-18
+457,C0267,Vanasthalipuram,service,44,,Premium Care,5749,Approved,1,2026-06-18
+458,C0087,Abdullapurmet,service,26,,Essential,4499,Approved,0,2026-06-18
+459,C0094,Ramoji Film City,spare,18,270,,1199,Approved,1,2026-06-18
+460,C0005,LB Nagar,spare,33,330,,899,Rejected,0,2026-06-19
+461,C0344,Vanasthalipuram,spare,23,129,,449,Approved,1,2026-06-20
+462,C0121,LB Nagar,service,23,,Premium Care,8049,Rejected,0,2026-06-20
+463,C0007,Vanasthalipuram,spare,29,503,,4499,Rejected,0,2026-06-20
+464,C0339,LB Nagar,spare,1,7,,349,Approved,1,2026-06-20
+465,C0183,Abdullapurmet,spare,27,23,,349,Approved,1,2026-06-21
+466,C0004,LB Nagar,service,21,,Essential,4499,Approved,1,2026-06-21
+467,C0188,Uppal,spare,11,97,,699,Approved,1,2026-06-21
+468,C0369,Ramoji Film City,service,12,,Comprehensive,5599,Approved,1,2026-06-22
+469,C0394,Ibrahimpatnam,service,16,,Essential,3499,Approved,1,2026-06-22
+470,C0030,Vanasthalipuram,service,1,,Essential,3499,Approved,1,2026-06-22
+471,C0225,Hayathnagar,service,34,,Essential,3499,Approved,1,2026-06-22
+472,C0356,Ibrahimpatnam,service,1,,Essential,3499,Approved,1,2026-06-22
+473,C0139,Ramoji Film City,service,10,,Essential,2999,Approved,1,2026-06-23
+474,C0193,Vanasthalipuram,service,1,,Comprehensive,5599,Approved,1,2026-06-23
+475,C0187,Ibrahimpatnam,service,20,,Essential,4499,Approved,1,2026-06-23
+476,C0372,Hayathnagar,service,50,,Essential,3499,Approved,1,2026-06-23
+477,C0328,Vanasthalipuram,service,50,,Premium Care,8049,Approved,1,2026-06-24
+478,C0065,Hayathnagar,service,4,,Essential,3499,Approved,1,2026-06-24
+479,C0377,Vanasthalipuram,service,1,,Essential,3499,Approved,1,2026-06-24
+480,C0203,LB Nagar,spare,5,217,,5999,Approved,1,2026-06-24
+481,C0137,Ibrahimpatnam,service,26,,Comprehensive,7199,Approved,1,2026-06-24
+482,C0181,Vanasthalipuram,service,33,,Essential,4499,Approved,1,2026-06-24
+483,C0103,Abdullapurmet,service,13,,Essential,3499,Approved,1,2026-06-24
+484,C0075,LB Nagar,spare,34,24,,1199,Approved,1,2026-06-24
+485,C0107,Vanasthalipuram,service,39,,Premium Care,13799,Approved,1,2026-06-25
+486,C0194,Abdullapurmet,service,33,,Essential,4499,Approved,0,2026-06-25
+487,C0135,Choutuppal,service,55,,Premium Care,6899,Approved,1,2026-06-25
+488,C0163,LB Nagar,service,52,,Essential,4499,Approved,1,2026-06-26
+489,C0339,LB Nagar,service,1,,Essential,3499,Approved,1,2026-06-26
+490,C0387,Abdullapurmet,service,2,,Comprehensive,7199,Approved,1,2026-06-26
+491,C0320,LB Nagar,service,12,,Comprehensive,5599,Approved,1,2026-06-26
+492,C0221,LB Nagar,spare,9,9,,299,Approved,0,2026-06-26
+493,C0036,Uppal,service,47,,Comprehensive,5599,Approved,1,2026-06-26
+494,C0065,Hayathnagar,service,4,,Essential,3499,Rejected,0,2026-06-26
+495,C0184,Uppal,service,27,,Premium Care,8049,Approved,1,2026-06-27
+496,C0257,Abdullapurmet,service,19,,Comprehensive,9599,Approved,1,2026-06-27
+497,C0374,Hayathnagar,spare,4,428,,4499,Approved,1,2026-06-27
+498,C0332,Abdullapurmet,service,23,,Essential,3499,Approved,1,2026-06-27
+499,C0125,Ibrahimpatnam,service,12,,Premium Care,8049,Approved,1,2026-06-27
+500,C0382,Abdullapurmet,service,3,,Essential,2999,Approved,1,2026-06-27
+501,C0053,Uppal,service,13,,Essential,3499,Approved,1,2026-06-27
+502,C0090,Choutuppal,service,19,,Essential,5999,Approved,1,2026-06-27
+503,C0015,Abdullapurmet,service,15,,Comprehensive,4799,Rejected,0,2026-06-28
+504,C0328,Vanasthalipuram,service,50,,Premium Care,8049,Approved,1,2026-06-28
+505,C0163,LB Nagar,service,52,,Comprehensive,7199,Approved,1,2026-06-28
+506,C0266,Uppal,spare,57,586,,4549,Approved,1,2026-06-29
+507,C0265,Ramoji Film City,spare,5,431,,4499,Approved,1,2026-06-29
+508,C0397,Abdullapurmet,service,54,,Comprehensive,5599,Approved,1,2026-06-29
+509,C0294,LB Nagar,service,13,,Essential,3499,Approved,0,2026-06-29
+510,C0024,Vanasthalipuram,service,29,,Essential,3499,Approved,1,2026-06-30
+511,C0343,LB Nagar,service,54,,Premium Care,8049,Approved,1,2026-06-30
+512,C0324,LB Nagar,service,57,,Premium Care,10349,Approved,1,2026-06-30
+513,C0254,LB Nagar,service,5,,Essential,3499,Approved,1,2026-06-30
+514,C0210,LB Nagar,spare,56,59,,449,Approved,1,2026-07-01
+515,C0239,Hayathnagar,service,25,,Essential,3499,Approved,1,2026-07-01
+516,C0209,Abdullapurmet,service,23,,Premium Care,8049,Approved,0,2026-07-01
+517,C0132,Vanasthalipuram,service,25,,Essential,3499,Approved,1,2026-07-01
+518,C0359,Uppal,service,7,,Essential,3499,Approved,0,2026-07-01
+519,C0111,Vanasthalipuram,spare,4,72,,449,Rejected,0,2026-07-01
+520,C0400,Abdullapurmet,service,23,,Comprehensive,5599,Approved,1,2026-07-01
+521,C0263,Abdullapurmet,service,19,,Essential,5999,Approved,1,2026-07-01
+522,C0316,Vanasthalipuram,service,21,,Essential,4499,Approved,1,2026-07-01
+523,C0233,Abdullapurmet,service,13,,Essential,3499,Approved,1,2026-07-02
+524,C0080,LB Nagar,spare,1,7,,349,Approved,0,2026-07-02
+525,C0224,Abdullapurmet,service,12,,Essential,3499,Approved,1,2026-07-02
+526,C0129,Vanasthalipuram,service,26,,Premium Care,10349,Approved,1,2026-07-02
+527,C0201,Uppal,service,55,,Essential,2999,Approved,1,2026-07-02
+528,C0249,LB Nagar,service,33,,Essential,4499,Approved,1,2026-07-02
+529,C0065,Hayathnagar,service,4,,Comprehensive,5599,Approved,1,2026-07-02
+530,C0261,Vanasthalipuram,spare,8,12,,1549,Rejected,0,2026-07-02
+531,C0030,Vanasthalipuram,service,1,,Comprehensive,5599,Approved,1,2026-07-03
+532,C0348,Choutuppal,service,9,,Essential,2999,Approved,1,2026-07-03
+533,C0359,Uppal,service,7,,Essential,3499,Approved,1,2026-07-03
+534,C0157,Abdullapurmet,service,7,,Comprehensive,5599,Approved,1,2026-07-03
+535,C0042,Abdullapurmet,service,7,,Essential,3499,Approved,1,2026-07-03
+536,C0145,Hayathnagar,service,19,,Essential,5999,Approved,1,2026-07-03
+537,C0355,LB Nagar,spare,13,251,,3199,Approved,1,2026-07-03
+538,C0084,Abdullapurmet,service,34,,Essential,3499,Approved,1,2026-07-04
+539,C0152,Hayathnagar,spare,11,244,,4149,Approved,0,2026-07-04
+540,C0037,LB Nagar,service,19,,Comprehensive,9599,Approved,1,2026-07-04
+541,C0061,Ramoji Film City,spare,2,420,,8449,Approved,1,2026-07-04
+542,C0147,Vanasthalipuram,spare,3,425,,3599,Approved,1,2026-07-04
+543,C0096,Choutuppal,spare,4,427,,3499,Rejected,0,2026-07-04
+544,C0093,Abdullapurmet,service,38,,Comprehensive,9599,Approved,1,2026-07-04
+545,C0317,Hayathnagar,service,34,,Essential,3499,Rejected,0,2026-07-04
+546,C0082,Abdullapurmet,service,9,,Premium Care,6899,Approved,1,2026-07-04
+547,C0165,Hayathnagar,spare,30,320,,4149,Rejected,0,2026-07-05
+548,C0417,LB Nagar,service,35,,Essential,4499,Approved,1,2026-07-05
+549,C0254,LB Nagar,service,5,,Comprehensive,5599,Approved,1,2026-07-06
+550,C0373,LB Nagar,spare,1,419,,4499,Approved,1,2026-07-06
+551,C0294,LB Nagar,service,13,,Comprehensive,5599,Approved,1,2026-07-06
+552,C0329,Ibrahimpatnam,spare,2,205,,7799,Approved,1,2026-07-06
+553,C0287,LB Nagar,spare,38,346,,1199,Approved,1,2026-07-06
+554,C0095,Ibrahimpatnam,service,16,,Essential,3499,Approved,1,2026-07-06
+555,C0213,Hayathnagar,service,24,,Comprehensive,9599,Approved,1,2026-07-07
+556,C0119,Ramoji Film City,spare,26,139,,699,Approved,0,2026-07-07
+557,C0375,Hayathnagar,service,17,,Essential,5999,Approved,1,2026-07-07
+558,C0301,Abdullapurmet,service,25,,Comprehensive,5599,Approved,1,2026-07-07
+559,C0046,LB Nagar,spare,7,84,,449,Approved,1,2026-07-07
+560,C0219,Hayathnagar,spare,14,255,,4149,Approved,1,2026-07-07
+561,C0269,Hayathnagar,service,22,,Comprehensive,9599,Approved,1,2026-07-07
+562,C0101,LB Nagar,service,33,,Comprehensive,7199,Approved,1,2026-07-07
+563,C0099,Hayathnagar,service,8,,Essential,4499,Approved,1,2026-07-07
+564,C0150,Abdullapurmet,spare,25,47,,349,Rejected,0,2026-07-07
+565,C0034,Vanasthalipuram,service,40,,Essential,5999,Approved,1,2026-07-08
+566,C0142,Ramoji Film City,spare,52,570,,8449,Approved,1,2026-07-08
+567,C0166,Abdullapurmet,service,25,,Essential,3499,Approved,1,2026-07-08
+568,C0163,LB Nagar,spare,52,55,,449,Approved,1,2026-07-09
+569,C0239,Hayathnagar,service,25,,Comprehensive,5599,Approved,1,2026-07-09
+570,C0181,Vanasthalipuram,service,33,,Premium Care,10349,Approved,1,2026-07-10
+571,C0061,Ramoji Film City,service,2,,Essential,4499,Approved,1,2026-07-10
+572,C0132,Vanasthalipuram,spare,25,489,,6499,Approved,1,2026-07-10
+573,C0178,Ibrahimpatnam,service,4,,Essential,3499,Rejected,0,2026-07-10
+574,C0351,Vanasthalipuram,spare,1,417,,6499,Rejected,0,2026-07-10
+575,C0093,Abdullapurmet,service,38,,Essential,5999,Approved,0,2026-07-10
+576,C0267,Vanasthalipuram,spare,44,547,,4199,Rejected,0,2026-07-11
+577,C0336,Vanasthalipuram,spare,54,397,,5999,Approved,1,2026-07-11
+578,C0021,Hayathnagar,service,12,,Essential,3499,Approved,1,2026-07-12
+579,C0065,Hayathnagar,service,4,,Essential,3499,Approved,1,2026-07-12
+580,C0200,Ibrahimpatnam,spare,34,31,,799,Approved,1,2026-07-13
+581,C0151,Hayathnagar,service,21,,Essential,4499,Approved,1,2026-07-13
+582,C0149,Vanasthalipuram,spare,10,93,,349,Approved,1,2026-07-13
+583,C0019,Abdullapurmet,service,21,,Comprehensive,7199,Approved,1,2026-07-13
+584,C0290,Hayathnagar,spare,13,101,,1899,Approved,1,2026-07-14
+585,C0390,Ibrahimpatnam,spare,19,274,,1199,Approved,1,2026-07-14
+586,C0036,Uppal,spare,47,183,,2449,Approved,1,2026-07-14
+587,C0134,LB Nagar,service,6,,Comprehensive,5599,Approved,1,2026-07-14
+588,C0383,LB Nagar,service,57,,Comprehensive,7199,Approved,1,2026-07-14
+589,C0015,Abdullapurmet,service,15,,Essential,2999,Approved,1,2026-07-15
+590,C0013,Ibrahimpatnam,service,55,,Essential,2999,Approved,0,2026-07-15
+591,C0247,Hayathnagar,service,6,,Essential,3499,Approved,1,2026-07-15
+592,C0192,Hayathnagar,service,9,,Essential,2999,Approved,1,2026-07-15
+593,C0040,Ibrahimpatnam,service,13,,Comprehensive,5599,Approved,1,2026-07-15
+594,C0117,Hayathnagar,spare,3,6,,1199,Approved,1,2026-07-15
+595,C0086,Vanasthalipuram,service,9,,Essential,2999,Approved,0,2026-07-15
+596,C0202,LB Nagar,service,4,,Essential,3499,Approved,1,2026-07-15
+597,C0050,Ibrahimpatnam,service,8,,Comprehensive,7199,Rejected,0,2026-07-15
+598,C0354,Vanasthalipuram,spare,24,295,,5599,Approved,1,2026-07-16
+599,C0150,Abdullapurmet,service,25,,Comprehensive,5599,Approved,1,2026-07-16
+600,C0034,Vanasthalipuram,spare,40,20,,2449,Approved,1,2026-07-16
+601,C0048,LB Nagar,service,34,,Essential,3499,Approved,1,2026-07-16
+602,C0182,Hayathnagar,service,2,,Comprehensive,7199,Approved,1,2026-07-16
+603,C0121,LB Nagar,service,23,,Comprehensive,5599,Approved,1,2026-07-17
+604,C0189,Vanasthalipuram,service,16,,Comprehensive,5599,Approved,1,2026-07-17
+605,C0273,Ramoji Film City,service,7,,Comprehensive,5599,Approved,1,2026-07-18
+606,C0055,Abdullapurmet,service,13,,Premium Care,8049,Approved,1,2026-07-18
+607,C0102,Hayathnagar,service,13,,Essential,3499,Approved,1,2026-07-18
+608,C0364,Hayathnagar,service,13,,Essential,3499,Approved,1,2026-07-18
+609,C0285,Abdullapurmet,spare,38,345,,10499,Approved,1,2026-07-19
+610,C0178,Ibrahimpatnam,service,4,,Comprehensive,5599,Approved,0,2026-07-20
+611,C0007,Vanasthalipuram,spare,29,314,,699,Rejected,0,2026-07-20
+612,C0380,Abdullapurmet,service,6,,Comprehensive,5599,Approved,1,2026-07-20
+613,C0281,LB Nagar,spare,2,74,,2449,Approved,1,2026-07-20
+614,C0093,Abdullapurmet,service,38,,Premium Care,13799,Approved,1,2026-07-20
+615,C0218,Abdullapurmet,service,33,,Comprehensive,7199,Rejected,0,2026-07-20
+616,C0398,Vanasthalipuram,service,2,,Essential,4499,Approved,1,2026-07-20
+617,C0299,Ramoji Film City,service,55,,Premium Care,6899,Approved,1,2026-07-21
+618,C0335,Abdullapurmet,spare,56,184,,599,Approved,1,2026-07-21
+619,C0031,Abdullapurmet,service,40,,Premium Care,13799,Approved,1,2026-07-21
+620,C0278,Vanasthalipuram,service,27,,Comprehensive,5599,Approved,1,2026-07-21
+621,C0109,Vanasthalipuram,service,37,,Essential,4499,Approved,1,2026-07-21
+622,C0263,Abdullapurmet,service,19,,Comprehensive,9599,Approved,1,2026-07-21
+623,C0096,Choutuppal,service,4,,Comprehensive,5599,Approved,1,2026-07-22
+624,C0137,Ibrahimpatnam,service,26,,Comprehensive,7199,Approved,1,2026-07-22
+625,C0113,Vanasthalipuram,service,3,,Comprehensive,4799,Approved,1,2026-07-22
+626,C0122,Choutuppal,service,7,,Comprehensive,5599,Approved,1,2026-07-22
+627,C0266,Uppal,service,57,,Essential,4499,Approved,1,2026-07-22
+628,C0009,Choutuppal,service,3,,Essential,2999,Approved,1,2026-07-22
+629,C0368,Vanasthalipuram,service,13,,Essential,3499,Approved,1,2026-07-22
+630,C0085,LB Nagar,spare,16,34,,1199,Approved,1,2026-07-23
+631,C0213,Hayathnagar,service,24,,Essential,5999,Approved,1,2026-07-23
+632,C0398,Vanasthalipuram,service,2,,Comprehensive,7199,Approved,1,2026-07-23
+633,C0132,Vanasthalipuram,service,25,,Premium Care,8049,Rejected,0,2026-07-23
+634,C0034,Vanasthalipuram,spare,40,173,,3299,Approved,1,2026-07-24
+635,C0288,Abdullapurmet,spare,11,13,,449,Rejected,0,2026-07-24
+636,C0012,Hayathnagar,service,5,,Essential,3499,Approved,1,2026-07-24
+637,C0124,Abdullapurmet,spare,7,83,,1899,Approved,1,2026-07-25
+638,C0213,Hayathnagar,service,24,,Essential,5999,Approved,1,2026-07-25
+639,C0095,Ibrahimpatnam,service,16,,Essential,3499,Approved,1,2026-07-25
+640,C0321,Abdullapurmet,service,36,,Comprehensive,5599,Approved,1,2026-07-25
+641,C0243,Hayathnagar,service,19,,Essential,5999,Approved,1,2026-07-25
+642,C0065,Hayathnagar,service,4,,Essential,3499,Approved,1,2026-07-25
+643,C0302,Abdullapurmet,spare,25,490,,3499,Approved,1,2026-07-27
+644,C0304,Hayathnagar,service,5,,Essential,3499,Approved,1,2026-07-27
+645,C0240,Ibrahimpatnam,service,26,,Essential,4499,Approved,1,2026-07-27
+646,C0047,Choutuppal,service,15,,Essential,2999,Approved,1,2026-07-27
+647,C0192,Hayathnagar,service,9,,Essential,2999,Approved,1,2026-07-27
+648,C0311,LB Nagar,service,10,,Essential,2999,Approved,0,2026-07-27
+649,C0198,Vanasthalipuram,service,1,,Essential,3499,Approved,1,2026-07-27
+650,C0376,Ramoji Film City,service,12,,Comprehensive,5599,Rejected,0,2026-07-27
+651,C0280,LB Nagar,service,8,,Essential,4499,Approved,1,2026-07-28
+652,C0021,Hayathnagar,service,12,,Comprehensive,5599,Approved,0,2026-07-28
+653,C0371,Abdullapurmet,service,13,,Essential,3499,Approved,1,2026-07-28
+654,C0038,Hayathnagar,service,25,,Premium Care,8049,Approved,1,2026-07-28
+655,C0392,Uppal,service,52,,Essential,4499,Approved,1,2026-07-28
+656,C0069,Vanasthalipuram,service,6,,Essential,3499,Approved,1,2026-07-29
+657,C0040,Ibrahimpatnam,service,13,,Comprehensive,5599,Rejected,0,2026-07-29
+658,C0126,LB Nagar,service,33,,Comprehensive,7199,Approved,1,2026-07-29
+659,C0082,Abdullapurmet,spare,9,233,,4799,Rejected,0,2026-07-29
+660,C0070,Choutuppal,service,52,,Comprehensive,7199,Approved,1,2026-07-29
+661,C0221,LB Nagar,spare,9,90,,349,Approved,1,2026-07-30
+662,C0081,Hayathnagar,service,9,,Comprehensive,4799,Approved,1,2026-07-30
+663,C0110,Hayathnagar,spare,52,390,,899,Approved,1,2026-07-30
+664,C0322,Uppal,service,6,,Comprehensive,5599,Approved,1,2026-07-30
+665,C0033,Hayathnagar,spare,13,251,,3199,Rejected,0,2026-07-30
+666,C0121,LB Nagar,service,23,,Premium Care,8049,Approved,1,2026-07-30
+667,C0309,LB Nagar,service,13,,Essential,3499,Approved,1,2026-07-31
+668,C0263,Abdullapurmet,service,19,,Essential,5999,Approved,1,2026-07-31
+669,C0159,Hayathnagar,service,13,,Comprehensive,5599,Approved,1,2026-07-31
+670,C0114,Vanasthalipuram,service,19,,Essential,5999,Approved,1,2026-07-31
+671,C0415,Ibrahimpatnam,service,3,,Premium Care,6899,Approved,1,2026-08-01
+672,C0380,Abdullapurmet,spare,6,433,,3499,Rejected,0,2026-08-01
+673,C0154,LB Nagar,service,3,,Comprehensive,4799,Approved,1,2026-08-01
+674,C0167,LB Nagar,service,55,,Comprehensive,4799,Approved,1,2026-08-01
+675,C0074,LB Nagar,service,8,,Essential,4499,Approved,1,2026-08-01
+676,C0076,Abdullapurmet,spare,5,5,,349,Approved,1,2026-08-02
+677,C0138,Ibrahimpatnam,service,11,,Premium Care,10349,Rejected,0,2026-08-02
+678,C0213,Hayathnagar,service,24,,Essential,5999,Approved,0,2026-08-02
+679,C0009,Choutuppal,spare,3,6,,1199,Approved,1,2026-08-03
+680,C0168,Vanasthalipuram,service,54,,Essential,3499,Approved,1,2026-08-03
+681,C0340,Choutuppal,service,40,,Essential,5999,Approved,1,2026-08-03
+682,C0013,Ibrahimpatnam,service,55,,Comprehensive,4799,Approved,1,2026-08-03
+683,C0180,Vanasthalipuram,service,37,,Comprehensive,7199,Rejected,0,2026-08-03
+684,C0220,Hayathnagar,service,30,,Comprehensive,7199,Approved,1,2026-08-04
+685,C0357,Abdullapurmet,service,3,,Essential,2999,Approved,1,2026-08-04
+686,C0115,Hayathnagar,service,5,,Comprehensive,5599,Rejected,0,2026-08-04
+687,C0162,Vanasthalipuram,service,19,,Essential,5999,Rejected,0,2026-08-05
+688,C0312,Ramoji Film City,service,13,,Essential,3499,Approved,1,2026-08-05
+689,C0036,Uppal,spare,47,185,,699,Approved,1,2026-08-06
+690,C0415,Ibrahimpatnam,service,3,,Comprehensive,4799,Approved,1,2026-08-06
+691,C0379,Hayathnagar,service,3,,Essential,2999,Approved,1,2026-08-06
+692,C0414,Ramoji Film City,service,9,,Essential,2999,Approved,1,2026-08-06
+693,C0247,Hayathnagar,service,6,,Essential,3499,Approved,1,2026-08-06
+694,C0197,Ramoji Film City,service,5,,Essential,3499,Approved,0,2026-08-07
+695,C0374,Hayathnagar,service,4,,Essential,3499,Approved,1,2026-08-07
+696,C0414,Ramoji Film City,service,9,,Premium Care,6899,Approved,1,2026-08-07
+697,C0228,Hayathnagar,service,34,,Essential,3499,Approved,1,2026-08-07
+698,C0106,Ibrahimpatnam,service,6,,Essential,3499,Approved,1,2026-08-07
+699,C0066,Ramoji Film City,service,21,,Essential,4499,Approved,1,2026-08-08
+700,C0190,LB Nagar,spare,4,426,,6499,Approved,1,2026-08-08
+701,C0107,Vanasthalipuram,service,39,,Premium Care,13799,Approved,1,2026-08-10
+702,C0270,Choutuppal,service,39,,Premium Care,13799,Approved,1,2026-08-10
+703,C0400,Abdullapurmet,service,23,,Essential,3499,Approved,1,2026-08-10
+704,C0117,Hayathnagar,service,3,,Comprehensive,4799,Approved,1,2026-08-10
+705,C0413,Abdullapurmet,service,4,,Premium Care,8049,Approved,1,2026-08-10
+706,C0017,LB Nagar,service,8,,Essential,4499,Approved,0,2026-08-10
+707,C0401,Abdullapurmet,spare,46,554,,5399,Approved,1,2026-08-10
+708,C0060,Ibrahimpatnam,service,21,,Comprehensive,7199,Approved,1,2026-08-11
+709,C0324,LB Nagar,spare,57,59,,449,Approved,1,2026-08-11
+710,C0238,Vanasthalipuram,service,1,,Premium Care,8049,Approved,1,2026-08-11
+711,C0155,Ibrahimpatnam,service,25,,Comprehensive,5599,Rejected,0,2026-08-11
+712,C0154,LB Nagar,service,3,,Comprehensive,4799,Approved,1,2026-08-12
+713,C0183,Abdullapurmet,service,27,,Essential,3499,Approved,0,2026-08-12
+714,C0182,Hayathnagar,service,2,,Comprehensive,7199,Approved,1,2026-08-12
+715,C0178,Ibrahimpatnam,spare,4,213,,5999,Approved,1,2026-08-12
+716,C0170,Hayathnagar,service,43,,Essential,4499,Approved,1,2026-08-13
+717,C0096,Choutuppal,service,4,,Comprehensive,5599,Approved,1,2026-08-13
+718,C0015,Abdullapurmet,service,15,,Essential,2999,Approved,1,2026-08-13
+719,C0358,LB Nagar,spare,2,74,,2449,Rejected,0,2026-08-13
+720,C0152,Hayathnagar,service,11,,Essential,4499,Approved,1,2026-08-14
+721,C0006,Ramoji Film City,service,27,,Essential,3499,Approved,1,2026-08-14
+722,C0249,LB Nagar,service,33,,Essential,4499,Approved,1,2026-08-14
+723,C0229,Ramoji Film City,service,4,,Premium Care,8049,Approved,1,2026-08-14
+724,C0411,Hayathnagar,service,14,,Essential,4499,Approved,1,2026-08-14
+725,C0111,Vanasthalipuram,service,4,,Comprehensive,5599,Approved,0,2026-08-15
+726,C0084,Abdullapurmet,spare,34,518,,4499,Approved,1,2026-08-15
+727,C0025,Ibrahimpatnam,spare,14,457,,4549,Approved,1,2026-08-15
+728,C0293,Choutuppal,spare,7,435,,6499,Approved,1,2026-08-15
+729,C0314,Abdullapurmet,spare,27,496,,3499,Approved,1,2026-08-16
+730,C0340,Choutuppal,service,40,,Essential,5999,Approved,1,2026-08-17
+731,C0177,Vanasthalipuram,spare,5,6,,1199,Approved,1,2026-08-17
+732,C0400,Abdullapurmet,service,23,,Essential,3499,Approved,0,2026-08-17
+733,C0373,LB Nagar,service,1,,Essential,3499,Approved,1,2026-08-17
+734,C0255,Vanasthalipuram,spare,7,226,,699,Approved,0,2026-08-17
+735,C0065,Hayathnagar,service,4,,Essential,3499,Approved,1,2026-08-17
+736,C0080,LB Nagar,service,1,,Essential,3499,Approved,1,2026-08-17
+737,C0246,LB Nagar,spare,1,418,,3499,Approved,1,2026-08-18
+738,C0185,Hayathnagar,service,1,,Essential,3499,Approved,1,2026-08-18
+739,C0281,LB Nagar,service,2,,Essential,4499,Approved,1,2026-08-18
+740,C0234,Hayathnagar,spare,23,128,,1899,Approved,1,2026-08-18
+741,C0038,Hayathnagar,service,25,,Premium Care,8049,Approved,1,2026-08-18
+742,C0085,LB Nagar,spare,16,111,,449,Approved,1,2026-08-18
+743,C0184,Uppal,spare,27,496,,3499,Approved,1,2026-08-18
+744,C0158,Hayathnagar,service,1,,Essential,3499,Approved,1,2026-08-19
+745,C0340,Choutuppal,spare,40,21,,599,Rejected,0,2026-08-19
+746,C0166,Abdullapurmet,spare,25,490,,3499,Approved,1,2026-08-19
+747,C0405,Hayathnagar,service,2,,Comprehensive,7199,Approved,1,2026-08-19
+748,C0112,LB Nagar,service,20,,Comprehensive,7199,Approved,1,2026-08-19
+749,C0085,LB Nagar,service,16,,Essential,3499,Approved,1,2026-08-19
+750,C0051,Vanasthalipuram,service,3,,Comprehensive,4799,Approved,1,2026-08-19
+751,C0336,Vanasthalipuram,service,54,,Comprehensive,5599,Approved,0,2026-08-20
+752,C0113,Vanasthalipuram,service,3,,Essential,2999,Approved,0,2026-08-20
+753,C0026,LB Nagar,service,7,,Essential,3499,Approved,1,2026-08-20
+754,C0168,Vanasthalipuram,service,54,,Essential,3499,Approved,1,2026-08-20
+755,C0404,LB Nagar,service,19,,Comprehensive,9599,Approved,1,2026-08-20
+756,C0066,Ramoji Film City,service,21,,Premium Care,10349,Approved,0,2026-08-20
+757,C0177,Vanasthalipuram,service,5,,Premium Care,8049,Approved,1,2026-08-21
+758,C0134,LB Nagar,service,6,,Comprehensive,5599,Approved,0,2026-08-21
+759,C0034,Vanasthalipuram,service,40,,Premium Care,13799,Approved,0,2026-08-21
+760,C0330,Abdullapurmet,spare,27,25,,349,Approved,1,2026-08-22
+761,C0406,LB Nagar,service,19,,Comprehensive,9599,Approved,1,2026-08-22
+762,C0370,Vanasthalipuram,spare,21,479,,5849,Approved,0,2026-08-22
+763,C0350,Hayathnagar,service,3,,Essential,2999,Approved,1,2026-08-23
+764,C0258,Hayathnagar,spare,3,210,,549,Approved,0,2026-08-24
+765,C0262,Vanasthalipuram,service,27,,Essential,3499,Approved,0,2026-08-24
+766,C0186,Vanasthalipuram,spare,37,97,,699,Approved,1,2026-08-24
+767,C0011,Vanasthalipuram,service,26,,Essential,4499,Approved,1,2026-08-24
+768,C0379,Hayathnagar,service,3,,Comprehensive,4799,Approved,1,2026-08-24
+769,C0119,Ramoji Film City,service,26,,Comprehensive,7199,Approved,1,2026-08-24
+770,C0302,Abdullapurmet,spare,25,298,,699,Rejected,0,2026-08-24
+771,C0223,Choutuppal,spare,27,140,,1899,Approved,0,2026-08-25
+772,C0335,Abdullapurmet,service,56,,Essential,4499,Approved,1,2026-08-25
+773,C0226,Hayathnagar,spare,26,302,,899,Approved,1,2026-08-25
+774,C0110,Hayathnagar,service,52,,Essential,4499,Approved,0,2026-08-25
+775,C0266,Uppal,spare,57,58,,1549,Approved,1,2026-08-25
+776,C0090,Choutuppal,service,19,,Essential,5999,Approved,1,2026-08-25
+777,C0097,LB Nagar,spare,11,241,,7799,Approved,1,2026-08-25
+778,C0197,Ramoji Film City,service,5,,Premium Care,8049,Approved,1,2026-08-25
+779,C0314,Abdullapurmet,service,27,,Comprehensive,5599,Approved,1,2026-08-26
+780,C0343,LB Nagar,service,54,,Essential,3499,Approved,1,2026-08-26
+781,C0040,Ibrahimpatnam,service,13,,Comprehensive,5599,Approved,1,2026-08-27
+782,C0262,Vanasthalipuram,service,27,,Comprehensive,5599,Approved,1,2026-08-27
+783,C0024,Vanasthalipuram,service,29,,Comprehensive,5599,Approved,1,2026-08-27
+784,C0309,LB Nagar,spare,13,455,,4499,Rejected,0,2026-08-27
+785,C0396,Vanasthalipuram,spare,53,395,,2549,Approved,1,2026-08-27
+786,C0079,Ramoji Film City,service,10,,Comprehensive,4799,Approved,1,2026-08-27
+787,C0029,Abdullapurmet,service,6,,Essential,3499,Approved,1,2026-08-27
+788,C0387,Abdullapurmet,service,2,,Essential,4499,Approved,1,2026-08-27
+789,C0089,Abdullapurmet,service,46,,Essential,2499,Approved,1,2026-08-28
+790,C0374,Hayathnagar,service,4,,Comprehensive,5599,Approved,1,2026-08-28
+791,C0155,Ibrahimpatnam,service,25,,Comprehensive,5599,Approved,1,2026-08-28
+792,C0390,Ibrahimpatnam,service,19,,Premium Care,13799,Approved,1,2026-08-28
+793,C0228,Hayathnagar,service,34,,Comprehensive,5599,Approved,1,2026-08-28
+794,C0387,Abdullapurmet,service,2,,Comprehensive,7199,Approved,1,2026-08-28
+795,C0409,Abdullapurmet,service,26,,Comprehensive,7199,Approved,1,2026-08-29
+796,C0387,Abdullapurmet,spare,2,76,,699,Approved,1,2026-08-29
+797,C0409,Abdullapurmet,service,26,,Comprehensive,7199,Approved,1,2026-08-29
+798,C0124,Abdullapurmet,service,7,,Essential,3499,Approved,0,2026-08-29
+799,C0397,Abdullapurmet,service,54,,Essential,3499,Approved,1,2026-08-29
+800,C0206,Abdullapurmet,service,24,,Premium Care,13799,Approved,1,2026-08-29
+801,C0397,Abdullapurmet,spare,54,197,,549,Approved,1,2026-08-30
+802,C0055,Abdullapurmet,service,13,,Essential,3499,Approved,1,2026-08-31
+803,C0250,Hayathnagar,service,40,,Comprehensive,9599,Approved,1,2026-08-31
+804,C0283,Hayathnagar,service,8,,Comprehensive,7199,Approved,1,2026-08-31
+805,C0279,Ramoji Film City,service,26,,Premium Care,10349,Approved,1,2026-08-31
+806,C0206,Abdullapurmet,spare,24,45,,599,Approved,1,2026-09-01
+807,C0223,Choutuppal,spare,27,25,,349,Approved,1,2026-09-02
+808,C0073,Ibrahimpatnam,spare,33,30,,2099,Rejected,0,2026-09-02
+809,C0404,LB Nagar,service,19,,Comprehensive,9599,Approved,1,2026-09-02
+810,C0255,Vanasthalipuram,service,7,,Essential,3499,Approved,1,2026-09-02
+811,C0281,LB Nagar,service,2,,Comprehensive,7199,Approved,1,2026-09-03
+812,C0210,LB Nagar,spare,56,405,,7799,Approved,1,2026-09-04
+813,C0146,Ramoji Film City,service,19,,Comprehensive,9599,Approved,0,2026-09-04
+814,C0411,Hayathnagar,service,14,,Premium Care,10349,Approved,1,2026-09-04
+815,C0140,Abdullapurmet,service,12,,Essential,3499,Approved,1,2026-09-04
+816,C0247,Hayathnagar,service,6,,Premium Care,8049,Rejected,0,2026-09-04
+817,C0149,Vanasthalipuram,spare,10,445,,2799,Approved,1,2026-09-05
+818,C0073,Ibrahimpatnam,service,33,,Essential,4499,Approved,1,2026-09-07
+819,C0205,Ibrahimpatnam,service,16,,Essential,3499,Approved,1,2026-09-08
+820,C0217,Abdullapurmet,service,21,,Premium Care,10349,Approved,1,2026-09-08
+821,C0056,LB Nagar,spare,7,436,,3499,Approved,0,2026-09-08
+822,C0363,Hayathnagar,service,27,,Comprehensive,5599,Approved,1,2026-09-08
+823,C0213,Hayathnagar,service,24,,Premium Care,13799,Approved,1,2026-09-09
+824,C0045,Ibrahimpatnam,service,13,,Essential,3499,Approved,1,2026-09-09
+825,C0264,LB Nagar,service,7,,Essential,3499,Approved,1,2026-09-09
+826,C0054,Choutuppal,spare,53,197,,549,Approved,1,2026-09-09
+827,C0172,Choutuppal,service,6,,Essential,3499,Approved,1,2026-09-09
+828,C0173,Hayathnagar,service,9,,Essential,2999,Approved,1,2026-09-10
+829,C0308,Vanasthalipuram,service,4,,Essential,3499,Approved,1,2026-09-11
+830,C0325,Choutuppal,service,12,,Essential,3499,Approved,1,2026-09-11
+831,C0037,LB Nagar,spare,19,274,,1199,Approved,1,2026-09-12
+832,C0169,Ibrahimpatnam,service,38,,Premium Care,13799,Approved,1,2026-09-12
+833,C0328,Vanasthalipuram,spare,50,565,,3499,Approved,1,2026-09-13
+834,C0124,Abdullapurmet,service,7,,Comprehensive,5599,Approved,1,2026-09-14
+835,C0096,Choutuppal,service,4,,Premium Care,8049,Approved,1,2026-09-14
+836,C0137,Ibrahimpatnam,service,26,,Essential,4499,Rejected,0,2026-09-14
+837,C0142,Ramoji Film City,service,52,,Premium Care,10349,Approved,1,2026-09-14
+838,C0187,Ibrahimpatnam,service,20,,Comprehensive,7199,Approved,1,2026-09-15
+839,C0205,Ibrahimpatnam,service,16,,Comprehensive,5599,Approved,1,2026-09-15
+840,C0053,Uppal,service,13,,Essential,3499,Rejected,0,2026-09-15
+841,C0338,Hayathnagar,service,7,,Comprehensive,5599,Approved,1,2026-09-15
+842,C0311,LB Nagar,service,10,,Comprehensive,4799,Approved,1,2026-09-15
+843,C0217,Abdullapurmet,spare,21,43,,799,Approved,1,2026-09-16
+844,C0109,Vanasthalipuram,service,37,,Comprehensive,7199,Approved,1,2026-09-16
+845,C0029,Abdullapurmet,service,6,,Essential,3499,Approved,1,2026-09-16
+846,C0365,Vanasthalipuram,spare,42,541,,3499,Rejected,0,2026-09-16
+847,C0165,Hayathnagar,service,30,,Comprehensive,7199,Approved,1,2026-09-16
+848,C0115,Hayathnagar,spare,5,430,,3499,Approved,1,2026-09-16
+849,C0160,Ibrahimpatnam,service,8,,Premium Care,10349,Approved,1,2026-09-16
+850,C0193,Vanasthalipuram,service,1,,Comprehensive,5599,Approved,1,2026-09-16
+851,C0228,Hayathnagar,service,34,,Essential,3499,Approved,1,2026-09-18
+852,C0214,Abdullapurmet,service,44,,Essential,2499,Approved,1,2026-09-18
+853,C0175,LB Nagar,service,19,,Essential,5999,Approved,1,2026-09-18
+854,C0152,Hayathnagar,service,11,,Comprehensive,7199,Approved,1,2026-09-19
+855,C0182,Hayathnagar,spare,2,205,,7799,Approved,1,2026-09-19
+856,C0001,LB Nagar,service,3,,Essential,2999,Approved,1,2026-09-19
+857,C0326,Uppal,service,26,,Comprehensive,7199,Approved,1,2026-09-19
+858,C0273,Ramoji Film City,spare,7,11,,449,Rejected,0,2026-09-20
+859,C0025,Ibrahimpatnam,service,14,,Essential,4499,Approved,1,2026-09-21
+860,C0149,Vanasthalipuram,service,10,,Premium Care,6899,Approved,1,2026-09-21
+861,C0411,Hayathnagar,service,14,,Essential,4499,Approved,1,2026-09-21
+862,C0380,Abdullapurmet,spare,6,433,,3499,Approved,1,2026-09-21
+863,C0274,Hayathnagar,service,5,,Essential,3499,Approved,1,2026-09-22
+864,C0094,Ramoji Film City,service,18,,Essential,5999,Approved,1,2026-09-22
+865,C0028,Abdullapurmet,spare,16,39,,599,Approved,1,2026-09-22
+866,C0200,Ibrahimpatnam,spare,34,25,,349,Rejected,0,2026-09-22
+867,C0153,Hayathnagar,service,12,,Essential,3499,Approved,1,2026-09-23
+868,C0220,Hayathnagar,spare,30,27,,449,Approved,1,2026-09-23
+869,C0192,Hayathnagar,service,9,,Essential,2999,Approved,1,2026-09-23
+870,C0246,LB Nagar,service,1,,Comprehensive,5599,Approved,1,2026-09-23
+871,C0163,LB Nagar,spare,52,389,,7799,Approved,1,2026-09-24
+872,C0200,Ibrahimpatnam,spare,34,517,,3499,Approved,1,2026-09-24
+873,C0093,Abdullapurmet,service,38,,Comprehensive,9599,Approved,1,2026-09-24
+874,C0405,Hayathnagar,service,2,,Essential,4499,Approved,1,2026-09-25
+875,C0391,Abdullapurmet,service,19,,Comprehensive,9599,Approved,1,2026-09-25
+876,C0054,Choutuppal,spare,53,195,,1899,Approved,1,2026-09-25
+877,C0262,Vanasthalipuram,service,27,,Premium Care,8049,Approved,1,2026-09-25
+878,C0189,Vanasthalipuram,spare,16,264,,3199,Approved,1,2026-09-25
+879,C0073,Ibrahimpatnam,service,33,,Comprehensive,7199,Approved,0,2026-09-26
+880,C0145,Hayathnagar,service,19,,Essential,5999,Approved,1,2026-09-26
+881,C0340,Choutuppal,service,40,,Comprehensive,9599,Approved,1,2026-09-26
+882,C0180,Vanasthalipuram,service,37,,Essential,4499,Rejected,0,2026-09-26
+883,C0291,LB Nagar,service,15,,Essential,2999,Approved,1,2026-09-27
+884,C0200,Ibrahimpatnam,service,34,,Essential,3499,Approved,1,2026-09-28
+885,C0042,Abdullapurmet,spare,7,225,,5999,Approved,0,2026-09-28
+886,C0306,Abdullapurmet,service,13,,Essential,3499,Approved,1,2026-09-28
+887,C0327,LB Nagar,service,23,,Comprehensive,5599,Approved,1,2026-09-28
+888,C0200,Ibrahimpatnam,spare,34,160,,549,Approved,1,2026-09-28
+889,C0136,Choutuppal,spare,26,302,,899,Approved,1,2026-09-28
+890,C0371,Abdullapurmet,spare,13,455,,4499,Approved,1,2026-09-29
+891,C0022,LB Nagar,spare,21,284,,4149,Rejected,0,2026-09-29
+892,C0284,Uppal,service,5,,Essential,3499,Approved,1,2026-09-29
+893,C0276,Abdullapurmet,service,6,,Essential,3499,Approved,1,2026-09-30
+894,C0183,Abdullapurmet,spare,27,496,,3499,Approved,1,2026-10-01
+895,C0328,Vanasthalipuram,spare,50,382,,699,Rejected,0,2026-10-01
+896,C0084,Abdullapurmet,service,34,,Comprehensive,5599,Approved,1,2026-10-01
+897,C0337,Ramoji Film City,service,44,,Premium Care,5749,Approved,1,2026-10-01
+898,C0069,Vanasthalipuram,service,6,,Comprehensive,5599,Approved,1,2026-10-01
+899,C0054,Choutuppal,service,53,,Essential,2999,Approved,1,2026-10-01
+900,C0381,LB Nagar,service,4,,Essential,3499,Approved,1,2026-10-02
+901,C0188,Uppal,service,11,,Premium Care,10349,Approved,1,2026-10-02
+902,C0003,Hayathnagar,service,3,,Essential,2999,Approved,1,2026-10-02
+903,C0369,Ramoji Film City,spare,12,452,,4499,Approved,1,2026-10-02
+904,C0025,Ibrahimpatnam,service,14,,Essential,4499,Rejected,0,2026-10-03
+905,C0208,Abdullapurmet,service,6,,Premium Care,8049,Approved,1,2026-10-03
+906,C0337,Ramoji Film City,service,44,,Premium Care,5749,Approved,1,2026-10-03
+907,C0216,LB Nagar,service,26,,Essential,4499,Approved,1,2026-10-03
+908,C0341,Abdullapurmet,spare,13,454,,3499,Approved,0,2026-10-03
+909,C0107,Vanasthalipuram,service,39,,Premium Care,13799,Approved,1,2026-10-04
+910,C0304,Hayathnagar,spare,5,220,,3199,Approved,1,2026-10-04
+911,C0191,Ramoji Film City,service,2,,Comprehensive,7199,Approved,1,2026-10-04
+912,C0221,LB Nagar,service,9,,Essential,2999,Approved,1,2026-10-05
+913,C0131,Vanasthalipuram,service,33,,Essential,4499,Approved,0,2026-10-05
+914,C0384,Abdullapurmet,spare,1,418,,3499,Approved,1,2026-10-05
+915,C0277,Abdullapurmet,service,12,,Comprehensive,5599,Approved,0,2026-10-05
+916,C0310,Hayathnagar,service,1,,Comprehensive,5599,Approved,1,2026-10-05
+917,C0185,Hayathnagar,service,1,,Essential,3499,Approved,1,2026-10-05
+918,C0399,Abdullapurmet,spare,7,435,,6499,Approved,1,2026-10-06
+919,C0339,LB Nagar,service,1,,Essential,3499,Approved,1,2026-10-06
+920,C0127,Abdullapurmet,spare,1,419,,4499,Approved,1,2026-10-06
+921,C0219,Hayathnagar,service,14,,Essential,4499,Approved,1,2026-10-06
+922,C0307,Abdullapurmet,spare,2,205,,7799,Approved,1,2026-10-07
+923,C0379,Hayathnagar,service,3,,Essential,2999,Approved,1,2026-10-07
+924,C0299,Ramoji Film City,spare,55,200,,449,Approved,1,2026-10-07
+925,C0108,Ramoji Film City,service,12,,Essential,3499,Approved,1,2026-10-07
+926,C0261,Vanasthalipuram,service,8,,Essential,4499,Approved,1,2026-10-08
+927,C0226,Hayathnagar,service,26,,Essential,4499,Rejected,0,2026-10-09
+928,C0336,Vanasthalipuram,service,54,,Essential,3499,Approved,0,2026-10-09
+929,C0406,LB Nagar,spare,19,473,,7849,Approved,1,2026-10-09
+930,C0153,Hayathnagar,service,12,,Essential,3499,Approved,1,2026-10-09
+931,C0177,Vanasthalipuram,service,5,,Comprehensive,5599,Approved,1,2026-10-09
+932,C0183,Abdullapurmet,service,27,,Essential,3499,Approved,0,2026-10-09
+933,C0354,Vanasthalipuram,spare,24,295,,5599,Approved,1,2026-10-10
+934,C0086,Vanasthalipuram,service,9,,Essential,2999,Approved,1,2026-10-10
+935,C0147,Vanasthalipuram,service,3,,Comprehensive,4799,Rejected,0,2026-10-10
+936,C0092,Vanasthalipuram,spare,5,5,,349,Approved,1,2026-10-10
+937,C0313,Hayathnagar,service,4,,Comprehensive,5599,Approved,1,2026-10-10
+938,C0200,Ibrahimpatnam,spare,34,517,,3499,Approved,1,2026-10-10
+939,C0021,Hayathnagar,spare,12,245,,5999,Rejected,0,2026-10-12
+940,C0075,LB Nagar,spare,34,516,,6499,Approved,1,2026-10-12
+941,C0112,LB Nagar,spare,20,279,,4149,Rejected,0,2026-10-12
+942,C0116,LB Nagar,service,7,,Premium Care,8049,Approved,1,2026-10-12
+943,C0258,Hayathnagar,service,3,,Essential,2999,Approved,1,2026-10-12
+944,C0315,Abdullapurmet,spare,1,71,,1899,Approved,1,2026-10-13
+945,C0031,Abdullapurmet,service,40,,Comprehensive,9599,Approved,1,2026-10-13
+946,C0093,Abdullapurmet,spare,38,169,,949,Rejected,0,2026-10-13
+947,C0412,Vanasthalipuram,service,7,,Essential,3499,Rejected,0,2026-10-13
+948,C0191,Ramoji Film City,spare,2,421,,4549,Approved,1,2026-10-14
+949,C0163,LB Nagar,service,52,,Essential,4499,Approved,1,2026-10-14
+950,C0295,Hayathnagar,service,37,,Premium Care,10349,Approved,1,2026-10-15
+951,C0352,Ibrahimpatnam,service,2,,Premium Care,10349,Approved,1,2026-10-15
+952,C0186,Vanasthalipuram,spare,37,527,,5849,Approved,1,2026-10-15
+953,C0279,Ramoji Film City,spare,26,138,,599,Rejected,0,2026-10-16
+954,C0293,Choutuppal,spare,7,12,,1549,Approved,1,2026-10-16
+955,C0349,LB Nagar,spare,17,265,,10499,Approved,1,2026-10-16
+956,C0047,Choutuppal,service,15,,Comprehensive,4799,Approved,1,2026-10-16
+957,C0013,Ibrahimpatnam,service,55,,Essential,2999,Approved,1,2026-10-16
+958,C0029,Abdullapurmet,service,6,,Comprehensive,5599,Approved,1,2026-10-16
+959,C0351,Vanasthalipuram,spare,1,417,,6499,Approved,1,2026-10-17
+960,C0227,LB Nagar,service,33,,Comprehensive,7199,Approved,1,2026-10-17
+961,C0163,LB Nagar,spare,52,193,,599,Rejected,0,2026-10-17
+962,C0069,Vanasthalipuram,service,6,,Comprehensive,5599,Approved,1,2026-10-17
+963,C0001,LB Nagar,spare,3,212,,2549,Approved,1,2026-10-17
+964,C0340,Choutuppal,service,40,,Essential,5999,Approved,1,2026-10-18
+965,C0253,Abdullapurmet,service,7,,Essential,3499,Approved,1,2026-10-19
+966,C0024,Vanasthalipuram,service,29,,Essential,3499,Rejected,0,2026-10-19
+967,C0370,Vanasthalipuram,spare,21,46,,2099,Approved,1,2026-10-19
+968,C0345,Vanasthalipuram,spare,47,185,,699,Approved,1,2026-10-19
+969,C0078,Hayathnagar,service,2,,Essential,4499,Approved,1,2026-10-20
+970,C0073,Ibrahimpatnam,spare,33,138,,599,Rejected,0,2026-10-20
+971,C0011,Vanasthalipuram,spare,26,304,,4149,Approved,1,2026-10-20
+972,C0146,Ramoji Film City,spare,19,473,,7849,Approved,1,2026-10-20
+973,C0286,Ibrahimpatnam,service,7,,Essential,3499,Approved,1,2026-10-21
+974,C0140,Abdullapurmet,spare,12,246,,699,Approved,1,2026-10-21
+975,C0265,Ramoji Film City,service,5,,Premium Care,8049,Approved,1,2026-10-21
+976,C0371,Abdullapurmet,service,13,,Comprehensive,5599,Approved,1,2026-10-21
+977,C0334,Ibrahimpatnam,spare,5,6,,1199,Approved,1,2026-10-21
+978,C0286,Ibrahimpatnam,service,7,,Essential,3499,Approved,1,2026-10-21
+979,C0153,Hayathnagar,service,12,,Essential,3499,Approved,1,2026-10-22
+980,C0328,Vanasthalipuram,service,50,,Comprehensive,5599,Rejected,0,2026-10-22
+981,C0190,LB Nagar,service,4,,Essential,3499,Approved,1,2026-10-22
+982,C0150,Abdullapurmet,service,25,,Comprehensive,5599,Approved,1,2026-10-22
+983,C0146,Ramoji Film City,service,19,,Comprehensive,9599,Approved,1,2026-10-22
+984,C0264,LB Nagar,service,7,,Essential,3499,Approved,1,2026-10-22
+985,C0402,LB Nagar,service,26,,Comprehensive,7199,Approved,0,2026-10-22
+986,C0337,Ramoji Film City,spare,44,359,,3849,Approved,1,2026-10-22
+987,C0071,Abdullapurmet,spare,14,254,,899,Rejected,0,2026-10-23
+988,C0055,Abdullapurmet,service,13,,Comprehensive,5599,Approved,1,2026-10-23
+989,C0154,LB Nagar,service,3,,Essential,2999,Approved,1,2026-10-23
+990,C0334,Ibrahimpatnam,spare,5,430,,3499,Approved,1,2026-10-24
+991,C0262,Vanasthalipuram,spare,27,307,,3199,Approved,1,2026-10-24
+992,C0024,Vanasthalipuram,service,29,,Essential,3499,Approved,1,2026-10-24
+993,C0071,Abdullapurmet,service,14,,Essential,4499,Approved,1,2026-10-24
+994,C0229,Ramoji Film City,service,4,,Essential,3499,Approved,1,2026-10-24
+995,C0014,Uppal,service,34,,Essential,3499,Approved,1,2026-10-24
+996,C0337,Ramoji Film City,service,44,,Essential,2499,Approved,0,2026-10-26
+997,C0202,LB Nagar,service,4,,Comprehensive,5599,Approved,1,2026-10-26
+998,C0338,Hayathnagar,service,7,,Comprehensive,5599,Approved,1,2026-10-26
+999,C0047,Choutuppal,spare,15,108,,349,Approved,1,2026-10-26
+1000,C0033,Hayathnagar,spare,13,251,,3199,Approved,1,2026-10-26
+1001,C0286,Ibrahimpatnam,spare,7,228,,3199,Approved,1,2026-10-27
+1002,C0035,LB Nagar,service,13,,Comprehensive,5599,Approved,1,2026-10-27
+1003,C0262,Vanasthalipuram,service,27,,Essential,3499,Approved,1,2026-10-27
+1004,C0046,LB Nagar,service,7,,Premium Care,8049,Approved,1,2026-10-27
+1005,C0146,Ramoji Film City,service,19,,Premium Care,13799,Rejected,0,2026-10-28
+1006,C0142,Ramoji Film City,service,52,,Essential,4499,Approved,0,2026-10-28
+1007,C0244,Hayathnagar,service,10,,Comprehensive,4799,Approved,1,2026-10-28
+1008,C0188,Uppal,service,11,,Comprehensive,7199,Approved,1,2026-10-28
+1009,C0058,LB Nagar,service,12,,Essential,3499,Rejected,0,2026-10-29
+1010,C0308,Vanasthalipuram,spare,4,215,,3199,Approved,1,2026-10-29
+1011,C0249,LB Nagar,service,33,,Essential,4499,Approved,1,2026-10-29
+1012,C0182,Hayathnagar,service,2,,Comprehensive,7199,Approved,1,2026-10-29
+1013,C0390,Ibrahimpatnam,service,19,,Comprehensive,9599,Approved,1,2026-10-29
+1014,C0024,Vanasthalipuram,service,29,,Essential,3499,Approved,1,2026-10-29
+1015,C0129,Vanasthalipuram,service,26,,Comprehensive,7199,Approved,1,2026-10-29
+1016,C0125,Ibrahimpatnam,spare,12,247,,3199,Approved,1,2026-10-29
+1017,C0102,Hayathnagar,service,13,,Comprehensive,5599,Approved,1,2026-10-30
+1018,C0399,Abdullapurmet,service,7,,Essential,3499,Approved,1,2026-10-30
+1019,C0059,Abdullapurmet,spare,1,417,,6499,Approved,1,2026-10-30
+1020,C0262,Vanasthalipuram,service,27,,Premium Care,8049,Approved,1,2026-10-30
+1021,C0244,Hayathnagar,spare,10,1,,299,Approved,1,2026-10-30
+1022,C0024,Vanasthalipuram,service,29,,Comprehensive,5599,Approved,1,2026-10-31
+1023,C0201,Uppal,service,55,,Essential,2999,Approved,1,2026-10-31
+1024,C0063,Ibrahimpatnam,service,29,,Essential,3499,Approved,1,2026-10-31
+1025,C0186,Vanasthalipuram,service,37,,Comprehensive,7199,Approved,1,2026-10-31
+1026,C0268,Hayathnagar,service,9,,Essential,2999,Approved,0,2026-11-01
+1027,C0198,Vanasthalipuram,service,1,,Essential,3499,Approved,0,2026-11-01
+1028,C0154,LB Nagar,service,3,,Essential,2999,Approved,1,2026-11-03
+1029,C0184,Uppal,service,27,,Comprehensive,5599,Approved,1,2026-11-04
+1030,C0303,Ibrahimpatnam,service,33,,Comprehensive,7199,Approved,1,2026-11-05
+1031,C0206,Abdullapurmet,service,24,,Essential,5999,Approved,1,2026-11-05
+1032,C0224,Abdullapurmet,spare,12,247,,3199,Rejected,0,2026-11-05
+1033,C0120,Abdullapurmet,service,27,,Comprehensive,5599,Approved,1,2026-11-05
+1034,C0313,Hayathnagar,service,4,,Essential,3499,Approved,1,2026-11-05
+1035,C0229,Ramoji Film City,spare,4,428,,4499,Approved,1,2026-11-05
+1036,C0220,Hayathnagar,service,30,,Essential,4499,Approved,1,2026-11-05
+1037,C0109,Vanasthalipuram,service,37,,Comprehensive,7199,Approved,1,2026-11-06
+1038,C0172,Choutuppal,service,6,,Essential,3499,Approved,1,2026-11-06
+1039,C0283,Hayathnagar,service,8,,Essential,4499,Approved,1,2026-11-06
+1040,C0257,Abdullapurmet,spare,19,118,,949,Approved,1,2026-11-06
+1041,C0174,Vanasthalipuram,service,10,,Essential,2999,Approved,1,2026-11-07
+1042,C0145,Hayathnagar,service,19,,Essential,5999,Approved,1,2026-11-07
+1043,C0402,LB Nagar,service,26,,Essential,4499,Approved,1,2026-11-07
+1044,C0191,Ramoji Film City,spare,2,12,,1549,Approved,0,2026-11-07
+1045,C0370,Vanasthalipuram,spare,21,479,,5849,Approved,1,2026-11-07
+1046,C0289,Hayathnagar,spare,23,130,,549,Approved,1,2026-11-08
+1047,C0272,Choutuppal,service,1,,Comprehensive,5599,Approved,1,2026-11-09
+1048,C0285,Abdullapurmet,spare,38,16,,2099,Approved,1,2026-11-09
+1049,C0234,Hayathnagar,service,23,,Comprehensive,5599,Approved,1,2026-11-09
+1050,C0212,Vanasthalipuram,service,11,,Comprehensive,7199,Approved,1,2026-11-09
+1051,C0198,Vanasthalipuram,spare,1,71,,1899,Approved,1,2026-11-09
+1052,C0127,Abdullapurmet,service,1,,Comprehensive,5599,Approved,1,2026-11-10
+1053,C0384,Abdullapurmet,service,1,,Essential,3499,Approved,1,2026-11-10
+1054,C0144,Ibrahimpatnam,service,8,,Essential,4499,Approved,0,2026-11-11
+1055,C0241,Choutuppal,service,43,,Essential,4499,Approved,0,2026-11-11
+1056,C0396,Vanasthalipuram,service,53,,Premium Care,6899,Approved,1,2026-11-11
+1057,C0247,Hayathnagar,service,6,,Comprehensive,5599,Approved,1,2026-11-11
+1058,C0017,LB Nagar,service,8,,Comprehensive,7199,Approved,0,2026-11-12
+1059,C0040,Ibrahimpatnam,service,13,,Premium Care,8049,Approved,1,2026-11-12
+1060,C0024,Vanasthalipuram,spare,29,24,,1199,Approved,1,2026-11-12
+1061,C0084,Abdullapurmet,spare,34,158,,1899,Approved,1,2026-11-12
+1062,C0312,Ramoji Film City,service,13,,Premium Care,8049,Approved,1,2026-11-13
+1063,C0206,Abdullapurmet,service,24,,Comprehensive,9599,Approved,1,2026-11-14
+1064,C0253,Abdullapurmet,service,7,,Premium Care,8049,Approved,1,2026-11-14
+1065,C0068,Abdullapurmet,service,27,,Comprehensive,5599,Approved,1,2026-11-15
+1066,C0384,Abdullapurmet,service,1,,Premium Care,8049,Approved,1,2026-11-16
+1067,C0348,Choutuppal,service,9,,Essential,2999,Approved,1,2026-11-16
+1068,C0225,Hayathnagar,service,34,,Essential,3499,Approved,1,2026-11-16
+1069,C0397,Abdullapurmet,spare,54,64,,1199,Rejected,0,2026-11-16
+1070,C0304,Hayathnagar,service,5,,Premium Care,8049,Approved,1,2026-11-17
+1071,C0144,Ibrahimpatnam,service,8,,Comprehensive,7199,Approved,1,2026-11-18
+1072,C0367,LB Nagar,service,37,,Comprehensive,7199,Approved,1,2026-11-18
+1073,C0245,Ramoji Film City,spare,46,367,,3849,Approved,1,2026-11-18
+1074,C0010,Choutuppal,service,13,,Comprehensive,5599,Approved,1,2026-11-19
+1075,C0262,Vanasthalipuram,service,27,,Premium Care,8049,Approved,1,2026-11-19
+1076,C0394,Ibrahimpatnam,service,16,,Essential,3499,Approved,1,2026-11-19
+1077,C0110,Hayathnagar,service,52,,Essential,4499,Rejected,0,2026-11-20
+1078,C0284,Uppal,service,5,,Comprehensive,5599,Approved,1,2026-11-20
+1079,C0201,Uppal,spare,55,199,,349,Approved,1,2026-11-20
+1080,C0312,Ramoji Film City,service,13,,Essential,3499,Rejected,0,2026-11-20
+1081,C0115,Hayathnagar,spare,5,218,,699,Approved,1,2026-11-20
+1082,C0277,Abdullapurmet,service,12,,Comprehensive,5599,Approved,0,2026-11-21
+1083,C0251,Hayathnagar,service,1,,Premium Care,8049,Approved,1,2026-11-21
+1084,C0223,Choutuppal,service,27,,Essential,3499,Approved,1,2026-11-22
+1085,C0211,Ramoji Film City,service,38,,Essential,5999,Approved,1,2026-11-23
+1086,C0165,Hayathnagar,spare,30,504,,8449,Approved,1,2026-11-23
+1087,C0381,LB Nagar,spare,4,215,,3199,Approved,1,2026-11-23
+1088,C0138,Ibrahimpatnam,spare,11,241,,7799,Approved,1,2026-11-23
+1089,C0066,Ramoji Film City,spare,21,281,,7799,Approved,1,2026-11-23
+1090,C0074,LB Nagar,service,8,,Essential,4499,Approved,0,2026-11-23
+1091,C0398,Vanasthalipuram,service,2,,Essential,4499,Approved,1,2026-11-23
+1092,C0226,Hayathnagar,service,26,,Essential,4499,Approved,1,2026-11-23
+1093,C0302,Abdullapurmet,spare,25,489,,6499,Approved,1,2026-11-24
+1094,C0348,Choutuppal,service,9,,Comprehensive,4799,Approved,1,2026-11-24
+1095,C0152,Hayathnagar,service,11,,Essential,4499,Approved,1,2026-11-24
+1096,C0284,Uppal,service,5,,Premium Care,8049,Approved,0,2026-11-24
+1097,C0200,Ibrahimpatnam,service,34,,Premium Care,8049,Approved,1,2026-11-25
+1098,C0208,Abdullapurmet,service,6,,Essential,3499,Approved,1,2026-11-25
+1099,C0033,Hayathnagar,spare,13,251,,3199,Approved,1,2026-11-25
+1100,C0261,Vanasthalipuram,spare,8,13,,449,Approved,1,2026-11-25
+1101,C0027,LB Nagar,service,46,,Comprehensive,3999,Approved,1,2026-11-25
+1102,C0252,Choutuppal,spare,3,423,,5199,Approved,1,2026-11-25
+1103,C0190,LB Nagar,spare,4,215,,3199,Approved,1,2026-11-26
+1104,C0285,Abdullapurmet,spare,38,346,,1199,Approved,1,2026-11-26
+1105,C0260,Abdullapurmet,service,22,,Comprehensive,9599,Rejected,0,2026-11-26
+1106,C0164,Vanasthalipuram,spare,7,227,,3199,Approved,1,2026-11-26
+1107,C0220,Hayathnagar,service,30,,Essential,4499,Approved,1,2026-11-26
+1108,C0250,Hayathnagar,service,40,,Comprehensive,9599,Approved,1,2026-11-26
+1109,C0148,Abdullapurmet,service,3,,Essential,2999,Approved,1,2026-11-26
+1110,C0022,LB Nagar,service,21,,Essential,4499,Approved,1,2026-11-27
+1111,C0093,Abdullapurmet,spare,38,16,,2099,Approved,1,2026-11-27
+1112,C0289,Hayathnagar,service,23,,Essential,3499,Approved,1,2026-11-27
+1113,C0074,LB Nagar,spare,8,231,,4149,Approved,1,2026-11-28
+1114,C0395,Ibrahimpatnam,service,51,,Comprehensive,7199,Approved,1,2026-11-29
+1115,C0269,Hayathnagar,spare,22,44,,2449,Approved,1,2026-11-29
+1116,C0160,Ibrahimpatnam,spare,8,11,,449,Approved,1,2026-11-30
+1117,C0011,Vanasthalipuram,spare,26,28,,1549,Approved,1,2026-11-30
+1118,C0417,LB Nagar,service,35,,Comprehensive,7199,Approved,0,2026-11-30
+1119,C0121,LB Nagar,service,23,,Premium Care,8049,Approved,1,2026-11-30
+1120,C0281,LB Nagar,service,2,,Comprehensive,7199,Approved,1,2026-12-01
+1121,C0401,Abdullapurmet,service,46,,Premium Care,5749,Approved,1,2026-12-01
+1122,C0383,LB Nagar,service,57,,Essential,4499,Approved,1,2026-12-01
+1123,C0027,LB Nagar,service,46,,Comprehensive,3999,Approved,1,2026-12-01
+1124,C0083,Vanasthalipuram,service,50,,Comprehensive,5599,Approved,1,2026-12-01
+1125,C0201,Uppal,service,55,,Essential,2999,Approved,1,2026-12-02
+1126,C0155,Ibrahimpatnam,service,25,,Comprehensive,5599,Approved,1,2026-12-02
+1127,C0095,Ibrahimpatnam,spare,16,464,,4499,Approved,1,2026-12-02
+1128,C0318,Abdullapurmet,spare,30,28,,1549,Approved,1,2026-12-02
+1129,C0352,Ibrahimpatnam,service,2,,Comprehensive,7199,Approved,1,2026-12-03
+1130,C0392,Uppal,spare,52,571,,4549,Approved,1,2026-12-03
+1131,C0048,LB Nagar,service,34,,Comprehensive,5599,Approved,1,2026-12-03
+1132,C0391,Abdullapurmet,service,19,,Comprehensive,9599,Approved,0,2026-12-03
+1133,C0123,Hayathnagar,spare,8,13,,449,Approved,0,2026-12-04
+1134,C0147,Vanasthalipuram,spare,3,2,,949,Approved,1,2026-12-04
+1135,C0203,LB Nagar,spare,5,430,,3499,Approved,1,2026-12-04
+1136,C0322,Uppal,spare,6,82,,549,Approved,1,2026-12-04
+1137,C0352,Ibrahimpatnam,spare,2,421,,4549,Approved,1,2026-12-04
+1138,C0263,Abdullapurmet,service,19,,Essential,5999,Approved,1,2026-12-04
+1139,C0223,Choutuppal,service,27,,Essential,3499,Approved,1,2026-12-04
+1140,C0184,Uppal,spare,27,31,,799,Approved,0,2026-12-05
+1141,C0146,Ramoji Film City,service,19,,Essential,5999,Approved,1,2026-12-05
+1142,C0314,Abdullapurmet,service,27,,Comprehensive,5599,Pending,0,2026-12-07
+1143,C0282,Hayathnagar,service,17,,Essential,5999,Approved,1,2026-12-07
+1144,C0189,Vanasthalipuram,service,16,,Comprehensive,5599,Approved,1,2026-12-07
+1145,C0173,Hayathnagar,spare,9,90,,349,Rejected,0,2026-12-07
+1146,C0099,Hayathnagar,spare,8,86,,2449,Approved,1,2026-12-08
+1147,C0025,Ibrahimpatnam,spare,14,256,,4149,Pending,0,2026-12-08
+1148,C0283,Hayathnagar,service,8,,Essential,4499,Approved,1,2026-12-08
+1149,C0237,LB Nagar,service,13,,Premium Care,8049,Approved,1,2026-12-08
+1150,C0163,LB Nagar,service,52,,Comprehensive,7199,Approved,1,2026-12-08
+1151,C0152,Hayathnagar,spare,11,14,,1549,Approved,1,2026-12-08
+1152,C0168,Vanasthalipuram,service,54,,Essential,3499,Approved,1,2026-12-09
+1153,C0073,Ibrahimpatnam,service,33,,Essential,4499,Approved,1,2026-12-09
+1154,C0310,Hayathnagar,spare,1,201,,5999,Approved,1,2026-12-09
+1155,C0088,Abdullapurmet,spare,12,247,,3199,Approved,1,2026-12-09
+1156,C0227,LB Nagar,service,33,,Essential,4499,Approved,1,2026-12-10
+1157,C0176,Vanasthalipuram,service,33,,Essential,4499,Approved,1,2026-12-10
+1158,C0204,Ibrahimpatnam,spare,4,213,,5999,Pending,0,2026-12-10
+1159,C0380,Abdullapurmet,service,6,,Essential,3499,Approved,1,2026-12-11
+1160,C0312,Ramoji Film City,service,13,,Comprehensive,5599,Pending,0,2026-12-11
+1161,C0033,Hayathnagar,spare,13,39,,599,Pending,0,2026-12-11
+1162,C0119,Ramoji Film City,service,26,,Comprehensive,7199,Approved,1,2026-12-11
+1163,C0254,LB Nagar,service,5,,Comprehensive,5599,Approved,1,2026-12-11
+1164,C0227,LB Nagar,spare,33,32,,2449,Pending,0,2026-12-12
+1165,C0236,Hayathnagar,service,3,,Essential,2999,Approved,1,2026-12-12
+1166,C0140,Abdullapurmet,service,12,,Premium Care,8049,Approved,1,2026-12-12
+1167,C0308,Vanasthalipuram,spare,4,215,,3199,Approved,1,2026-12-12
+1168,C0319,Choutuppal,service,5,,Premium Care,8049,Pending,0,2026-12-14
+1169,C0133,Hayathnagar,service,46,,Essential,2499,Approved,1,2026-12-14
+1170,C0319,Choutuppal,service,5,,Essential,3499,Approved,1,2026-12-14
+1171,C0130,Hayathnagar,service,48,,Comprehensive,7199,Pending,1,2026-12-14
+1172,C0243,Hayathnagar,service,19,,Essential,5999,Approved,1,2026-12-14
+1173,C0166,Abdullapurmet,service,25,,Premium Care,8049,Pending,0,2026-12-14
+1174,C0237,LB Nagar,service,13,,Essential,3499,Pending,0,2026-12-15
+1175,C0396,Vanasthalipuram,spare,53,196,,449,Approved,1,2026-12-15
+1176,C0193,Vanasthalipuram,spare,1,418,,3499,Pending,0,2026-12-15
+1177,C0286,Ibrahimpatnam,service,7,,Essential,3499,Approved,1,2026-12-15
+1178,C0332,Abdullapurmet,service,23,,Premium Care,8049,Approved,1,2026-12-16
+1179,C0398,Vanasthalipuram,service,2,,Essential,4499,Pending,1,2026-12-16
+1180,C0211,Ramoji Film City,service,38,,Premium Care,13799,Approved,0,2026-12-16
+1181,C0261,Vanasthalipuram,service,8,,Essential,4499,Approved,1,2026-12-16
+1182,C0251,Hayathnagar,service,1,,Essential,3499,Pending,0,2026-12-16
+1183,C0285,Abdullapurmet,spare,38,16,,2099,Pending,0,2026-12-16
+1184,C0329,Ibrahimpatnam,service,2,,Essential,4499,Pending,1,2026-12-16
+1185,C0359,Uppal,service,7,,Essential,3499,Pending,0,2026-12-16
+1186,C0063,Ibrahimpatnam,service,29,,Comprehensive,5599,Approved,1,2026-12-16
+1187,C0174,Vanasthalipuram,service,10,,Essential,2999,Approved,1,2026-12-16
+1188,C0094,Ramoji Film City,spare,18,115,,949,Pending,0,2026-12-16
+1189,C0203,LB Nagar,service,5,,Comprehensive,5599,Approved,1,2026-12-16
+1190,C0137,Ibrahimpatnam,spare,26,493,,4549,Approved,1,2026-12-17
+1191,C0009,Choutuppal,spare,3,425,,3599,Approved,1,2026-12-17
+1192,C0133,Hayathnagar,service,46,,Essential,2499,Approved,1,2026-12-18
+1193,C0239,Hayathnagar,service,25,,Comprehensive,5599,Pending,0,2026-12-18
+1194,C0369,Ramoji Film City,service,12,,Essential,3499,Approved,1,2026-12-18
+1195,C0248,LB Nagar,service,24,,Essential,5999,Approved,0,2026-12-18
+1196,C0275,Hayathnagar,service,37,,Comprehensive,7199,Approved,1,2026-12-19
+1197,C0373,LB Nagar,service,1,,Essential,3499,Approved,1,2026-12-19
+1198,C0226,Hayathnagar,spare,26,28,,1549,Approved,0,2026-12-19
+1199,C0268,Hayathnagar,service,9,,Comprehensive,4799,Approved,1,2026-12-19
+1200,C0213,Hayathnagar,service,24,,Comprehensive,9599,Pending,0,2026-12-20
