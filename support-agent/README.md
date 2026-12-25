@@ -187,7 +187,10 @@ was escalated.
 
 - `docker build -t turbocharged-support-agent .` (listens on 8100). Keep it off
   the public internet: only `server/` needs to reach it.
-- Use Postgres (`DATABASE_URL`) when running more than one replica.
+- The image runs one worker, which serves many chats at once. The default SQLite
+  file allows only that: several workers starting together fail with "database is
+  locked". Use Postgres (`DATABASE_URL`) for more than one replica or worker
+  (`WEB_CONCURRENCY=2`).
 - Put the API key and the three shared secrets in your platform's secret store,
   never in the image.
 - If a proxy sits between the browser and `server/`, turn off response
