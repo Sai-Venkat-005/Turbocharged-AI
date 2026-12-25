@@ -1,0 +1,54 @@
+{
+  "operation_id": "1d760258-1a8c-4dad-aa4a-e190fc43895b",
+  "deployment": "agent-bricks-turbo-insights",
+  "pid": 36083,
+  "started_at": "2026-12-23T18:28:40+00:00",
+  "phase": "Waiting for the agent to answer",
+  "phase_started_at": "2026-12-23T18:32:27+00:00",
+  "status": "succeeded",
+  "error": null,
+  "log": null,
+  "workspace": {
+    "host": "https://dbc-d34ae85c-4a9b.cloud.databricks.com",
+    "workspace_id": "7474644429401463"
+  },
+  "result": {
+    "deployment": "agent-bricks-turbo-insights",
+    "url": "https://agent-bricks-turbo-insights-7474644429401463.aws.databricksapps.com",
+    "ready": true,
+    "workspace_path": "/Workspace/Users/ksaivenkat625@gmail.com/agentbricks_deployments/agent-bricks-turbo-insights",
+    "env": {
+      "MLFLOW_TRACKING_URI": "databricks",
+      "MLFLOW_EXPERIMENT_ID": "1732264271825709",
+      "PIP_INDEX_URL": "https://pypi.org/simple/",
+      "UV_INDEX_URL": "https://pypi.org/simple/",
+      "UV_DEFAULT_INDEX": "https://pypi.org/simple/",
+      "DATABRICKS_AGENTBRICKS_RUNTIME_STORE_LAKEBASE_BRANCH": "projects/databricks-internal-custom-agents/branches/production",
+      "DATABRICKS_AGENTBRICKS_RUNTIME_STORE_DATABASE": "agent-bricks-turbo-insights",
+      "DATABRICKS_AGENTBRICKS_RUNTIME_STORE_USERNAME": "c8d52a3f-9716-40ad-9699-1bb46ddf1501",
+      "DATABRICKS_AGENTBRICKS_RUNTIME_STORE_SCHEMA": "databricks_agentkit_runtime"
+    },
+    "memory_store": null,
+    "session_store": null,
+    "trace_experiment_id": "1732264271825709",
+    "uc_trace_tables": [],
+    "trace_setup_error": null,
+    "trace_grant": "granted",
+    "trace_grant_error": null,
+    "store_grant": "skipped",
+    "store_grant_error": null,
+    "model_services": {},
+    "model_service_grant": null,
+    "model_service_grant_error": null,
+    "prompts": {},
+    "prompt_grant": null,
+    "prompt_grant_error": null,
+    "tool_access": {
+      "app_resources": 0,
+      "uc_grants": 0,
+      "workspace_grants": 0,
+      "direct_resources_only": true,
+      "uc_workspace_grants_additive": false
+    }
+  }
+}

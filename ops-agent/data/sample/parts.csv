@@ -1,0 +1,591 @@
+part_id,part_name,category,price
+1,Engine Oil Filter — Suzuki 1.0 K10C petrol,filters,299
+2,Spark Plug Set — Suzuki 1.0 K10C petrol,ignition,949
+3,Engine Oil Filter — Suzuki 1.0 K10C Boosterjet turbo-petrol,filters,349
+4,Spark Plug Set — Suzuki 1.0 K10C Boosterjet turbo-petrol,ignition,1199
+5,Engine Oil Filter — Suzuki 1.2 K12N DualJet petrol,filters,349
+6,Spark Plug Set — Suzuki 1.2 K12N DualJet petrol,ignition,1199
+7,Engine Oil Filter — Suzuki 1.2 Z12E petrol,filters,349
+8,Spark Plug Set — Suzuki 1.2 Z12E petrol,ignition,1199
+9,Engine Oil Filter — Suzuki 1.2 G12B petrol,filters,299
+10,Spark Plug Set — Suzuki 1.2 G12B petrol,ignition,949
+11,Engine Oil Filter — Suzuki 1.5 K15C petrol (mild hybrid),filters,449
+12,Spark Plug Set — Suzuki 1.5 K15C petrol (mild hybrid),ignition,1549
+13,Engine Oil Filter — Toyota 1.5 M15D strong hybrid,filters,449
+14,Spark Plug Set — Toyota 1.5 M15D strong hybrid,ignition,1549
+15,Engine Oil Filter — Toyota 2.0 M20A petrol / hybrid,filters,599
+16,Spark Plug Set — Toyota 2.0 M20A petrol / hybrid,ignition,2099
+17,Engine Oil Filter — Toyota 2.4 2GD-FTV diesel,filters,799
+18,Diesel Fuel Filter — Toyota 2.4 2GD-FTV diesel,filters,2449
+19,Engine Oil Filter — Toyota 2.8 1GD-FTV diesel,filters,799
+20,Diesel Fuel Filter — Toyota 2.8 1GD-FTV diesel,filters,2449
+21,Engine Oil Filter — Toyota 2.7 2TR-FE petrol,filters,599
+22,Spark Plug Set — Toyota 2.7 2TR-FE petrol,ignition,2099
+23,Engine Oil Filter — Hyundai/Kia 1.2 Kappa petrol,filters,349
+24,Spark Plug Set — Hyundai/Kia 1.2 Kappa petrol,ignition,1199
+25,Engine Oil Filter — Hyundai/Kia 1.0 T-GDi turbo-petrol,filters,349
+26,Spark Plug Set — Hyundai/Kia 1.0 T-GDi turbo-petrol,ignition,1199
+27,Engine Oil Filter — Hyundai/Kia 1.5 MPi petrol,filters,449
+28,Spark Plug Set — Hyundai/Kia 1.5 MPi petrol,ignition,1549
+29,Engine Oil Filter — Hyundai/Kia 1.5 T-GDi turbo-petrol,filters,599
+30,Spark Plug Set — Hyundai/Kia 1.5 T-GDi turbo-petrol,ignition,2099
+31,Engine Oil Filter — Hyundai/Kia 1.5 CRDi diesel,filters,799
+32,Diesel Fuel Filter — Hyundai/Kia 1.5 CRDi diesel,filters,2449
+33,Engine Oil Filter — Tata 1.2 Revotron petrol,filters,349
+34,Spark Plug Set — Tata 1.2 Revotron petrol,ignition,1199
+35,Engine Oil Filter — Tata 1.2 Revotron turbo-petrol,filters,349
+36,Spark Plug Set — Tata 1.2 Revotron turbo-petrol,ignition,1199
+37,Engine Oil Filter — Tata 1.5 Hyperion petrol,filters,449
+38,Spark Plug Set — Tata 1.5 Hyperion petrol,ignition,1549
+39,Engine Oil Filter — Tata 1.5 Revotorq / Kryojet diesel,filters,599
+40,Diesel Fuel Filter — Tata 1.5 Revotorq / Kryojet diesel,filters,1799
+41,Engine Oil Filter — Tata 2.0 Kryotec diesel,filters,799
+42,Diesel Fuel Filter — Tata 2.0 Kryotec diesel,filters,2449
+43,Engine Oil Filter — Mahindra 2.2 mHawk diesel,filters,799
+44,Diesel Fuel Filter — Mahindra 2.2 mHawk diesel,filters,2449
+45,Engine Oil Filter — Mahindra 2.0 mStallion turbo-petrol,filters,599
+46,Spark Plug Set — Mahindra 2.0 mStallion turbo-petrol,ignition,2099
+47,Engine Oil Filter — Mahindra 1.2 mStallion turbo-petrol,filters,349
+48,Spark Plug Set — Mahindra 1.2 mStallion turbo-petrol,ignition,1199
+49,Engine Oil Filter — Mahindra 1.5 turbo-diesel (XUV 3XO),filters,449
+50,Diesel Fuel Filter — Mahindra 1.5 turbo-diesel (XUV 3XO),filters,1399
+51,Engine Oil Filter — Mahindra 1.5 mHawk100 diesel,filters,449
+52,Diesel Fuel Filter — Mahindra 1.5 mHawk100 diesel,filters,1399
+53,Engine Oil Filter — Honda 1.2 i-VTEC petrol,filters,349
+54,Spark Plug Set — Honda 1.2 i-VTEC petrol,ignition,1199
+55,Engine Oil Filter — Honda 1.5 i-VTEC petrol,filters,449
+56,Spark Plug Set — Honda 1.5 i-VTEC petrol,ignition,1549
+57,Engine Oil Filter — Skoda/VW 1.0 TSI turbo-petrol,filters,449
+58,Spark Plug Set — Skoda/VW 1.0 TSI turbo-petrol,ignition,1549
+59,Engine Oil Filter — Skoda/VW 1.5 TSI turbo-petrol,filters,449
+60,Spark Plug Set — Skoda/VW 1.5 TSI turbo-petrol,ignition,1549
+61,Engine Oil Filter — Renault 1.0 SCe petrol,filters,299
+62,Spark Plug Set — Renault 1.0 SCe petrol,ignition,949
+63,Engine Oil Filter — Renault/Nissan 1.0 Energy petrol,filters,349
+64,Spark Plug Set — Renault/Nissan 1.0 Energy petrol,ignition,1199
+65,Engine Oil Filter — Renault/Nissan 1.0 turbo-petrol,filters,349
+66,Spark Plug Set — Renault/Nissan 1.0 turbo-petrol,ignition,1199
+67,Engine Oil Filter — MG 1.5 turbo-petrol,filters,599
+68,Spark Plug Set — MG 1.5 turbo-petrol,ignition,2099
+69,Engine Oil Filter — MG 2.0 diesel,filters,799
+70,Diesel Fuel Filter — MG 2.0 diesel,filters,2449
+71,Front Brake Pad Set — Swift / Dzire platform,brakes,1899
+72,Cabin AC Filter — Swift / Dzire platform,filters,449
+73,Engine Air Filter — Swift / Dzire platform,filters,549
+74,Front Brake Pad Set — Ertiga / Rumion platform,brakes,2449
+75,Cabin AC Filter — Ertiga / Rumion platform,filters,599
+76,Engine Air Filter — Ertiga / Rumion platform,filters,699
+77,Front Brake Pad Set — Maruti Suzuki Wagon R,brakes,1499
+78,Cabin AC Filter — Maruti Suzuki Wagon R,filters,349
+79,Engine Air Filter — Maruti Suzuki Wagon R,filters,449
+80,Front Brake Pad Set — Baleno / Glanza / Fronx / Taisor platform,brakes,1899
+81,Cabin AC Filter — Baleno / Glanza / Fronx / Taisor platform,filters,449
+82,Engine Air Filter — Baleno / Glanza / Fronx / Taisor platform,filters,549
+83,Front Brake Pad Set — Maruti Suzuki Brezza,brakes,1899
+84,Cabin AC Filter — Maruti Suzuki Brezza,filters,449
+85,Engine Air Filter — Maruti Suzuki Brezza,filters,549
+86,Front Brake Pad Set — Maruti Suzuki Victoris,brakes,2449
+87,Cabin AC Filter — Maruti Suzuki Victoris,filters,599
+88,Engine Air Filter — Maruti Suzuki Victoris,filters,699
+89,Front Brake Pad Set — Maruti Suzuki Eeco,brakes,1499
+90,Cabin AC Filter — Maruti Suzuki Eeco,filters,349
+91,Engine Air Filter — Maruti Suzuki Eeco,filters,449
+92,Front Brake Pad Set — Maruti Suzuki Alto K10,brakes,1499
+93,Cabin AC Filter — Maruti Suzuki Alto K10,filters,349
+94,Engine Air Filter — Maruti Suzuki Alto K10,filters,449
+95,Front Brake Pad Set — Grand Vitara / Hyryder platform,brakes,2449
+96,Cabin AC Filter — Grand Vitara / Hyryder platform,filters,599
+97,Engine Air Filter — Grand Vitara / Hyryder platform,filters,699
+98,Front Brake Pad Set — Tata Punch,brakes,1899
+99,Cabin AC Filter — Tata Punch,filters,449
+100,Engine Air Filter — Tata Punch,filters,549
+101,Front Brake Pad Set — Tata Nexon,brakes,1899
+102,Cabin AC Filter — Tata Nexon,filters,449
+103,Engine Air Filter — Tata Nexon,filters,549
+104,Front Brake Pad Set — Tata Sierra,brakes,2449
+105,Cabin AC Filter — Tata Sierra,filters,599
+106,Engine Air Filter — Tata Sierra,filters,699
+107,Front Brake Pad Set — Tata Tiago,brakes,1499
+108,Cabin AC Filter — Tata Tiago,filters,349
+109,Engine Air Filter — Tata Tiago,filters,449
+110,Front Brake Pad Set — Tata Altroz,brakes,1899
+111,Cabin AC Filter — Tata Altroz,filters,449
+112,Engine Air Filter — Tata Altroz,filters,549
+113,Front Brake Pad Set — Harrier / Safari (OMEGARC) platform,brakes,3299
+114,Cabin AC Filter — Harrier / Safari (OMEGARC) platform,filters,799
+115,Engine Air Filter — Harrier / Safari (OMEGARC) platform,filters,949
+116,Front Brake Pad Set — Mahindra Scorpio-N,brakes,3299
+117,Cabin AC Filter — Mahindra Scorpio-N,filters,799
+118,Engine Air Filter — Mahindra Scorpio-N,filters,949
+119,Front Brake Pad Set — Mahindra Scorpio Classic,brakes,2449
+120,Cabin AC Filter — Mahindra Scorpio Classic,filters,599
+121,Engine Air Filter — Mahindra Scorpio Classic,filters,699
+122,Front Brake Pad Set — Mahindra Thar,brakes,2449
+123,Cabin AC Filter — Mahindra Thar,filters,599
+124,Engine Air Filter — Mahindra Thar,filters,699
+125,Front Brake Pad Set — Mahindra Thar Roxx,brakes,3299
+126,Cabin AC Filter — Mahindra Thar Roxx,filters,799
+127,Engine Air Filter — Mahindra Thar Roxx,filters,949
+128,Front Brake Pad Set — Mahindra Bolero Neo,brakes,1899
+129,Cabin AC Filter — Mahindra Bolero Neo,filters,449
+130,Engine Air Filter — Mahindra Bolero Neo,filters,549
+131,Front Brake Pad Set — Mahindra XUV 7XO,brakes,3299
+132,Cabin AC Filter — Mahindra XUV 7XO,filters,799
+133,Engine Air Filter — Mahindra XUV 7XO,filters,949
+134,Front Brake Pad Set — Mahindra XUV 3XO,brakes,1899
+135,Cabin AC Filter — Mahindra XUV 3XO,filters,449
+136,Engine Air Filter — Mahindra XUV 3XO,filters,549
+137,Front Brake Pad Set — Creta / Seltos platform,brakes,2449
+138,Cabin AC Filter — Creta / Seltos platform,filters,599
+139,Engine Air Filter — Creta / Seltos platform,filters,699
+140,Front Brake Pad Set — Hyundai Venue,brakes,1899
+141,Cabin AC Filter — Hyundai Venue,filters,449
+142,Engine Air Filter — Hyundai Venue,filters,549
+143,Front Brake Pad Set — Hyundai Exter,brakes,1499
+144,Cabin AC Filter — Hyundai Exter,filters,349
+145,Engine Air Filter — Hyundai Exter,filters,449
+146,Front Brake Pad Set — Hyundai i20,brakes,1899
+147,Cabin AC Filter — Hyundai i20,filters,449
+148,Engine Air Filter — Hyundai i20,filters,549
+149,Front Brake Pad Set — Hyundai Verna,brakes,2449
+150,Cabin AC Filter — Hyundai Verna,filters,599
+151,Engine Air Filter — Hyundai Verna,filters,699
+152,Front Brake Pad Set — Hyundai Grand i10 Nios,brakes,1499
+153,Cabin AC Filter — Hyundai Grand i10 Nios,filters,349
+154,Engine Air Filter — Hyundai Grand i10 Nios,filters,449
+155,Front Brake Pad Set — Hyundai Alcazar,brakes,3299
+156,Cabin AC Filter — Hyundai Alcazar,filters,799
+157,Engine Air Filter — Hyundai Alcazar,filters,949
+158,Front Brake Pad Set — Kia Sonet,brakes,1899
+159,Cabin AC Filter — Kia Sonet,filters,449
+160,Engine Air Filter — Kia Sonet,filters,549
+161,Front Brake Pad Set — Kia Carens Clavis,brakes,2449
+162,Cabin AC Filter — Kia Carens Clavis,filters,599
+163,Engine Air Filter — Kia Carens Clavis,filters,699
+164,Front Brake Pad Set — Kia Syros,brakes,1899
+165,Cabin AC Filter — Kia Syros,filters,449
+166,Engine Air Filter — Kia Syros,filters,549
+167,Front Brake Pad Set — Toyota Innova Hycross,brakes,3299
+168,Cabin AC Filter — Toyota Innova Hycross,filters,799
+169,Engine Air Filter — Toyota Innova Hycross,filters,949
+170,Front Brake Pad Set — Toyota Innova Crysta,brakes,3299
+171,Cabin AC Filter — Toyota Innova Crysta,filters,799
+172,Engine Air Filter — Toyota Innova Crysta,filters,949
+173,Front Brake Pad Set — Toyota Fortuner,brakes,3299
+174,Cabin AC Filter — Toyota Fortuner,filters,799
+175,Engine Air Filter — Toyota Fortuner,filters,949
+176,Front Brake Pad Set — MG Windsor EV,brakes,2299
+177,Cabin AC Filter — MG Windsor EV,filters,549
+178,Front Brake Pad Set — MG Hector,brakes,3299
+179,Cabin AC Filter — MG Hector,filters,799
+180,Engine Air Filter — MG Hector,filters,949
+181,Front Brake Pad Set — MG Comet EV,brakes,2299
+182,Cabin AC Filter — MG Comet EV,filters,549
+183,Front Brake Pad Set — Skoda/VW MQB-A0-IN platform,brakes,2449
+184,Cabin AC Filter — Skoda/VW MQB-A0-IN platform,filters,599
+185,Engine Air Filter — Skoda/VW MQB-A0-IN platform,filters,699
+186,Front Brake Pad Set — Honda Amaze,brakes,1899
+187,Cabin AC Filter — Honda Amaze,filters,449
+188,Engine Air Filter — Honda Amaze,filters,549
+189,Front Brake Pad Set — Honda City,brakes,2449
+190,Cabin AC Filter — Honda City,filters,599
+191,Engine Air Filter — Honda City,filters,699
+192,Front Brake Pad Set — Honda Elevate,brakes,2449
+193,Cabin AC Filter — Honda Elevate,filters,599
+194,Engine Air Filter — Honda Elevate,filters,699
+195,Front Brake Pad Set — Renault/Nissan CMF-A+ platform,brakes,1899
+196,Cabin AC Filter — Renault/Nissan CMF-A+ platform,filters,449
+197,Engine Air Filter — Renault/Nissan CMF-A+ platform,filters,549
+198,Front Brake Pad Set — Renault Kwid,brakes,1499
+199,Cabin AC Filter — Renault Kwid,filters,349
+200,Engine Air Filter — Renault Kwid,filters,449
+201,Front Windshield Glass — Maruti Suzuki Dzire,glass,5999
+202,Wiper Blade Set — Maruti Suzuki Dzire,glass,699
+203,"Side Mirror (ORVM), Right — Maruti Suzuki Dzire",mirrors,3199
+204,"Side Mirror (ORVM), Left — Maruti Suzuki Dzire",mirrors,3199
+205,Front Windshield Glass — Ertiga / Rumion body,glass,7799
+206,Wiper Blade Set — Ertiga / Rumion body,glass,899
+207,"Side Mirror (ORVM), Right — Ertiga / Rumion body",mirrors,4149
+208,"Side Mirror (ORVM), Left — Ertiga / Rumion body",mirrors,4149
+209,Front Windshield Glass — Maruti Suzuki Wagon R,glass,4799
+210,Wiper Blade Set — Maruti Suzuki Wagon R,glass,549
+211,"Side Mirror (ORVM), Right — Maruti Suzuki Wagon R",mirrors,2549
+212,"Side Mirror (ORVM), Left — Maruti Suzuki Wagon R",mirrors,2549
+213,Front Windshield Glass — Maruti Suzuki Swift,glass,5999
+214,Wiper Blade Set — Maruti Suzuki Swift,glass,699
+215,"Side Mirror (ORVM), Right — Maruti Suzuki Swift",mirrors,3199
+216,"Side Mirror (ORVM), Left — Maruti Suzuki Swift",mirrors,3199
+217,Front Windshield Glass — Baleno / Glanza body,glass,5999
+218,Wiper Blade Set — Baleno / Glanza body,glass,699
+219,"Side Mirror (ORVM), Right — Baleno / Glanza body",mirrors,3199
+220,"Side Mirror (ORVM), Left — Baleno / Glanza body",mirrors,3199
+221,Front Windshield Glass — Fronx / Taisor body,glass,5999
+222,Wiper Blade Set — Fronx / Taisor body,glass,699
+223,"Side Mirror (ORVM), Right — Fronx / Taisor body",mirrors,3199
+224,"Side Mirror (ORVM), Left — Fronx / Taisor body",mirrors,3199
+225,Front Windshield Glass — Maruti Suzuki Brezza,glass,5999
+226,Wiper Blade Set — Maruti Suzuki Brezza,glass,699
+227,"Side Mirror (ORVM), Right — Maruti Suzuki Brezza",mirrors,3199
+228,"Side Mirror (ORVM), Left — Maruti Suzuki Brezza",mirrors,3199
+229,Front Windshield Glass — Maruti Suzuki Victoris,glass,7799
+230,Wiper Blade Set — Maruti Suzuki Victoris,glass,899
+231,"Side Mirror (ORVM), Right — Maruti Suzuki Victoris",mirrors,4149
+232,"Side Mirror (ORVM), Left — Maruti Suzuki Victoris",mirrors,4149
+233,Front Windshield Glass — Maruti Suzuki Eeco,glass,4799
+234,Wiper Blade Set — Maruti Suzuki Eeco,glass,549
+235,"Side Mirror (ORVM), Right — Maruti Suzuki Eeco",mirrors,2549
+236,"Side Mirror (ORVM), Left — Maruti Suzuki Eeco",mirrors,2549
+237,Front Windshield Glass — Maruti Suzuki Alto K10,glass,4799
+238,Wiper Blade Set — Maruti Suzuki Alto K10,glass,549
+239,"Side Mirror (ORVM), Right — Maruti Suzuki Alto K10",mirrors,2549
+240,"Side Mirror (ORVM), Left — Maruti Suzuki Alto K10",mirrors,2549
+241,Front Windshield Glass — Grand Vitara / Hyryder body,glass,7799
+242,Wiper Blade Set — Grand Vitara / Hyryder body,glass,899
+243,"Side Mirror (ORVM), Right — Grand Vitara / Hyryder body",mirrors,4149
+244,"Side Mirror (ORVM), Left — Grand Vitara / Hyryder body",mirrors,4149
+245,Front Windshield Glass — Tata Punch,glass,5999
+246,Wiper Blade Set — Tata Punch,glass,699
+247,"Side Mirror (ORVM), Right — Tata Punch",mirrors,3199
+248,"Side Mirror (ORVM), Left — Tata Punch",mirrors,3199
+249,Front Windshield Glass — Tata Nexon,glass,5999
+250,Wiper Blade Set — Tata Nexon,glass,699
+251,"Side Mirror (ORVM), Right — Tata Nexon",mirrors,3199
+252,"Side Mirror (ORVM), Left — Tata Nexon",mirrors,3199
+253,Front Windshield Glass — Tata Sierra,glass,7799
+254,Wiper Blade Set — Tata Sierra,glass,899
+255,"Side Mirror (ORVM), Right — Tata Sierra",mirrors,4149
+256,"Side Mirror (ORVM), Left — Tata Sierra",mirrors,4149
+257,Front Windshield Glass — Tata Tiago,glass,4799
+258,Wiper Blade Set — Tata Tiago,glass,549
+259,"Side Mirror (ORVM), Right — Tata Tiago",mirrors,2549
+260,"Side Mirror (ORVM), Left — Tata Tiago",mirrors,2549
+261,Front Windshield Glass — Tata Altroz,glass,5999
+262,Wiper Blade Set — Tata Altroz,glass,699
+263,"Side Mirror (ORVM), Right — Tata Altroz",mirrors,3199
+264,"Side Mirror (ORVM), Left — Tata Altroz",mirrors,3199
+265,Front Windshield Glass — Tata Harrier,glass,10499
+266,Wiper Blade Set — Tata Harrier,glass,1199
+267,"Side Mirror (ORVM), Right — Tata Harrier",mirrors,5599
+268,"Side Mirror (ORVM), Left — Tata Harrier",mirrors,5599
+269,Front Windshield Glass — Tata Safari,glass,10499
+270,Wiper Blade Set — Tata Safari,glass,1199
+271,"Side Mirror (ORVM), Right — Tata Safari",mirrors,5599
+272,"Side Mirror (ORVM), Left — Tata Safari",mirrors,5599
+273,Front Windshield Glass — Mahindra Scorpio-N,glass,10499
+274,Wiper Blade Set — Mahindra Scorpio-N,glass,1199
+275,"Side Mirror (ORVM), Right — Mahindra Scorpio-N",mirrors,5599
+276,"Side Mirror (ORVM), Left — Mahindra Scorpio-N",mirrors,5599
+277,Front Windshield Glass — Mahindra Scorpio Classic,glass,7799
+278,Wiper Blade Set — Mahindra Scorpio Classic,glass,899
+279,"Side Mirror (ORVM), Right — Mahindra Scorpio Classic",mirrors,4149
+280,"Side Mirror (ORVM), Left — Mahindra Scorpio Classic",mirrors,4149
+281,Front Windshield Glass — Mahindra Thar,glass,7799
+282,Wiper Blade Set — Mahindra Thar,glass,899
+283,"Side Mirror (ORVM), Right — Mahindra Thar",mirrors,4149
+284,"Side Mirror (ORVM), Left — Mahindra Thar",mirrors,4149
+285,Front Windshield Glass — Mahindra Thar Roxx,glass,10499
+286,Wiper Blade Set — Mahindra Thar Roxx,glass,1199
+287,"Side Mirror (ORVM), Right — Mahindra Thar Roxx",mirrors,5599
+288,"Side Mirror (ORVM), Left — Mahindra Thar Roxx",mirrors,5599
+289,Front Windshield Glass — Mahindra Bolero Neo,glass,5999
+290,Wiper Blade Set — Mahindra Bolero Neo,glass,699
+291,"Side Mirror (ORVM), Right — Mahindra Bolero Neo",mirrors,3199
+292,"Side Mirror (ORVM), Left — Mahindra Bolero Neo",mirrors,3199
+293,Front Windshield Glass — Mahindra XUV 7XO,glass,10499
+294,Wiper Blade Set — Mahindra XUV 7XO,glass,1199
+295,"Side Mirror (ORVM), Right — Mahindra XUV 7XO",mirrors,5599
+296,"Side Mirror (ORVM), Left — Mahindra XUV 7XO",mirrors,5599
+297,Front Windshield Glass — Mahindra XUV 3XO,glass,5999
+298,Wiper Blade Set — Mahindra XUV 3XO,glass,699
+299,"Side Mirror (ORVM), Right — Mahindra XUV 3XO",mirrors,3199
+300,"Side Mirror (ORVM), Left — Mahindra XUV 3XO",mirrors,3199
+301,Front Windshield Glass — Hyundai Creta,glass,7799
+302,Wiper Blade Set — Hyundai Creta,glass,899
+303,"Side Mirror (ORVM), Right — Hyundai Creta",mirrors,4149
+304,"Side Mirror (ORVM), Left — Hyundai Creta",mirrors,4149
+305,Front Windshield Glass — Hyundai Venue,glass,5999
+306,Wiper Blade Set — Hyundai Venue,glass,699
+307,"Side Mirror (ORVM), Right — Hyundai Venue",mirrors,3199
+308,"Side Mirror (ORVM), Left — Hyundai Venue",mirrors,3199
+309,Front Windshield Glass — Hyundai Exter,glass,4799
+310,Wiper Blade Set — Hyundai Exter,glass,549
+311,"Side Mirror (ORVM), Right — Hyundai Exter",mirrors,2549
+312,"Side Mirror (ORVM), Left — Hyundai Exter",mirrors,2549
+313,Front Windshield Glass — Hyundai i20,glass,5999
+314,Wiper Blade Set — Hyundai i20,glass,699
+315,"Side Mirror (ORVM), Right — Hyundai i20",mirrors,3199
+316,"Side Mirror (ORVM), Left — Hyundai i20",mirrors,3199
+317,Front Windshield Glass — Hyundai Verna,glass,7799
+318,Wiper Blade Set — Hyundai Verna,glass,899
+319,"Side Mirror (ORVM), Right — Hyundai Verna",mirrors,4149
+320,"Side Mirror (ORVM), Left — Hyundai Verna",mirrors,4149
+321,Front Windshield Glass — Hyundai Grand i10 Nios,glass,4799
+322,Wiper Blade Set — Hyundai Grand i10 Nios,glass,549
+323,"Side Mirror (ORVM), Right — Hyundai Grand i10 Nios",mirrors,2549
+324,"Side Mirror (ORVM), Left — Hyundai Grand i10 Nios",mirrors,2549
+325,Front Windshield Glass — Hyundai Alcazar,glass,10499
+326,Wiper Blade Set — Hyundai Alcazar,glass,1199
+327,"Side Mirror (ORVM), Right — Hyundai Alcazar",mirrors,5599
+328,"Side Mirror (ORVM), Left — Hyundai Alcazar",mirrors,5599
+329,Front Windshield Glass — Kia Seltos,glass,7799
+330,Wiper Blade Set — Kia Seltos,glass,899
+331,"Side Mirror (ORVM), Right — Kia Seltos",mirrors,4149
+332,"Side Mirror (ORVM), Left — Kia Seltos",mirrors,4149
+333,Front Windshield Glass — Kia Sonet,glass,5999
+334,Wiper Blade Set — Kia Sonet,glass,699
+335,"Side Mirror (ORVM), Right — Kia Sonet",mirrors,3199
+336,"Side Mirror (ORVM), Left — Kia Sonet",mirrors,3199
+337,Front Windshield Glass — Kia Carens Clavis,glass,7799
+338,Wiper Blade Set — Kia Carens Clavis,glass,899
+339,"Side Mirror (ORVM), Right — Kia Carens Clavis",mirrors,4149
+340,"Side Mirror (ORVM), Left — Kia Carens Clavis",mirrors,4149
+341,Front Windshield Glass — Kia Syros,glass,5999
+342,Wiper Blade Set — Kia Syros,glass,699
+343,"Side Mirror (ORVM), Right — Kia Syros",mirrors,3199
+344,"Side Mirror (ORVM), Left — Kia Syros",mirrors,3199
+345,Front Windshield Glass — Toyota Innova Hycross,glass,10499
+346,Wiper Blade Set — Toyota Innova Hycross,glass,1199
+347,"Side Mirror (ORVM), Right — Toyota Innova Hycross",mirrors,5599
+348,"Side Mirror (ORVM), Left — Toyota Innova Hycross",mirrors,5599
+349,Front Windshield Glass — Toyota Innova Crysta,glass,10499
+350,Wiper Blade Set — Toyota Innova Crysta,glass,1199
+351,"Side Mirror (ORVM), Right — Toyota Innova Crysta",mirrors,5599
+352,"Side Mirror (ORVM), Left — Toyota Innova Crysta",mirrors,5599
+353,Front Windshield Glass — Toyota Fortuner,glass,10499
+354,Wiper Blade Set — Toyota Fortuner,glass,1199
+355,"Side Mirror (ORVM), Right — Toyota Fortuner",mirrors,5599
+356,"Side Mirror (ORVM), Left — Toyota Fortuner",mirrors,5599
+357,Front Windshield Glass — MG Windsor EV,glass,7199
+358,Wiper Blade Set — MG Windsor EV,glass,849
+359,"Side Mirror (ORVM), Right — MG Windsor EV",mirrors,3849
+360,"Side Mirror (ORVM), Left — MG Windsor EV",mirrors,3849
+361,Front Windshield Glass — MG Hector,glass,10499
+362,Wiper Blade Set — MG Hector,glass,1199
+363,"Side Mirror (ORVM), Right — MG Hector",mirrors,5599
+364,"Side Mirror (ORVM), Left — MG Hector",mirrors,5599
+365,Front Windshield Glass — MG Comet EV,glass,7199
+366,Wiper Blade Set — MG Comet EV,glass,849
+367,"Side Mirror (ORVM), Right — MG Comet EV",mirrors,3849
+368,"Side Mirror (ORVM), Left — MG Comet EV",mirrors,3849
+369,Front Windshield Glass — Skoda Kylaq,glass,5999
+370,Wiper Blade Set — Skoda Kylaq,glass,699
+371,"Side Mirror (ORVM), Right — Skoda Kylaq",mirrors,3199
+372,"Side Mirror (ORVM), Left — Skoda Kylaq",mirrors,3199
+373,Front Windshield Glass — Skoda Kushaq,glass,7799
+374,Wiper Blade Set — Skoda Kushaq,glass,899
+375,"Side Mirror (ORVM), Right — Skoda Kushaq",mirrors,4149
+376,"Side Mirror (ORVM), Left — Skoda Kushaq",mirrors,4149
+377,Front Windshield Glass — Skoda Slavia,glass,7799
+378,Wiper Blade Set — Skoda Slavia,glass,899
+379,"Side Mirror (ORVM), Right — Skoda Slavia",mirrors,4149
+380,"Side Mirror (ORVM), Left — Skoda Slavia",mirrors,4149
+381,Front Windshield Glass — Honda Amaze,glass,5999
+382,Wiper Blade Set — Honda Amaze,glass,699
+383,"Side Mirror (ORVM), Right — Honda Amaze",mirrors,3199
+384,"Side Mirror (ORVM), Left — Honda Amaze",mirrors,3199
+385,Front Windshield Glass — Honda City,glass,7799
+386,Wiper Blade Set — Honda City,glass,899
+387,"Side Mirror (ORVM), Right — Honda City",mirrors,4149
+388,"Side Mirror (ORVM), Left — Honda City",mirrors,4149
+389,Front Windshield Glass — Honda Elevate,glass,7799
+390,Wiper Blade Set — Honda Elevate,glass,899
+391,"Side Mirror (ORVM), Right — Honda Elevate",mirrors,4149
+392,"Side Mirror (ORVM), Left — Honda Elevate",mirrors,4149
+393,Front Windshield Glass — Renault Triber,glass,4799
+394,Wiper Blade Set — Renault Triber,glass,549
+395,"Side Mirror (ORVM), Right — Renault Triber",mirrors,2549
+396,"Side Mirror (ORVM), Left — Renault Triber",mirrors,2549
+397,Front Windshield Glass — Renault Kiger,glass,5999
+398,Wiper Blade Set — Renault Kiger,glass,699
+399,"Side Mirror (ORVM), Right — Renault Kiger",mirrors,3199
+400,"Side Mirror (ORVM), Left — Renault Kiger",mirrors,3199
+401,Front Windshield Glass — Renault Kwid,glass,4799
+402,Wiper Blade Set — Renault Kwid,glass,549
+403,"Side Mirror (ORVM), Right — Renault Kwid",mirrors,2549
+404,"Side Mirror (ORVM), Left — Renault Kwid",mirrors,2549
+405,Front Windshield Glass — Volkswagen Virtus,glass,7799
+406,Wiper Blade Set — Volkswagen Virtus,glass,899
+407,"Side Mirror (ORVM), Right — Volkswagen Virtus",mirrors,4149
+408,"Side Mirror (ORVM), Left — Volkswagen Virtus",mirrors,4149
+409,Front Windshield Glass — Volkswagen Taigun,glass,7799
+410,Wiper Blade Set — Volkswagen Taigun,glass,899
+411,"Side Mirror (ORVM), Right — Volkswagen Taigun",mirrors,4149
+412,"Side Mirror (ORVM), Left — Volkswagen Taigun",mirrors,4149
+413,Front Windshield Glass — Nissan Magnite,glass,5999
+414,Wiper Blade Set — Nissan Magnite,glass,699
+415,"Side Mirror (ORVM), Right — Nissan Magnite",mirrors,3199
+416,"Side Mirror (ORVM), Left — Nissan Magnite",mirrors,3199
+417,"Headlamp Assembly, Right — Maruti Suzuki Dzire",lighting,6499
+418,"Tail Lamp, Right — Maruti Suzuki Dzire",lighting,3499
+419,Front Bumper — Maruti Suzuki Dzire,body,4499
+420,"Headlamp Assembly, Right — Maruti Suzuki Ertiga",lighting,8449
+421,"Tail Lamp, Right — Maruti Suzuki Ertiga",lighting,4549
+422,Front Bumper — Maruti Suzuki Ertiga,body,5849
+423,"Headlamp Assembly, Right — Maruti Suzuki Wagon R",lighting,5199
+424,"Tail Lamp, Right — Maruti Suzuki Wagon R",lighting,2799
+425,Front Bumper — Maruti Suzuki Wagon R,body,3599
+426,"Headlamp Assembly, Right — Maruti Suzuki Swift",lighting,6499
+427,"Tail Lamp, Right — Maruti Suzuki Swift",lighting,3499
+428,Front Bumper — Maruti Suzuki Swift,body,4499
+429,"Headlamp Assembly, Right — Maruti Suzuki Baleno",lighting,6499
+430,"Tail Lamp, Right — Maruti Suzuki Baleno",lighting,3499
+431,Front Bumper — Maruti Suzuki Baleno,body,4499
+432,"Headlamp Assembly, Right — Maruti Suzuki Fronx",lighting,6499
+433,"Tail Lamp, Right — Maruti Suzuki Fronx",lighting,3499
+434,Front Bumper — Maruti Suzuki Fronx,body,4499
+435,"Headlamp Assembly, Right — Maruti Suzuki Brezza",lighting,6499
+436,"Tail Lamp, Right — Maruti Suzuki Brezza",lighting,3499
+437,Front Bumper — Maruti Suzuki Brezza,body,4499
+438,"Headlamp Assembly, Right — Maruti Suzuki Victoris",lighting,8449
+439,"Tail Lamp, Right — Maruti Suzuki Victoris",lighting,4549
+440,Front Bumper — Maruti Suzuki Victoris,body,5849
+441,"Headlamp Assembly, Right — Maruti Suzuki Eeco",lighting,5199
+442,"Tail Lamp, Right — Maruti Suzuki Eeco",lighting,2799
+443,Front Bumper — Maruti Suzuki Eeco,body,3599
+444,"Headlamp Assembly, Right — Maruti Suzuki Alto K10",lighting,5199
+445,"Tail Lamp, Right — Maruti Suzuki Alto K10",lighting,2799
+446,Front Bumper — Maruti Suzuki Alto K10,body,3599
+447,"Headlamp Assembly, Right — Maruti Suzuki Grand Vitara",lighting,8449
+448,"Tail Lamp, Right — Maruti Suzuki Grand Vitara",lighting,4549
+449,Front Bumper — Maruti Suzuki Grand Vitara,body,5849
+450,"Headlamp Assembly, Right — Tata Punch",lighting,6499
+451,"Tail Lamp, Right — Tata Punch",lighting,3499
+452,Front Bumper — Tata Punch,body,4499
+453,"Headlamp Assembly, Right — Tata Nexon",lighting,6499
+454,"Tail Lamp, Right — Tata Nexon",lighting,3499
+455,Front Bumper — Tata Nexon,body,4499
+456,"Headlamp Assembly, Right — Tata Sierra",lighting,8449
+457,"Tail Lamp, Right — Tata Sierra",lighting,4549
+458,Front Bumper — Tata Sierra,body,5849
+459,"Headlamp Assembly, Right — Tata Tiago",lighting,5199
+460,"Tail Lamp, Right — Tata Tiago",lighting,2799
+461,Front Bumper — Tata Tiago,body,3599
+462,"Headlamp Assembly, Right — Tata Altroz",lighting,6499
+463,"Tail Lamp, Right — Tata Altroz",lighting,3499
+464,Front Bumper — Tata Altroz,body,4499
+465,"Headlamp Assembly, Right — Tata Harrier",lighting,11349
+466,"Tail Lamp, Right — Tata Harrier",lighting,6099
+467,Front Bumper — Tata Harrier,body,7849
+468,"Headlamp Assembly, Right — Tata Safari",lighting,11349
+469,"Tail Lamp, Right — Tata Safari",lighting,6099
+470,Front Bumper — Tata Safari,body,7849
+471,"Headlamp Assembly, Right — Mahindra Scorpio-N",lighting,11349
+472,"Tail Lamp, Right — Mahindra Scorpio-N",lighting,6099
+473,Front Bumper — Mahindra Scorpio-N,body,7849
+474,"Headlamp Assembly, Right — Mahindra Scorpio Classic",lighting,8449
+475,"Tail Lamp, Right — Mahindra Scorpio Classic",lighting,4549
+476,Front Bumper — Mahindra Scorpio Classic,body,5849
+477,"Headlamp Assembly, Right — Mahindra Thar",lighting,8449
+478,"Tail Lamp, Right — Mahindra Thar",lighting,4549
+479,Front Bumper — Mahindra Thar,body,5849
+480,"Headlamp Assembly, Right — Mahindra Thar Roxx",lighting,11349
+481,"Tail Lamp, Right — Mahindra Thar Roxx",lighting,6099
+482,Front Bumper — Mahindra Thar Roxx,body,7849
+483,"Headlamp Assembly, Right — Mahindra Bolero Neo",lighting,6499
+484,"Tail Lamp, Right — Mahindra Bolero Neo",lighting,3499
+485,Front Bumper — Mahindra Bolero Neo,body,4499
+486,"Headlamp Assembly, Right — Mahindra XUV 7XO",lighting,11349
+487,"Tail Lamp, Right — Mahindra XUV 7XO",lighting,6099
+488,Front Bumper — Mahindra XUV 7XO,body,7849
+489,"Headlamp Assembly, Right — Mahindra XUV 3XO",lighting,6499
+490,"Tail Lamp, Right — Mahindra XUV 3XO",lighting,3499
+491,Front Bumper — Mahindra XUV 3XO,body,4499
+492,"Headlamp Assembly, Right — Hyundai Creta",lighting,8449
+493,"Tail Lamp, Right — Hyundai Creta",lighting,4549
+494,Front Bumper — Hyundai Creta,body,5849
+495,"Headlamp Assembly, Right — Hyundai Venue",lighting,6499
+496,"Tail Lamp, Right — Hyundai Venue",lighting,3499
+497,Front Bumper — Hyundai Venue,body,4499
+498,"Headlamp Assembly, Right — Hyundai Exter",lighting,5199
+499,"Tail Lamp, Right — Hyundai Exter",lighting,2799
+500,Front Bumper — Hyundai Exter,body,3599
+501,"Headlamp Assembly, Right — Hyundai i20",lighting,6499
+502,"Tail Lamp, Right — Hyundai i20",lighting,3499
+503,Front Bumper — Hyundai i20,body,4499
+504,"Headlamp Assembly, Right — Hyundai Verna",lighting,8449
+505,"Tail Lamp, Right — Hyundai Verna",lighting,4549
+506,Front Bumper — Hyundai Verna,body,5849
+507,"Headlamp Assembly, Right — Hyundai Grand i10 Nios",lighting,5199
+508,"Tail Lamp, Right — Hyundai Grand i10 Nios",lighting,2799
+509,Front Bumper — Hyundai Grand i10 Nios,body,3599
+510,"Headlamp Assembly, Right — Hyundai Alcazar",lighting,11349
+511,"Tail Lamp, Right — Hyundai Alcazar",lighting,6099
+512,Front Bumper — Hyundai Alcazar,body,7849
+513,"Headlamp Assembly, Right — Kia Seltos",lighting,8449
+514,"Tail Lamp, Right — Kia Seltos",lighting,4549
+515,Front Bumper — Kia Seltos,body,5849
+516,"Headlamp Assembly, Right — Kia Sonet",lighting,6499
+517,"Tail Lamp, Right — Kia Sonet",lighting,3499
+518,Front Bumper — Kia Sonet,body,4499
+519,"Headlamp Assembly, Right — Kia Carens Clavis",lighting,8449
+520,"Tail Lamp, Right — Kia Carens Clavis",lighting,4549
+521,Front Bumper — Kia Carens Clavis,body,5849
+522,"Headlamp Assembly, Right — Kia Syros",lighting,6499
+523,"Tail Lamp, Right — Kia Syros",lighting,3499
+524,Front Bumper — Kia Syros,body,4499
+525,"Headlamp Assembly, Right — Toyota Urban Cruiser Hyryder",lighting,8449
+526,"Tail Lamp, Right — Toyota Urban Cruiser Hyryder",lighting,4549
+527,Front Bumper — Toyota Urban Cruiser Hyryder,body,5849
+528,"Headlamp Assembly, Right — Toyota Innova Hycross",lighting,11349
+529,"Tail Lamp, Right — Toyota Innova Hycross",lighting,6099
+530,Front Bumper — Toyota Innova Hycross,body,7849
+531,"Headlamp Assembly, Right — Toyota Innova Crysta",lighting,11349
+532,"Tail Lamp, Right — Toyota Innova Crysta",lighting,6099
+533,Front Bumper — Toyota Innova Crysta,body,7849
+534,"Headlamp Assembly, Right — Toyota Fortuner",lighting,11349
+535,"Tail Lamp, Right — Toyota Fortuner",lighting,6099
+536,Front Bumper — Toyota Fortuner,body,7849
+537,"Headlamp Assembly, Right — Toyota Urban Cruiser Taisor",lighting,6499
+538,"Tail Lamp, Right — Toyota Urban Cruiser Taisor",lighting,3499
+539,Front Bumper — Toyota Urban Cruiser Taisor,body,4499
+540,"Headlamp Assembly, Right — Toyota Glanza",lighting,6499
+541,"Tail Lamp, Right — Toyota Glanza",lighting,3499
+542,Front Bumper — Toyota Glanza,body,4499
+543,"Headlamp Assembly, Right — Toyota Rumion",lighting,8449
+544,"Tail Lamp, Right — Toyota Rumion",lighting,4549
+545,Front Bumper — Toyota Rumion,body,5849
+546,"Headlamp Assembly, Right — MG Windsor EV",lighting,7799
+547,"Tail Lamp, Right — MG Windsor EV",lighting,4199
+548,Front Bumper — MG Windsor EV,body,5399
+549,"Headlamp Assembly, Right — MG Hector",lighting,11349
+550,"Tail Lamp, Right — MG Hector",lighting,6099
+551,Front Bumper — MG Hector,body,7849
+552,"Headlamp Assembly, Right — MG Comet EV",lighting,7799
+553,"Tail Lamp, Right — MG Comet EV",lighting,4199
+554,Front Bumper — MG Comet EV,body,5399
+555,"Headlamp Assembly, Right — Skoda Kylaq",lighting,6499
+556,"Tail Lamp, Right — Skoda Kylaq",lighting,3499
+557,Front Bumper — Skoda Kylaq,body,4499
+558,"Headlamp Assembly, Right — Skoda Kushaq",lighting,8449
+559,"Tail Lamp, Right — Skoda Kushaq",lighting,4549
+560,Front Bumper — Skoda Kushaq,body,5849
+561,"Headlamp Assembly, Right — Skoda Slavia",lighting,8449
+562,"Tail Lamp, Right — Skoda Slavia",lighting,4549
+563,Front Bumper — Skoda Slavia,body,5849
+564,"Headlamp Assembly, Right — Honda Amaze",lighting,6499
+565,"Tail Lamp, Right — Honda Amaze",lighting,3499
+566,Front Bumper — Honda Amaze,body,4499
+567,"Headlamp Assembly, Right — Honda City",lighting,8449
+568,"Tail Lamp, Right — Honda City",lighting,4549
+569,Front Bumper — Honda City,body,5849
+570,"Headlamp Assembly, Right — Honda Elevate",lighting,8449
+571,"Tail Lamp, Right — Honda Elevate",lighting,4549
+572,Front Bumper — Honda Elevate,body,5849
+573,"Headlamp Assembly, Right — Renault Triber",lighting,5199
+574,"Tail Lamp, Right — Renault Triber",lighting,2799
+575,Front Bumper — Renault Triber,body,3599
+576,"Headlamp Assembly, Right — Renault Kiger",lighting,6499
+577,"Tail Lamp, Right — Renault Kiger",lighting,3499
+578,Front Bumper — Renault Kiger,body,4499
+579,"Headlamp Assembly, Right — Renault Kwid",lighting,5199
+580,"Tail Lamp, Right — Renault Kwid",lighting,2799
+581,Front Bumper — Renault Kwid,body,3599
+582,"Headlamp Assembly, Right — Volkswagen Virtus",lighting,8449
+583,"Tail Lamp, Right — Volkswagen Virtus",lighting,4549
+584,Front Bumper — Volkswagen Virtus,body,5849
+585,"Headlamp Assembly, Right — Volkswagen Taigun",lighting,8449
+586,"Tail Lamp, Right — Volkswagen Taigun",lighting,4549
+587,Front Bumper — Volkswagen Taigun,body,5849
+588,"Headlamp Assembly, Right — Nissan Magnite",lighting,6499
+589,"Tail Lamp, Right — Nissan Magnite",lighting,3499
+590,Front Bumper — Nissan Magnite,body,4499

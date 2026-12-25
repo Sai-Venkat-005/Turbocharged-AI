@@ -1,0 +1,12 @@
+# Read by `agentbricks dev` and `agentbricks deploy`.
+# No memory or session store is declared: they need the "Agent Memory Sessions"
+# preview, and this agent works without them (a chat lasts until the app restarts).
+schema_version = 1
+
+[agent]
+framework = "langgraph"
+server = "agentbricks"
+deployment_name = "turbo-insights"
+
+[tracing]
+experiment_name = "/Shared/agentbricks_traces/turbo-insights"

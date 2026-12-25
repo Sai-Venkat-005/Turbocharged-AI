@@ -1,0 +1,142 @@
+name: CI
+
+# Free, offline checks: no paid model calls and no repository secrets, so it is
+# safe on pull requests from forks. Model evals stay in support-agent-evals.yml.
+# cd.yml calls this same workflow before it publishes anything.
+
+on:
+  pull_request:
+  push:
+    branches: [dev]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: Web app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    env:
+      PORT: "8000"
+      DB_FILE: /tmp/ci.db
+      SESSION_SECRET: ci-only
+      SEED_ADMIN_USERNAME: ci-admin
+      SEED_ADMIN_PASSWORD: ci-password
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: server/.nvmrc
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check
+        run: git ls-files -z '*.js' | xargs -0 -n1 node --check
+
+      - name: Create and seed the database
+        run: npm run setup
+
+      - name: Smoke test (start the app, open the main pages)
+        run: |
+          node server.js > /tmp/server.log 2>&1 &
+          trap 'cat /tmp/server.log' EXIT
+          base=http://localhost:8000
+          curl -fsS -o /dev/null --retry 20 --retry-delay 1 --retry-connrefused "$base/"
+
+          check() {  # check <expected status> <path>
+            code=$(curl -s -o /dev/null -w '%{http_code}' -b /tmp/cookies "$base$2")
+            echo "$code $2"
+            [ "$code" = "$1" ] || { echo "::error::$2 returned $code, expected $1"; exit 1; }
+          }
+          touch /tmp/cookies
+          for path in / /cars /spares /spares/1 /about /contact /account /admin/login; do
+            check 200 "$path"
+          done
+          check 404 /no-such-page
+          check 302 /admin/requests
+
+          # Sign in as the seeded admin, then open the admin pages.
+          curl -fsS -o /dev/null -c /tmp/cookies \
+            -d "uname=$SEED_ADMIN_USERNAME" -d "pass=$SEED_ADMIN_PASSWORD" "$base/admin/login"
+          for path in /admin/ /admin/requests /admin/vehicles /admin/spares /admin/messages; do
+            check 200 "$path"
+          done
+
+  support-agent:
+    name: Support agent
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: support-agent
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: support-agent/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Tests (scripted model, no API calls)
+        run: python -m pytest -q
+
+  ops-agent:
+    name: Ops agent
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ops-agent
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies (exact versions from uv.lock)
+        run: |
+          pip install uv
+          uv sync --locked
+
+      - name: Tests (sample CSVs, no Databricks)
+        run: uv run --locked python -m pytest -q
+
+  containers:
+    name: Containers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build both images
+        run: |
+          docker build -t turbocharged-server server
+          docker build -t turbocharged-support-agent support-agent
+
+      - name: Start both and check they answer
+        run: |
+          docker run -d --name server -p 8000:8000 -e SESSION_SECRET=ci-only turbocharged-server
+          docker run -d --name agent -p 8100:8100 -e ANTHROPIC_API_KEY=unused \
+            -e JWT_SECRET=ci-only-0123456789abcdef0123456789abcdef \
+            -e AGENT_CONSOLE_KEY=ci-only turbocharged-support-agent
+          trap 'docker logs server; docker logs agent' EXIT
+          curl -fsS -o /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://localhost:8000/
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors http://localhost:8100/healthz

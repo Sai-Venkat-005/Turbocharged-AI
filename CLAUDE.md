@@ -63,6 +63,25 @@ cd support-agent
   `SUPPORT_AGENT_URL` + `SUPPORT_JWT_SECRET` (+ `AGENT_API_TOKEN`) are set in
   `server/.env`; the secrets must match `support-agent/.env`.
 
+## Owner insights agent (ops-agent/)
+
+`ops-agent/` is a learning/demo LangGraph agent for Databricks (Agent Bricks CLI,
+Databricks Apps). It is not connected to `server/`. See `ops-agent/README.md`.
+
+```bash
+cd ops-agent && source .venv/bin/activate   # sign-in needs the databricks CLI, which is in .venv/bin
+python -m pytest -q                         # offline tests on the sample CSVs
+python -m evals.run_evals                   # real model on Databricks, uses quota
+```
+
+- Bookings and customers in `data/sample/` are invented (`data/generate.py`, fixed
+  seed); only the catalog is real. Never load real customer details into it.
+- The model never writes SQL: it chooses from the lists in `agent/metrics.py`,
+  which builds parameterized queries that must run on both Databricks SQL and SQLite.
+- Tools are read-only. A tool that changes something must be added to
+  `REQUIRE_APPROVAL` in `agent/agent.py`.
+- `runtime/` and `ui/` come from the Databricks template; keep edits there small.
+
 ## Static landing page (website/)
 
 `website/` is a standalone static marketing page (`index.html`, `script.js`,
